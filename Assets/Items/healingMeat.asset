@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1abcbf0a04ac5b458d11e284f090fdc, type: 3}
+  m_Name: healingMeat
+  m_EditorClassIdentifier: Assembly-CSharp::Items
+  id: 1
+  name: Healing Meat
+  description: This really rare steak will restore 15hp
+  image: {fileID: -1928889993859242505, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
+  hpRecovered: 15
+  attackBonus: 0
+  prix: 30

@@ -1,0 +1,92 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class DistanceWeapon : Weapon
+{
+    // Variables for the stats of the weapon
+    public int bulletSpeed;
+    
+    // Variables for functionning
+    public Camera mainCamera;
+    private Transform shootPoint;
+    public GameObject bulletPrefab;
+    private Animator animator;
+    public float defaultAngleAjustment;
+    private float angle;
+    private Vector2 direction;
+    private float nextFireTime;
+
+    void Start()
+    {
+        shootPoint = transform.Find("shootPoint");
+        if (shootPoint == null)
+        {
+            Debug.LogError("ShootPoint not found! Please create an empty GameObject named 'ShootPoint' as a child of the weapon.");
+        }
+        mainCamera = Camera.main;
+        nextFireTime = 0;
+        animator = GetComponent<Animator>();
+    }
+
+    public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
+    {
+        this.name = name;
+        this.level = level;
+        this.damage = damage;
+        this.cooldown = cooldown;
+        this.bulletSpeed = bulletSpeed;
+        this.critical = critical;
+    }
+
+    void Update()
+    {
+        updateOrientation();
+        if (Time.time >= nextFireTime)
+        {
+            attack();
+            nextFireTime = Time.time + cooldown;
+        }
+        
+    }
+
+    void updateOrientation()
+    {
+        Vector3 mousePosition = Mouse.current.position.ReadValue();
+        Vector3 worldMousePosition = mainCamera.ScreenToWorldPoint(mousePosition);
+        direction = (Vector2)(worldMousePosition - transform.position);
+
+        angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0, 0, angle + defaultAngleAjustment);
+        
+        angle = transform.eulerAngles.z;
+        bool flip = angle > 90f && angle < 270f;
+
+        Vector3 scale = transform.localScale;
+        scale.y = flip ? -Mathf.Abs(scale.y) : Mathf.Abs(scale.y);
+        transform.localScale = scale;
+    }
+
+    public void attack()
+    {
+        
+        Debug.Log("Shooting a bullet from " + shootPoint.position + " with speed " + bulletSpeed);
+        
+        GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 180));
+        Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
+        Bullet bulletScript = bullet.GetComponent<Bullet>();
+        if (bulletScript != null)
+        {
+            bulletScript.damage = damage;
+            bulletScript.speed = bulletSpeed;
+            bulletScript.direction = direction;
+        }
+        else
+        {
+            Debug.LogError("Bullet script not found on bullet prefab!");
+        }
+        if (rb != null)
+        {
+            rb.linearVelocity = shootPoint.right * bulletSpeed;
+        }
+    }
+}

@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: be95f84a5a19cd04cbe659472b35e144
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - water: {fileID: 11400000, guid: 6b72098b493f27a4fba213de87d40156, type: 2}
+  - grass: {fileID: 11400000, guid: b36c295d7cd1d5e47a8b2ac12b5d3bb1, type: 2}
+  - obstacle1: {fileID: 11400000, guid: 1d4d98092115f734b8181071b220c604, type: 2}
+  - obstacle2: {fileID: 11400000, guid: 0ba01379c3d2d51479ac129a51f3e277, type: 2}
+  - obstacle3: {fileID: 11400000, guid: 8a1c0be5f882f0d44a4ccbb2e8760a1b, type: 2}
+  - tileMapGround: {instanceID: 0}
+  - tileMapObstacles: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

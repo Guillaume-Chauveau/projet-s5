@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 184212828383838512}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -93,7 +93,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!70 &3270063879391912521
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -178,7 +178,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2311659948842064771, guid: 6ebb3166975f84b47bd900368a056533, type: 3}
+  m_Sprite: {fileID: -2311659948842064771, guid: c16f288f76a931a4297edead9d5f6275, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5002,7 +5002,7 @@ Animator:
   m_GameObject: {fileID: 4870280368312271127}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 218708971879b8443bcf42b19a2d7f74, type: 2}
+  m_Controller: {fileID: 9100000, guid: 3de63782483ebed409af1b2751325a45, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

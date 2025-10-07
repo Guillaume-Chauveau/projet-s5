@@ -17,7 +17,7 @@ public class MeleeWeaponBehavior : MonoBehaviour
     [Header("Stats de l'arme")]
     public int damage = 10;
     public float attackRange = 1f;      // Rayon de l'attaque
-    public LayerMask enemyLayer;        // Layer des ennemis
+    public LayerMask EnnemiLayer;        // Layer des ennemis
     public float cooldown = 3f;
 
     [Header("Direction du joueur")]
@@ -77,15 +77,15 @@ public class MeleeWeaponBehavior : MonoBehaviour
         Vector2 attackPos = (Vector2)playerTransform.position + attackOffset;
 
         // Détection des ennemis dans le rayon
-        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPos, attackRange, enemyLayer);
+        Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPos, attackRange, EnnemiLayer);
 
         foreach (Collider2D hit in hitEnemies)
         {
-            Enemy enemy = hit.GetComponent<Enemy>();
-            if (enemy != null)
+            Ennemi Ennemi = hit.GetComponent<Ennemi>();
+            if (Ennemi != null)
             {
-                enemy.TakeDamage(damage);
-                Debug.Log("Attaque directionnelle sur " + enemy.name);
+                Ennemi.dealDammage(damage);
+                Debug.Log("Attaque directionnelle sur " + Ennemi.name);
             }
         }
     }

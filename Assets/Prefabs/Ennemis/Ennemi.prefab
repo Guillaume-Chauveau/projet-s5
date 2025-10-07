@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6546944477176354146}
   - component: {fileID: 8135008881801457834}
   - component: {fileID: 1543635832344586518}
+  - component: {fileID: 1509010284517420092}
   m_Layer: 0
   m_Name: Ennemi
   m_TagString: Untagged
@@ -240,10 +241,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ddea7b5230073948a3b1f2dc86acc64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ennemi
-  vitesse: 5
-  pointsDeVie: 100
+  pv: 0
+  pv_max: 0
+  pc: 0
+  pc_max: 0
+  speed: 0
+  def: 0
+  luck: 0
+  stamina: 0
+  stamina_max: 0
+  data: {fileID: 0}
+  direction: {x: 0, y: 0}
   degats: 10
-  porteeAttaque: 15
+  porteeAttaque: 1
   delaiAttaque: 10
+  distanceDetection: 500000
+  nom: 
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
+  agent: {fileID: 0}
+--- !u!114 &1509010284517420092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7052523497977578264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32a472bc210fea24dac3b73457c3d1f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AIAgent
+  moveSpeed: 3
+  target: {fileID: 0}
+  stopDistanceThreshold: 1

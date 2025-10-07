@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayerID: 1801346163
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: 3799508404887519019, guid: fd4a6708e23f8d44086445b12140f4fe, type: 3}
+  m_Sprite: {fileID: -5747784035168019909, guid: a47e5ec4da8c8a0428d10bbfd2f1ec51, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -105,7 +105,7 @@ Animator:
   m_GameObject: {fileID: 1702471743805231496}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: f325534d1a27ed94b8f596010c5f529b, type: 2}
+  m_Controller: {fileID: 9100000, guid: 2624ebef83b3a22428931dac2f589dff, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -161,6 +161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIAgent
   moveSpeed: 3
+  target: {fileID: 0}
   stopDistanceThreshold: 1
 --- !u!114 &2857945105275296390
 MonoBehaviour:

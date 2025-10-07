@@ -8,7 +8,7 @@ public class Ennemi : Entity
     public float distanceDetection = 500000;
     public string nom = "";
     private Animator animator;
-
+    private SpriteRenderer sprite;
 
     [HideInInspector] public Transform joueur;
     [HideInInspector] public float tempsDerniereAttaque = 0f;
@@ -24,6 +24,7 @@ public class Ennemi : Entity
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
         agent = GetComponent<AIAgent>();
         animator = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
         ChangerEtat(new IdleState());
     }
 
@@ -70,13 +71,7 @@ public class Ennemi : Entity
         if (joueur == null) return;
 
         // Si le joueur est à gauche → flip X = true, sinon false
-        if (joueur.position.x < transform.position.x)
-        {
-            transform.localScale = new Vector3(-8, 8,8); // Flip vers la gauche
-        }
-        else
-        {
-            transform.localScale = new Vector3(8, 8,8); // Vers la droite
-        }
+        this.sprite.flipX = (joueur.position.x < transform.position.x);
+        
     }
 }

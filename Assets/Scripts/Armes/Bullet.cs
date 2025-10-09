@@ -26,11 +26,11 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Enemy enemy = collision.gameObject.GetComponent<Enemy>();
-        if (enemy != null)
+        Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
+        if (Ennemi != null)
         {
             Debug.Log("Collision avec un ennemi !");
-            enemy.TakeDamage(damage); // applique les dégâts
+            Ennemi.dealDammage(damage); // applique les dï¿½gï¿½ts
             Destroy(gameObject);
         }
     }

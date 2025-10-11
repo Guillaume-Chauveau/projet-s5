@@ -4,30 +4,25 @@ using UnityEngine.InputSystem;
 public class dashState : PlayerState
 {
 
-    private Player player;
-
     public float speedMultiplier = 5;
     public float dashMaxLength = 5;
     private float dashingLength = 0;
     private int staminaCost = 10;
     private Vector2 dashMove;
 
-    public dashState(PlayerStateMachine stateMachine) : base(stateMachine)
-    {
-        player = (Player)stateMachine.entity;
-    }
+    public dashState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
         Debug.Log("Le joueur entre dans l'état dash.");
 
-        if (player.lastDash + 0.5 > Time.time)
+        if (player.lastDash + player.dashCoolDown > Time.time)
         {
-            stateMachine.ChangeState(new walkState(stateMachine));
+            stateMachine.ChangeState(new walkState(stateMachine,player));
             return;
         }
         if (player.stamina < staminaCost)
         {
-            stateMachine.ChangeState(new walkState(stateMachine));
+            stateMachine.ChangeState(new walkState(stateMachine,player));
             return;
         }
         
@@ -51,7 +46,7 @@ public class dashState : PlayerState
         }
         else
         {
-            stateMachine.ChangeState(new idleState(stateMachine));
+            stateMachine.ChangeState(new idleState(stateMachine,player));
         }
 
         // Raycast 2D : utilisez la direction de dash (ou transform.right/transform.up selon votre orientation)
@@ -65,7 +60,7 @@ public class dashState : PlayerState
         RaycastHit2D hit2D = Physics2D.Raycast(origin, dir, maxDist);
         if (hit2D.collider != null)
         {
-            stateMachine.ChangeState(new onWallState(stateMachine));
+            stateMachine.ChangeState(new onWallState(stateMachine,player));
         }
     }
 

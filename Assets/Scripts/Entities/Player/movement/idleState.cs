@@ -5,12 +5,8 @@ public class idleState : PlayerState
 {
     
     private Vector2 m;
-    private Player player;
 
-    public idleState(PlayerStateMachine stateMachine) : base(stateMachine)
-    {
-        player = (Player)stateMachine.entity;
-    }
+    public idleState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
         Debug.Log("Le joueur entre dans l'état Idle.");
@@ -26,13 +22,13 @@ public class idleState : PlayerState
         
         if (m.magnitude != 0)
         {
-            stateMachine.ChangeState(new walkState(stateMachine));
+            stateMachine.ChangeState(new walkState(stateMachine,player));
         }
 
         if (stateMachine.sprintAction.IsPressed())
         {
             
-            stateMachine.ChangeState(new dashState(stateMachine));
+            stateMachine.ChangeState(new dashState(stateMachine,player));
         }
     }
 

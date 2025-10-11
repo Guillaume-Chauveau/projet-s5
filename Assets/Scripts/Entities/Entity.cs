@@ -45,6 +45,7 @@ public abstract class Entity : MonoBehaviour
         if(dammage >= pv)
         {
             Debug.Log("mort de joueur");
+            this.death();
         }
         else
         {

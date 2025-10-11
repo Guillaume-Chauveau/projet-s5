@@ -7,13 +7,9 @@ public class walkState : PlayerState
     public float walkSpeed = 10;
     private Vector2 m;
 
-    private Player player;
+    
 
-    public walkState(PlayerStateMachine stateMachine) : base(stateMachine)
-    {
-        player = (Player)stateMachine.entity;
-
-    }
+    public walkState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
         Debug.Log("Le joueur entre dans l'état walk.");
@@ -36,13 +32,13 @@ public class walkState : PlayerState
             if (stateMachine.sprintAction.IsPressed())
             {
                 
-                stateMachine.ChangeState(new dashState(stateMachine));
+                stateMachine.ChangeState(new dashState(stateMachine,player));
             }
 
         }
         else
         {
-            stateMachine.ChangeState(new idleState(stateMachine));
+            stateMachine.ChangeState(new idleState(stateMachine,player));
         }
     }
 

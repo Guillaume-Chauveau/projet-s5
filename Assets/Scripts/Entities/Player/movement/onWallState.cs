@@ -4,12 +4,8 @@ using UnityEngine.InputSystem;
 public class onWallState : PlayerState
 {
     private Vector2 m;
-    private Player player;
 
-    public onWallState(PlayerStateMachine stateMachine) : base(stateMachine)
-    {
-        player = (Player)stateMachine.entity;
-    }
+    public onWallState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
         Debug.Log("Le joueur entre dans l'état onWall.");
@@ -30,7 +26,7 @@ public class onWallState : PlayerState
 
         if (stateMachine.sprintAction.WasPressedThisFrame())
         {
-            stateMachine.ChangeState(new dashState(stateMachine));
+            stateMachine.ChangeState(new dashState(stateMachine,player));
         }
     }
 

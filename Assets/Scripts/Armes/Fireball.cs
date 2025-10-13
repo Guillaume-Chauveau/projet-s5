@@ -1,4 +1,7 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
+
+// Code de Damien JEGOU 
 
 public class Fireball : Bullet
 {
@@ -38,7 +41,7 @@ public class Fireball : Bullet
                 Destroy(gameObject);
             }
         }
-        else if (collision.gameObject.layer == LayerMask.NameToLayer("Collision"))
+        else if (collision.GetComponent<TilemapCollider2D>() != null)
         {
             Debug.Log("Collision avec un obstacle !");
             Destroy(gameObject); // Détruit le projectile sans appliquer de dégâts

@@ -12,6 +12,7 @@ public class DistanceWeapon : Weapon
     public GameObject bulletPrefab;
     private Animator animator;
     public float defaultAngleAjustment;
+    public float bulletDefaultAngleAjustment;
     private float angle;
     private Vector2 direction;
     private float nextFireTime;
@@ -71,7 +72,7 @@ public class DistanceWeapon : Weapon
         
         Debug.Log("Shooting a bullet from " + shootPoint.position + " with speed " + bulletSpeed);
         
-        GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 180));
+        GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, bulletDefaultAngleAjustment));
         Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
         Bullet bulletScript = bullet.GetComponent<Bullet>();
         if (bulletScript != null)

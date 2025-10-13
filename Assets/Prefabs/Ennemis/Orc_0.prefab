@@ -130,8 +130,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ddea7b5230073948a3b1f2dc86acc64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ennemi
-  pv: 10
-  pv_max: 10
+  pv: 0
+  pv_max: 0
   pc: 0
   pc_max: 0
   speed: 5
@@ -139,13 +139,16 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  data: {fileID: 0}
+  data: {fileID: 11400000, guid: 7910e811e3908024bbeeba7c2f1dd926, type: 2}
   direction: {x: 0, y: 0}
-  degats: 10
-  porteeAttaque: 1.5
-  delaiAttaque: 1
-  distanceDetection: 500000
-  nom: Orc
+  degats_base: 0
+  porteeAttaque_base: 0
+  delaiAttaque_base: 0
+  degats: 0
+  porteeAttaque: 0
+  delaiAttaque: 0
+  distanceDetection: 0
+  nom: 
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}

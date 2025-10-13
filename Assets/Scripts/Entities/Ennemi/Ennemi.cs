@@ -2,9 +2,13 @@
 
 public class Ennemi : Entity
 {
-    public int degats = 10;
-    public float porteeAttaque = 1.5f;
-    public float delaiAttaque = 5;
+    public int degats_base = 10;
+    public float porteeAttaque_base = 1.5f;
+    public float delaiAttaque_base = 5;
+
+    public int degats;
+    public float porteeAttaque;
+    public float delaiAttaque;
     public float distanceDetection = 500000;
     public string nom = "";
     private Animator animator;
@@ -19,6 +23,22 @@ public class Ennemi : Entity
     public new void Start()
     {
         base.Start();
+     
+        if (data is EnnemiData)
+        {
+            EnnemiData Edata  = (EnnemiData)data;
+            degats_base = Edata.degats_base;
+            porteeAttaque_base = Edata.porteeAttaque_base;
+            delaiAttaque_base = Edata.delaiAttaque_base;
+            distanceDetection = Edata.distanceDetection;
+            nom = Edata.nom;   
+        }
+
+        degats = degats_base;
+        porteeAttaque = porteeAttaque_base;
+        delaiAttaque = delaiAttaque_base;
+
+     
         joueur = GameObject.FindGameObjectWithTag("Player")?.transform;
         if (joueur == null)
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");

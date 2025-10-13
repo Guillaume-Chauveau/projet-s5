@@ -3,12 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public string SampleScene;
-
     public GameObject settingsWindow;
     public void StartGame()
     {
-        SceneManager.LoadScene(SampleScene);
+        SceneManager.LoadScene("DebugEnvironnement");
     }
 
     public void SettingsButton()

@@ -1,14 +1,17 @@
 using UnityEngine;
 
-public class AttackState : IState
+public class EnnemiAttackState : EnnemiState
 {
-    public void Enter(Ennemi ennemi)
+
+    public EnnemiAttackState(Ennemi ennemi) : base(ennemi){}
+
+    public override void Enter()
     {
         ennemi.agent.ClearTarget();
         
     }
 
-    public void Update(Ennemi ennemi)
+    public override void Update()
     {
         if (ennemi.joueur == null) return;
 
@@ -17,21 +20,21 @@ public class AttackState : IState
             ennemi.FlipVersJoueur();
             if (distance > ennemi.porteeAttaque)
             {
-                ennemi.ChangerEtat(new ChaseState());
+                ennemi.ChangerEtat(new EnnemiChaseState(ennemi));
                 return;
             }
             else {
                 ennemi.JouerAnimation("Attack");
                 ennemi.tempsDerniereAttaque = Time.time;
-                Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " dégâts !");
+                Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " dï¿½gï¿½ts !");
                 ennemi.joueur.GetComponent<Player>().dealDammage(ennemi.degats);
 
             }
         }
     }
 
-    public void Exit(Ennemi ennemi)
+    public override void Exit()
     {
-        Debug.Log("Ennemi sort de l’état Attack");
+        Debug.Log("Ennemi sort de lï¿½ï¿½tat Attack");
     }
 }

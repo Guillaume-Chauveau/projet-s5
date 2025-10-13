@@ -14,7 +14,7 @@ public class Ennemi : Entity
     [HideInInspector] public float tempsDerniereAttaque = 0f;
     [HideInInspector] public AIAgent agent;
 
-    private IState etatActuel;
+    public EnnemiState etatActuel;
 
     public new void Start()
     {
@@ -25,26 +25,26 @@ public class Ennemi : Entity
         agent = GetComponent<AIAgent>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
-        ChangerEtat(new IdleState());
+        ChangerEtat(new EnnemiIdleState(this));
     }
 
     public void Update()
     {
         if (etatActuel != null)
-            etatActuel.Update(this);
+            etatActuel.Update();
     }
 
 
-    public void ChangerEtat(IState nouvelEtat)
+    public void ChangerEtat(EnnemiState nouvelEtat)
     {
         if (etatActuel != null)
-            etatActuel.Exit(this);
+            etatActuel.Exit();
 
         etatActuel = nouvelEtat;
         Debug.Log("etatActuel " + etatActuel);
         if (etatActuel != null)
         {
-            etatActuel.Enter(this);
+            etatActuel.Enter();
             Debug.Log("etatActuel " + etatActuel);
         }
     }

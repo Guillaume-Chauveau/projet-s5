@@ -1,16 +1,21 @@
 ﻿using UnityEngine;
 
-public class IdleState : IState
+public class EnnemiIdleState : EnnemiState
 {
-    public void Enter(Ennemi ennemi)
+
+    public EnnemiIdleState(Ennemi ennemi) : base(ennemi){}
+
+    public override void Enter()
     {
         Debug.Log("entre en Idle");
         ennemi.JouerAnimation("Idle");
     }
 
-    public void Update(Ennemi ennemi)
+    public override void Update()
     {
-        if (ennemi.joueur == null) return;
+        if (ennemi.joueur == null) {
+            return;
+        }
 
         float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.position);
         Debug.Log("Distance joueur = " + distance);
@@ -18,12 +23,12 @@ public class IdleState : IState
         if (distance <= ennemi.distanceDetection)
         {
             Debug.Log(" Changement vers Chase");
-            ennemi.ChangerEtat(new ChaseState());
+            ennemi.ChangerEtat(new EnnemiChaseState(ennemi));
         }
     }
 
 
-    public void Exit(Ennemi ennemi)
+    public override void Exit()
     {
         Debug.Log(" quitte l’Idle");
     }

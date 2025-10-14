@@ -1,14 +1,15 @@
 using UnityEngine;
 
-public class EnnemiChaseState : EnnemiState
+public class EnnemiFleeState : EnnemiState
 {
 
-    public EnnemiChaseState(Ennemi ennemi) : base(ennemi){}
+    public EnnemiFleeState(Ennemi ennemi) : base(ennemi){}
 
     public override void Enter()
     {
         Debug.Log("Ennemi entre de l�etat Chase");
         ennemi.agent.SetTarget(ennemi.joueur);
+        ennemi.agent.SetDistance(ennemi.porteeFuite);
         ennemi.JouerAnimation("Walk");
     }
 
@@ -16,11 +17,13 @@ public class EnnemiChaseState : EnnemiState
     {
         if (ennemi.joueur == null) return;
 
+        ennemi.agent.SetDistance(ennemi.porteeFuite);
+
         float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.position);
-        ennemi.FlipVersJoueur();
-        if (distance <= ennemi.porteeAttaque)
+        ennemi.FlipVersJoueur(false);
+        if (distance > ennemi.porteeFuite)
         {
-            ennemi.ChangerEtat(new EnnemiAttackState(ennemi));
+            ennemi.ChangerEtat(new EnnemiChaseState(ennemi));
         }
     }
 

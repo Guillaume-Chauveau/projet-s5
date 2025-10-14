@@ -1,0 +1,54 @@
+using UnityEngine;
+
+public class EnnemiAttackState : EnnemiState
+{
+
+    public EnnemiAttackState(Ennemi ennemi) : base(ennemi){}
+
+    public override void Enter()
+    {
+        ennemi.agent.ClearTarget();
+    }
+
+    public override void Update()
+    {
+        if (ennemi.joueur == null) return;
+
+        float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.position);
+        ennemi.FlipVersJoueur(true);
+        if (Time.time >= ennemi.tempsDerniereAttaque + ennemi.delaiAttaque) {     
+            if (distance > ennemi.porteeAttaque)
+            {
+                ennemi.ChangerEtat(new EnnemiChaseState(ennemi));
+                return;
+            }
+            else if(distance < ennemi.porteeFuite){
+                ennemi.ChangerEtat(new EnnemiFleeState(ennemi));
+                return;
+            }
+            else {
+                ennemi.JouerAnimation("Attack");
+                ennemi.tempsDerniereAttaque = Time.time;
+                Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
+                ennemi.joueur.GetComponent<Player>().dealDammage(ennemi.degats);
+
+            }
+        }
+        else{
+            if (distance > ennemi.porteeAttaque)
+            {
+                ennemi.ChangerEtat(new EnnemiChaseState(ennemi));
+                return;
+            }
+            else if(distance < ennemi.porteeFuite){
+                ennemi.ChangerEtat(new EnnemiFleeState(ennemi));
+                return;
+            }
+        }
+    }
+
+    public override void Exit()
+    {
+        Debug.Log("Ennemi sort de l��tat Attack");
+    }
+}

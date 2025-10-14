@@ -4,10 +4,12 @@ public class Ennemi : Entity
 {
     public int degats_base = 10;
     public float porteeAttaque_base = 1.5f;
+    public float porteeFuite_base = 0;
     public float delaiAttaque_base = 5;
 
     public int degats;
     public float porteeAttaque;
+    public float porteeFuite;
     public float delaiAttaque;
     public float distanceDetection = 500000;
     public string nom = "";
@@ -79,6 +81,27 @@ public class Ennemi : Entity
 
         animator.Play(animationName,0);
     }
+
+    public void JouerAnimationAfter(string etat, string old_etat)
+    {
+        if (animator == null) return;
+
+        // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
+        string animationName = nom + "_" + etat;
+        string oldAnimationName = nom + "_" + old_etat;
+
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+
+        // Vérifie si l'animation "Animation1" est terminée (normalizedTime >= 1)
+        if (state.IsName("oldAnimationName") && state.normalizedTime >= 1f) {
+            // Lancer la prochaine animation seulement après la fin de la précédente
+            animator.Play("animationName");
+        }
+    }
+
+
+
     public void dealDammage(int dammage)
     {
         
@@ -86,12 +109,18 @@ public class Ennemi : Entity
         this.JouerAnimation("Hurt");
     }
 
-    public void FlipVersJoueur()
+    public void FlipVersJoueur(bool ok)
     {
         if (joueur == null) return;
 
         // Si le joueur est à gauche → flip X = true, sinon false
-        this.sprite.flipX = (joueur.position.x < transform.position.x);
+        if(ok){
+            this.sprite.flipX = (joueur.position.x < transform.position.x);
+        }
+        else{
+            this.sprite.flipX = (joueur.position.x > transform.position.x);
+        }
+        
         
     }
 }

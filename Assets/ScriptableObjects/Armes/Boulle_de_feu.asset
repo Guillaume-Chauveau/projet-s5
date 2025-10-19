@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b9527757bfbc5740b8ec0704c51ff7d, type: 3}
   m_Name: Boulle_de_feu
   m_EditorClassIdentifier: Assembly-CSharp::ArmeData
-  nomArme: 
-  description: 
-  damage: 1
+  nomArme: boulle de feu
+  description: fireball
+  damage: 5
   cooldown: 1.5
+  range: 50
   armeModel: {fileID: 0}

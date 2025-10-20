@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Weapon : Items
+public class Weapon : MonoBehaviour
 {
     protected int level;
     public int damage;

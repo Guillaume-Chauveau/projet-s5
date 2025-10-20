@@ -10,4 +10,6 @@ public class EnnemiData : EntityData
     public float distanceDetection;
     public string nom;
 
+    public GameObject bulletPrefab; 
+
 }

@@ -13,8 +13,12 @@ public class Ennemi : Entity
     public float delaiAttaque;
     public float distanceDetection = 500000;
     public string nom = "";
+    
+    public GameObject bulletPrefab; 
+    
     private Animator animator;
     private SpriteRenderer sprite;
+
 
     [HideInInspector] public Transform joueur;
     [HideInInspector] public float tempsDerniereAttaque = 0f;
@@ -34,6 +38,8 @@ public class Ennemi : Entity
             delaiAttaque_base = Edata.delaiAttaque_base;
             distanceDetection = Edata.distanceDetection;
             nom = Edata.nom;   
+
+            bulletPrefab = Edata.bulletPrefab;
         }
 
         degats = degats_base;

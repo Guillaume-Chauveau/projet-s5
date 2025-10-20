@@ -29,9 +29,23 @@ public class EnnemiAttackState : EnnemiState
             else {
                 ennemi.JouerAnimation("Attack");
                 ennemi.tempsDerniereAttaque = Time.time;
-                Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
-                ennemi.joueur.GetComponent<Player>().dealDammage(ennemi.degats);
+                
 
+
+                if(ennemi.bulletPrefab != null){
+
+                    Debug.Log("summon");
+
+                    int bulletDefaultAngleAjustment = 0;
+                    Vector2 direction = (Vector2)(ennemi.transform.position - ennemi.joueur.position);
+
+                    GameObject bullet = GameObject.Instantiate(ennemi.bulletPrefab);
+                    
+                }
+                else{
+                    Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
+                    ennemi.joueur.GetComponent<Player>().dealDammage(ennemi.degats);
+                }
             }
         }
         else{

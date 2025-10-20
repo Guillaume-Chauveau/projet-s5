@@ -16,9 +16,10 @@ GameObject:
   - component: {fileID: 2857945105275296390}
   - component: {fileID: 206926765608881769}
   - component: {fileID: 8898104512423459524}
+  - component: {fileID: 532233403581595621}
   m_Layer: 0
   m_Name: Orc_0
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -143,12 +144,15 @@ MonoBehaviour:
   direction: {x: 0, y: 0}
   degats_base: 0
   porteeAttaque_base: 0
+  porteeFuite_base: 0
   delaiAttaque_base: 0
   degats: 0
   porteeAttaque: 0
+  porteeFuite: 0
   delaiAttaque: 0
   distanceDetection: 0
   nom: 
+  BulletPrefab: 
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}
@@ -264,3 +268,40 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!70 &532233403581595621
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702471743805231496}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.046931773, y: 0}
+  m_Size: {x: 0.13842176, y: 0.24000022}
+  m_Direction: 0

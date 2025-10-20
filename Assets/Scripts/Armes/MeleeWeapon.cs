@@ -1,15 +1,131 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MeleeWeapon : Weapon
 {
-    public void Attack()
+    // --- Paramètres de l'arme ---
+    public float attackRange;
+    public LayerMask EnnemiLayer;
+    private float lastAttackTime;
+    
+    // NOUVELLE RÉFÉRENCE: L'Animator de l'arme équipée (la Lance Enfant)
+    public Animator equippedWeaponAnimator; 
+    
+    // --- Partie arme qui suit le cursor ---
+    public Camera camera;
+    private float angle;
+    private Vector2 direction;
+    
+    // RÉFÉRENCE AU COLLIDER DE L'ENFANT (Lance)
+    private PolygonCollider2D weaponCollider; 
+
+    // Note: Les variables 'defaultAngleAjustment' et 'animator' ne sont plus nécessaires
+    // car le décalage est fixe (-90) et l'Animator est maintenant 'equippedWeaponAnimator'.
+    
+    // Le constructeur reste inchangé.
+    public MeleeWeapon(string name, int level, int damage, int cooldown, float critical)
     {
-        // Implémentation concrète
+        this.name = name;
+        this.level = level;
+        this.damage = damage;
+        this.cooldown = cooldown;
+        this.critical = critical;
     }
 
-    public void Levelup()
+    private void Start()
     {
-        // Implémentation concrète
+        camera = Camera.main;
+        
+        // 1. Trouver le Collider sur le GameObject enfant (la Lance)
+        // 'GetComponentInChildren' cherche le composant dans les enfants du Pivot.
+        weaponCollider = GetComponentInChildren<PolygonCollider2D>(); 
+
+        // 2. Vérifier si l'Animator a été assigné
+        if (equippedWeaponAnimator == null)
+        {
+             // On suppose que l'Animator est aussi sur l'enfant, on essaie de le trouver
+             equippedWeaponAnimator = GetComponentInChildren<Animator>();
+             if (equippedWeaponAnimator == null)
+             {
+                 Debug.LogError("L'Animator de l'arme équipée doit être assigné sur le Pivot ou trouvé sur l'enfant !");
+             }
+        }
+        
+        if (weaponCollider == null)
+        {
+            Debug.LogWarning("Aucun PolygonCollider2D trouvé sur l’arme !");
+        }
+        else
+        {
+            weaponCollider.isTrigger = true;
+            weaponCollider.enabled = false; // désactivé par défaut
+        }
     }
-    
+
+
+    void Update()
+    {
+        updateOrientation();
+        Attack();
+    }
+
+
+    // Cette fonction fait tourner le PIVOT (correct)
+    void updateOrientation()
+    {
+        Vector3 mousePosition = Mouse.current.position.ReadValue();
+        Vector3 worldMousePosition = camera.ScreenToWorldPoint(mousePosition);
+        
+        // La position du Pivot est utilisée comme point de référence
+        direction = (Vector2)(worldMousePosition - transform.position);
+
+        angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        
+        // Le -90 qui fonctionne : il tourne le Pivot pour que son Axe Y Local pointe vers le curseur
+        transform.rotation = Quaternion.Euler(0, 0, angle); 
+    }
+
+
+    void Attack()
+    {
+        // Utilisation du cooldown du Pivot
+        if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
+        lastAttackTime = Time.time;
+
+        // Lance l'animation via l'Animator de l'ENFANT
+        equippedWeaponAnimator.SetTrigger("Attack");
+    }
+
+
+    public void DoDamage()
+    {
+        // Active le collider trouvé sur l'enfant
+        if (weaponCollider != null)
+        {
+            weaponCollider.enabled = true;
+            Debug.Log("Collider activé — prêt à infliger des dégâts !");
+        }
+    }
+
+    public void EndDamage()
+    {
+        // Désactive le collider sur l'enfant
+        if (weaponCollider != null)
+        {
+            weaponCollider.enabled = false;
+            Debug.Log("Collider désactivé — fin de l'attaque.");
+        }
+    }
+
+    // Le OnTriggerEnter2D doit rester ici pour gérer les dégâts 
+    // lorsque le collider de l'enfant touche un ennemi.
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Ennemi ennemi = collision.GetComponent<Ennemi>();
+        if (ennemi != null)
+        {
+            ennemi.dealDammage(damage); 
+            Debug.Log($"Coup porté sur {ennemi.name} !");
+        }
+    }
 }

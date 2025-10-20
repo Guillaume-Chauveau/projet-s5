@@ -1451,7 +1451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 3
   cooldown: 0
-  attackRange: 1
+  attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0

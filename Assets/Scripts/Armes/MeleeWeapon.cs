@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class MeleeWeapon : Weapon
 {
     // --- Paramètres de l'arme ---
-    public float attackRange = 1f;
+    public float attackRange;
     public LayerMask EnnemiLayer;
     private float lastAttackTime;
     

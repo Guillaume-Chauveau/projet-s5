@@ -37,6 +37,7 @@ public class Ennemi : Entity
             porteeAttaque_base = Edata.porteeAttaque_base;
             delaiAttaque_base = Edata.delaiAttaque_base;
             distanceDetection = Edata.distanceDetection;
+            porteeFuite_base = Edata.porteeFuite_base;
             nom = Edata.nom;   
 
             bulletPrefab = Edata.bulletPrefab;
@@ -45,6 +46,7 @@ public class Ennemi : Entity
         degats = degats_base;
         porteeAttaque = porteeAttaque_base;
         delaiAttaque = delaiAttaque_base;
+        porteeFuite = porteeFuite_base;
 
      
         joueur = GameObject.FindGameObjectWithTag("Player")?.transform;
@@ -110,9 +112,15 @@ public class Ennemi : Entity
 
     public void dealDammage(int dammage)
     {
-        
-        base.dealDammage(dammage);
-        this.JouerAnimation("Hurt");
+        if(dammage >= pv)
+        {
+            this.death();
+        }
+        else
+        {
+            base.dealDammage(dammage);
+            this.JouerAnimation("Hurt");
+        }
     }
 
     public void FlipVersJoueur(bool ok)
@@ -129,4 +137,9 @@ public class Ennemi : Entity
         
         
     }
+
+    public void death()
+    {
+        Destroy(gameObject);
+    } 
 }

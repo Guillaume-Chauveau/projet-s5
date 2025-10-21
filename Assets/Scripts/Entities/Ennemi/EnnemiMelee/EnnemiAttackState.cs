@@ -37,9 +37,17 @@ public class EnnemiAttackState : EnnemiState
                     Debug.Log("summon");
 
                     int bulletDefaultAngleAjustment = 0;
-                    Vector2 direction = (Vector2)(ennemi.transform.position - ennemi.joueur.position);
+                    Vector2 direction = (Vector2)(ennemi.joueur.position - ennemi.transform.position);
 
-                    GameObject bullet = GameObject.Instantiate(ennemi.bulletPrefab);
+                    GameObject bullet = GameObject.Instantiate(ennemi.bulletPrefab, ennemi.transform.position, ennemi.transform.rotation * Quaternion.Euler(0, 0, bulletDefaultAngleAjustment));
+
+                    if (bullet.TryGetComponent<BulletEnnemy>(out BulletEnnemy bulletScript))
+                    {
+                        bulletScript.damage = ennemi.degats;
+                        bulletScript.direction = direction;
+
+                        Debug.LogError("direction:" + direction);
+                    }
                     
                 }
                 else{

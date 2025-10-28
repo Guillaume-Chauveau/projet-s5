@@ -29,10 +29,7 @@ public class AIAgent : MonoBehaviour
         }
 
         distanceToTarget = Vector2.Distance(transform.position, target.position);
-        if ((transform.position.x- target.position.x)>0)
-        {
-            Debug.Log("flip");
-        }
+
         if (distanceToTarget<= stopDistanceThreshold)
         {
             path.destination = transform.position; // stop à proximité

@@ -23,8 +23,20 @@ public class AttackState : IState
             else {
                 ennemi.JouerAnimation("Attack");
                 ennemi.tempsDerniereAttaque = Time.time;
-                Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " dégâts !");
-                ennemi.joueur.GetComponent<Player>().dealDammage(ennemi.degats);
+                Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " dï¿½gï¿½ts !");
+                var player = ennemi.joueur.GetComponent<Player>();
+                player.dealDammage(ennemi.degats);
+
+                // Si l'ennemi possÃ¨de un effet Ã  appliquer au contact, l'appliquer au joueur
+                var effectOnHit = ennemi.GetComponent<EffectOnHit>();
+                if (effectOnHit != null && effectOnHit.effectPrefab != null)
+                {
+                    var manager = player.GetComponent<effetManager>();
+                    if (manager != null)
+                    {
+                        manager.AddEffect(effectOnHit.effectPrefab, effectOnHit.stacks);
+                    }
+                }
 
             }
         }
@@ -32,6 +44,6 @@ public class AttackState : IState
 
     public void Exit(Ennemi ennemi)
     {
-        Debug.Log("Ennemi sort de l’état Attack");
+        Debug.Log("Ennemi sort de lï¿½ï¿½tat Attack");
     }
 }

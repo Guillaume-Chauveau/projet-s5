@@ -1,0 +1,101 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class effetManager : MonoBehaviour
+{
+    // Instances d'effets actifs (composants créés à l'exécution)
+    private List<Ieffet> activeEffects = new List<Ieffet>();
+
+    // Petit accumulateur pour les ticks par seconde si certains effets sont basés sur le temps
+    void Update()
+    {
+        float dt = Time.deltaTime;
+        // We iterate a copy because effects may remove themselves
+        for (int i = activeEffects.Count - 1; i >= 0; i--)
+        {
+            var eff = activeEffects[i];
+            if (eff == null) continue;
+
+            bool finished = eff.Tick(dt, this.gameObject);
+            if (finished)
+            {
+                eff.OnEnd(this.gameObject);
+                // remove and destroy component
+                activeEffects.RemoveAt(i);
+                Destroy(eff);
+            }
+        }
+    }
+
+    // Applique un effet à ce GameObject. Passez un prefab Ieffet (composant) ou le type de composant.
+    // Le prefab doit être placé dans Resources ou référencé directement dans l'inspecteur et passé en paramètre.
+    public Ieffet AddEffect(Ieffet effectPrefab, int stacks = 1)
+    {
+        if (effectPrefab == null) return null;
+
+    // Si empilable et qu'un effet du même type existe déjà, on l'empile
+        foreach (var e in activeEffects)
+        {
+            if (e == null) continue;
+            if (e.GetType() == effectPrefab.GetType())
+            {
+                if (e.stackable)
+                {
+                    int before = e.stacks;
+                    e.OnStack(stacks);
+                    Debug.Log(this.gameObject.name + " reçoit l'effet '" + e.nom + "' (empilé : " + before + " -> " + e.stacks + ")");
+                    return e;
+                }
+                else
+                {
+                    // refresh duration
+                    e.Initialize(1);
+                    Debug.Log(this.gameObject.name + " reçoit l'effet '" + e.nom + "' (rafraîchi)");
+                    return e;
+                }
+            }
+        }
+
+    // sinon, instancier une nouvelle instance du composant sur ce GameObject
+        var newEff = this.gameObject.AddComponent(effectPrefab.GetType()) as Ieffet;
+        if (newEff == null)
+        {
+            Debug.LogError("Failed to add effect component of type " + effectPrefab.GetType());
+            return null;
+        }
+
+        // copier les paramètres depuis le prefab (champs)
+        CopyEffectFields(effectPrefab, newEff);
+        newEff.Initialize(stacks);
+        activeEffects.Add(newEff);
+        Debug.Log(this.gameObject.name + " reçoit un nouvel effet '" + newEff.nom + "' (stacks: " + newEff.stacks + ")");
+        return newEff;
+    }
+
+    // Supprime tous les effets d'un type donné
+    public void RemoveEffectsOfType<T>() where T : Ieffet
+    {
+        for (int i = activeEffects.Count - 1; i >= 0; i--)
+        {
+            if (activeEffects[i] is T)
+            {
+                var e = activeEffects[i];
+                e.OnEnd(this.gameObject);
+                Destroy(e);
+                activeEffects.RemoveAt(i);
+            }
+        }
+    }
+
+    // Utilitaire : copie des champs sérialisés du prefab vers l'instance (copie superficielle)
+    private void CopyEffectFields(Ieffet from, Ieffet to)
+    {
+        to.nom = from.nom;
+        to.dureeMax = from.dureeMax;
+        to.degat = from.degat;
+        to.ralentisementDeplacement = from.ralentisementDeplacement;
+        to.ralentisementAttack = from.ralentisementAttack;
+        to.stackable = from.stackable;
+        to.maxStacks = from.maxStacks;
+    }
+}

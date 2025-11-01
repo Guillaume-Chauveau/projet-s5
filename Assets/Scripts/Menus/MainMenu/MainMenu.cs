@@ -43,4 +43,10 @@ public class MainMenu : MonoBehaviour
         // (ne fonctionne pas dans l’éditeur Unity, seulement après le build)
         Application.Quit();
     }
+    // Méthode appelée lorsqu’on clique sur le bouton "MainMenu"
+    public void MainMenus()
+    {
+        // Charge la scène des crédits nommée "MainMenu"
+        SceneManager.LoadScene("MainMenu");
+    }
 }

@@ -13,11 +13,11 @@ public class EnnemiIdleState : EnnemiState
 
     public override void Update()
     {
-        if (ennemi.joueur == null) {
+        if (ennemi.joueur.transform == null) {
             return;
         }
 
-        float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.position);
+        float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.transform.position);
         Debug.Log("Distance joueur = " + distance);
 
         if (distance <= ennemi.distanceDetection)

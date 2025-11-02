@@ -34,6 +34,11 @@ public class perlin : MonoBehaviour{
         CreateObstacleList();
         GenerateMap();
         GenerateWalls();
+
+        tileMapObstacles.GetComponent<TilemapCollider2D>().enabled = false;
+        tileMapObstacles.GetComponent<TilemapCollider2D>().enabled = true;
+
+        AstarPath.active.Scan();
     }
 
     void CreateTileset()

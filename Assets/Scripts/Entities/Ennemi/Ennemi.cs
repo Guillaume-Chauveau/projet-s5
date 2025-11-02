@@ -19,8 +19,7 @@ public class Ennemi : Entity
     private Animator animator;
     private SpriteRenderer sprite;
 
-
-    [HideInInspector] public Transform joueur;
+    [HideInInspector] public Player joueur;
     [HideInInspector] public float tempsDerniereAttaque = 0f;
     [HideInInspector] public AIAgent agent;
 
@@ -49,7 +48,7 @@ public class Ennemi : Entity
         porteeFuite = porteeFuite_base;
 
      
-        joueur = GameObject.FindGameObjectWithTag("Player")?.transform;
+        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();;
         if (joueur == null)
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
         agent = GetComponent<AIAgent>();
@@ -129,10 +128,10 @@ public class Ennemi : Entity
 
         // Si le joueur est à gauche → flip X = true, sinon false
         if(ok){
-            this.sprite.flipX = (joueur.position.x < transform.position.x);
+            this.sprite.flipX = (joueur.transform.position.x < transform.position.x);
         }
         else{
-            this.sprite.flipX = (joueur.position.x > transform.position.x);
+            this.sprite.flipX = (joueur.transform.position.x > transform.position.x);
         }
         
         

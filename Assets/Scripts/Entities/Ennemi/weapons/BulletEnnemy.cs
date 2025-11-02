@@ -11,7 +11,7 @@ public class BulletEnnemy : MonoBehaviour
     public Rigidbody2D rb;
 
 
-    private void Start()
+    public void Start()
     {
         c1 = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();

@@ -12,9 +12,9 @@ public class EnnemiAttackState : EnnemiState
 
     public override void Update()
     {
-        if (ennemi.joueur == null) return;
+        if (ennemi.joueur.transform == null) return;
 
-        float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.position);
+        float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.transform.position);
         ennemi.FlipVersJoueur(true);
         if (Time.time >= ennemi.tempsDerniereAttaque + ennemi.delaiAttaque) {     
             if (distance > ennemi.porteeAttaque)
@@ -37,7 +37,7 @@ public class EnnemiAttackState : EnnemiState
                     Debug.Log("summon");
 
                     int bulletDefaultAngleAjustment = 0;
-                    Vector2 direction = (Vector2)(ennemi.joueur.position - ennemi.transform.position);
+                    Vector2 direction = (Vector2)(ennemi.joueur.transform.position - ennemi.transform.position);
 
                     GameObject bullet = GameObject.Instantiate(ennemi.bulletPrefab, ennemi.transform.position, ennemi.transform.rotation * Quaternion.Euler(0, 0, bulletDefaultAngleAjustment));
 
@@ -46,13 +46,18 @@ public class EnnemiAttackState : EnnemiState
                         bulletScript.damage = ennemi.degats;
                         bulletScript.direction = direction;
 
-                        Debug.LogError("direction:" + direction);
                     }
+                    if (bullet.TryGetComponent<GuidedBulletEnnemy>(out GuidedBulletEnnemy guidedBulletScript))
+                    {
+                        guidedBulletScript.target = ennemi.joueur;
+                    }
+
+                    
                     
                 }
                 else{
                     Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
-                    ennemi.joueur.GetComponent<Player>().dealDammage(ennemi.degats);
+                    ennemi.dealDammage(ennemi.degats);
                 }
             }
         }

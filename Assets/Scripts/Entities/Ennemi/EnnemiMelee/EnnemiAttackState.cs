@@ -52,12 +52,10 @@ public class EnnemiAttackState : EnnemiState
                         guidedBulletScript.target = ennemi.joueur;
                     }
 
-                    
-                    
                 }
                 else{
                     Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
-                    ennemi.dealDammage(ennemi.degats);
+                    ennemi.joueur.dealDammage(ennemi.degats);
                 }
             }
         }

@@ -1,0 +1,2717 @@
+fileFormatVersion: 2
+guid: a36e2f7f9a1545c49a24c42eccd26a89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3808499316555053427
+    second: Bow Level 1A_0
+  - first:
+      213: 4063464042490874139
+    second: Bow Level 1A_1
+  - first:
+      213: 2441201840362582495
+    second: Bow Level 1A_2
+  - first:
+      213: -6426645546687606188
+    second: Bow Level 1A_3
+  - first:
+      213: 740320958158941168
+    second: Bow Level 1A_4
+  - first:
+      213: -8723217036027592746
+    second: Bow Level 1A_5
+  - first:
+      213: -1493791566596753708
+    second: Bow Level 1A_6
+  - first:
+      213: -7421041830531595116
+    second: Bow Level 1A_7
+  - first:
+      213: -2393294320592736540
+    second: Bow Level 1A_8
+  - first:
+      213: -5037352751143025750
+    second: Bow Level 1A_9
+  - first:
+      213: -1378804501887944288
+    second: Bow Level 1A_10
+  - first:
+      213: -3159573708972994941
+    second: Bow Level 1A_11
+  - first:
+      213: -5468707199547551360
+    second: Bow Level 1A_12
+  - first:
+      213: 5416744486254238373
+    second: Bow Level 1A_13
+  - first:
+      213: 760516273932707847
+    second: Bow Level 1A_14
+  - first:
+      213: -8900982507296442620
+    second: Bow Level 1A_15
+  - first:
+      213: 4864992860664585029
+    second: Bow Level 1A_16
+  - first:
+      213: 7062892472408180611
+    second: Bow Level 1A_17
+  - first:
+      213: -817761043568458159
+    second: Bow Level 1A_18
+  - first:
+      213: 7067841723960805155
+    second: Bow Level 1A_19
+  - first:
+      213: 8335506534993675706
+    second: Bow Level 1A_20
+  - first:
+      213: -3750288819962784939
+    second: Bow Level 1A_21
+  - first:
+      213: 4108031521155280934
+    second: Bow Level 1A_22
+  - first:
+      213: -1330401549677930965
+    second: Bow Level 1A_23
+  - first:
+      213: 9206890372274265590
+    second: Bow Level 1A_24
+  - first:
+      213: -7927930877025192954
+    second: Bow Level 1A_25
+  - first:
+      213: 2935697263708128046
+    second: Bow Level 1A_26
+  - first:
+      213: 4407279377762853409
+    second: Bow Level 1A_27
+  - first:
+      213: 5678381341218039690
+    second: Bow Level 1A_28
+  - first:
+      213: 1065445772805383527
+    second: Bow Level 1A_29
+  - first:
+      213: -6247736834035290881
+    second: Bow Level 1A_30
+  - first:
+      213: -9098778793054378878
+    second: Bow Level 1A_31
+  - first:
+      213: 6135086439041840877
+    second: Bow Level 1A_32
+  - first:
+      213: 6933572079005134773
+    second: Bow Level 1A_33
+  - first:
+      213: -8315195459554970718
+    second: Bow Level 1A_34
+  - first:
+      213: -6653524268127141293
+    second: Bow Level 1A_35
+  - first:
+      213: -3571022833386873228
+    second: Bow Level 1A_36
+  - first:
+      213: 2153273258160137709
+    second: Bow Level 1A_37
+  - first:
+      213: 1031727064902098589
+    second: Bow Level 1A_38
+  - first:
+      213: -7285281270222271405
+    second: Bow Level 1A_39
+  - first:
+      213: 9057810924354315961
+    second: Bow Level 1A_40
+  - first:
+      213: -170092507802721569
+    second: Bow Level 1A_41
+  - first:
+      213: -1088656964926915644
+    second: Bow Level 1A_42
+  - first:
+      213: -59068387446107051
+    second: Bow Level 1A_43
+  - first:
+      213: 5555167838530650021
+    second: Bow Level 1A_44
+  - first:
+      213: -2603687242917704766
+    second: Bow Level 1A_45
+  - first:
+      213: 4106247202006366334
+    second: Bow Level 1A_46
+  - first:
+      213: 2724734703243734898
+    second: Bow Level 1A_47
+  - first:
+      213: 6072427622125070627
+    second: Bow Level 1A_48
+  - first:
+      213: 2386922540804188105
+    second: Bow Level 1A_49
+  - first:
+      213: -7748204198468886291
+    second: Bow Level 1A_50
+  - first:
+      213: 2146724788184698733
+    second: Bow Level 1A_51
+  - first:
+      213: 7184318727874272374
+    second: Bow Level 1A_52
+  - first:
+      213: -5545287067064832399
+    second: Bow Level 1A_53
+  - first:
+      213: 7594209190878582940
+    second: Bow Level 1A_54
+  - first:
+      213: 349449146658314624
+    second: Bow Level 1A_55
+  - first:
+      213: -1694296240698033129
+    second: Bow Level 1A_56
+  - first:
+      213: -2147726062649096768
+    second: Bow Level 1A_57
+  - first:
+      213: -3128243257586944603
+    second: Bow Level 1A_58
+  - first:
+      213: -6910580326666818148
+    second: Bow Level 1A_59
+  - first:
+      213: 541088086452050509
+    second: Bow Level 1A_60
+  - first:
+      213: -2794308159399494972
+    second: Bow Level 1A_61
+  - first:
+      213: 29090142137451530
+    second: Bow Level 1A_62
+  - first:
+      213: 4575294825206029583
+    second: Bow Level 1A_63
+  - first:
+      213: 1060337543847734176
+    second: Bow Level 1A_64
+  - first:
+      213: -3566521902323038736
+    second: Bow Level 1A_65
+  - first:
+      213: 8183793617662518885
+    second: Bow Level 1A_66
+  - first:
+      213: 1210933719676376174
+    second: Bow Level 1A_67
+  - first:
+      213: -7681549494921508141
+    second: Bow Level 1A_68
+  - first:
+      213: 9159093566103846673
+    second: Bow Level 1A_69
+  - first:
+      213: -3924557097850092294
+    second: Bow Level 1A_70
+  - first:
+      213: 5890046182915254512
+    second: Bow Level 1A_71
+  - first:
+      213: 8873333304259171919
+    second: Bow Level 1A_72
+  - first:
+      213: -4321778480220596775
+    second: Bow Level 1A_73
+  - first:
+      213: 8203964441946955729
+    second: Bow Level 1A_74
+  - first:
+      213: 3837983941547518626
+    second: Bow Level 1A_75
+  - first:
+      213: -600251508280573908
+    second: Bow Level 1A_76
+  - first:
+      213: 2356945876668492933
+    second: Bow Level 1A_77
+  - first:
+      213: -583948240015303165
+    second: Bow Level 1A_78
+  - first:
+      213: 6930913347153688468
+    second: Bow Level 1A_79
+  - first:
+      213: 796759815012913683
+    second: Bow Level 1A_80
+  - first:
+      213: -7210423790667729124
+    second: Bow Level 1A_81
+  - first:
+      213: -7112352545211390449
+    second: Bow Level 1A_82
+  - first:
+      213: -345664429904830124
+    second: Bow Level 1A_83
+  - first:
+      213: -5813974494819210281
+    second: Bow Level 1A_84
+  - first:
+      213: -5307592362819180183
+    second: Bow Level 1A_85
+  - first:
+      213: -7893823187022438187
+    second: Bow Level 1A_86
+  - first:
+      213: -2249793587721039397
+    second: Bow Level 1A_87
+  - first:
+      213: -4840674818543009865
+    second: Bow Level 1A_88
+  - first:
+      213: -1566914488581853778
+    second: Bow Level 1A_89
+  - first:
+      213: -984080453777509240
+    second: Bow Level 1A_90
+  - first:
+      213: -6144220077581295789
+    second: Bow Level 1A_91
+  - first:
+      213: 3745029674313242149
+    second: Bow Level 1A_92
+  - first:
+      213: -7696794295928348535
+    second: Bow Level 1A_93
+  - first:
+      213: 8100802199985097223
+    second: Bow Level 1A_94
+  - first:
+      213: 5337107907395711864
+    second: Bow Level 1A_95
+  - first:
+      213: -6566167146958916740
+    second: Bow Level 1A_96
+  - first:
+      213: 8608167558268775278
+    second: Bow Level 1A_97
+  - first:
+      213: 3283719230218174859
+    second: Bow Level 1A_98
+  - first:
+      213: 913129405682302242
+    second: Bow Level 1A_99
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bow Level 1A_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 2097
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d860b65cc0e752bc0800000000000000
+      internalID: -3808499316555053427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_1
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 2095
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19cd3a7403546830800000000000000
+      internalID: 4063464042490874139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_2
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 2097
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd177d7c324e0e120800000000000000
+      internalID: 2441201840362582495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_3
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 2097
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 452d654dce7ffc6a0800000000000000
+      internalID: -6426645546687606188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_4
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 1951
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb27d23df5264a00800000000000000
+      internalID: 740320958158941168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_5
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 1950
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df70f4c258e0f680800000000000000
+      internalID: -8723217036027592746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_6
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1951
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6b6801c7cf44be0800000000000000
+      internalID: -1493791566596753708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_7
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 1950
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49489d306c9230990800000000000000
+      internalID: -7421041830531595116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_8
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1774
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee2c12ee7f49ced0800000000000000
+      internalID: -2393294320592736540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_9
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 1775
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa388c3ac5ab71ab0800000000000000
+      internalID: -5037352751143025750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_10
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 1774
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9724a5c908ddce0800000000000000
+      internalID: -1378804501887944288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_11
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1774
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e400ba370f624d0800000000000000
+      internalID: -3159573708972994941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_12
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 1624
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081d856c6cf3b14b0800000000000000
+      internalID: -5468707199547551360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_13
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 1624
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa5d3e39642c2b40800000000000000
+      internalID: 5416744486254238373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_14
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1624
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708a9a19585ed8a00800000000000000
+      internalID: 760516273932707847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_15
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1624
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40731aca19b597480800000000000000
+      internalID: -8900982507296442620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_16
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1472
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b59be1b3de38340800000000000000
+      internalID: 4864992860664585029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_17
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1472
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3878ba8684f640260800000000000000
+      internalID: 7062892472408180611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_18
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1472
+        width: 32
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15603fed9aab6a4f0800000000000000
+      internalID: -817761043568458159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_19
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1472
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3274e55d994061260800000000000000
+      internalID: 7067841723960805155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_20
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1332
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5ce39b70bada370800000000000000
+      internalID: 8335506534993675706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_21
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 1332
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553dff8203c44fbc0800000000000000
+      internalID: -3750288819962784939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_22
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 1332
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620719837e8a20930800000000000000
+      internalID: 4108031521155280934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_23
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1332
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2651ded6d6798de0800000000000000
+      internalID: -1330401549677930965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_24
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1152
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd1f5d630275cf70800000000000000
+      internalID: 9206890372274265590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_25
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1152
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604ff0f0fd45af190800000000000000
+      internalID: -7927930877025192954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_26
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 1152
+        width: 32
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e23c86b7b11bdb820800000000000000
+      internalID: 2935697263708128046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_27
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1152
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122a5794e3dc92d30800000000000000
+      internalID: 4407279377762853409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_28
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 986
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a87e1869eb9adce40800000000000000
+      internalID: 5678381341218039690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_29
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 987
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765a18f094939ce00800000000000000
+      internalID: 1065445772805383527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_30
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 988
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffce33d83749b49a0800000000000000
+      internalID: -6247736834035290881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_31
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 987
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284e22625e4aab180800000000000000
+      internalID: -9098778793054378878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_32
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 832
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6b7697c94342550800000000000000
+      internalID: 6135086439041840877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_33
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 832
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bfeaa9f11ff83060800000000000000
+      internalID: 6933572079005134773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_34
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 831
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3f84b09cd7a9c80800000000000000
+      internalID: -8315195459554970718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_35
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 832
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35247d51eeee9a3a0800000000000000
+      internalID: -6653524268127141293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_36
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 672
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e9a2337ad217ec0800000000000000
+      internalID: -3571022833386873228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_37
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 672
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5abf8ae96f1ed10800000000000000
+      internalID: 2153273258160137709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_38
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 671
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e55a89c4e615e00800000000000000
+      internalID: 1031727064902098589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_39
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 672
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35c4897a84b75ea90800000000000000
+      internalID: -7285281270222271405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_40
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 499
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6aacc9b0fc3bd70800000000000000
+      internalID: 9057810924354315961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_41
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 499
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd2a67de3c5b3adf0800000000000000
+      internalID: -170092507802721569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_42
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 499
+        width: 32
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbb643224054e0f0800000000000000
+      internalID: -1088656964926915644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_43
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 499
+        width: 22
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554d1d45d952e2ff0800000000000000
+      internalID: -59068387446107051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_44
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 352
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af3b4377bbe71d40800000000000000
+      internalID: 5555167838530650021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_45
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 352
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb8cab5f38dddbd0800000000000000
+      internalID: -2603687242917704766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_46
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 352
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78f78b03125cf830800000000000000
+      internalID: 4106247202006366334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_47
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 352
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fa50eb6c330d520800000000000000
+      internalID: 2724734703243734898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_48
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 174
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329e80dcfb8954450800000000000000
+      internalID: 6072427622125070627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_49
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 174
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7a107876d002120800000000000000
+      internalID: 2386922540804188105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_50
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 174
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0621f4559d87490800000000000000
+      internalID: -7748204198468886291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_51
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 174
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6f464e22d2bacd10800000000000000
+      internalID: 2146724788184698733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_52
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 93
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67cd120a1d3d3b360800000000000000
+      internalID: 7184318727874272374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_53
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 152
+        width: 21
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e680eeace2b03b0800000000000000
+      internalID: -5545287067064832399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_54
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 142
+        width: 51
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c981354f50d046960800000000000000
+      internalID: 7594209190878582940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_55
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 132
+        width: 105
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089d1adb52e79d400800000000000000
+      internalID: 349449146658314624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_56
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71cf9ecbb86ac78e0800000000000000
+      internalID: -1694296240698033129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_57
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5c3f0768eb132e0800000000000000
+      internalID: -2147726062649096768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_58
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a5f484d45f3694d0800000000000000
+      internalID: -3128243257586944603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_59
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9da8358ecfa810a0800000000000000
+      internalID: -6910580326666818148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_60
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a9b217fb4528700800000000000000
+      internalID: 541088086452050509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_61
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca740ea88f9839d0800000000000000
+      internalID: -2794308159399494972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_62
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0481948459576000800000000000000
+      internalID: 29090142137451530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_63
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 80
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d961f0766be7f30800000000000000
+      internalID: 4575294825206029583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_64
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 92
+        width: 69
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abed03d06317be00800000000000000
+      internalID: 1060337543847734176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_65
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 82
+        width: 93
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f58260e93b218ec0800000000000000
+      internalID: -3566521902323038736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_66
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56622e78feca29170800000000000000
+      internalID: 8183793617662518885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_67
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e645adf5dc91ec010800000000000000
+      internalID: 1210933719676376174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_68
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da4f96de67a56590800000000000000
+      internalID: -7681549494921508141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_69
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f7f284213ab1f70800000000000000
+      internalID: 9159093566103846673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_70
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af448e9dc1c2989c0800000000000000
+      internalID: -3924557097850092294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_71
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f82f4bebc5adb150800000000000000
+      internalID: 5890046182915254512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_72
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f46d20690a9642b70800000000000000
+      internalID: 8873333304259171919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_73
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 68
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d51688be55f504c0800000000000000
+      internalID: -4321778480220596775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_74
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 72
+        width: 69
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df1f2881365ad170800000000000000
+      internalID: 8203964441946955729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_75
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 47
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aae7917f02434530800000000000000
+      internalID: 3837983941547518626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_76
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 50
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c204b09fe6a7ba7f0800000000000000
+      internalID: -600251508280573908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_77
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 50
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ca5a589cd85b020800000000000000
+      internalID: 2356945876668492933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_78
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 50
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e5caa6b2665e7f0800000000000000
+      internalID: -583948240015303165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_79
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 50
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497fb1ab7fc8f2060800000000000000
+      internalID: 6930913347153688468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_80
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 50
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312962194d8ae0b00800000000000000
+      internalID: 796759815012913683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_81
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 50
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17793dc3cd6feb90800000000000000
+      internalID: -7210423790667729124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_82
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 22
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0664510b09db4d90800000000000000
+      internalID: -7112352545211390449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_83
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 28
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 451e80c4804f33bf0800000000000000
+      internalID: -345664429904830124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_84
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 28
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dbae1f200d905fa0800000000000000
+      internalID: -5813974494819210281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_85
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 28
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9692699edd4a756b0800000000000000
+      internalID: -5307592362819180183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_86
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 28
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d029c972a1837290800000000000000
+      internalID: -7893823187022438187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_87
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 28
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd19fe1e6a027c0e0800000000000000
+      internalID: -2249793587721039397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_88
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 28
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bfb09746e772dcb0800000000000000
+      internalID: -4840674818543009865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_89
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 155
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead6aa21393314ae0800000000000000
+      internalID: -1566914488581853778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_90
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 884bf2a8a08d752f0800000000000000
+      internalID: -984080453777509240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_91
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f91f594685bbaa0800000000000000
+      internalID: -6144220077581295789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_92
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526dcb295a409f330800000000000000
+      internalID: 3745029674313242149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_93
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98020f10e5e7f2590800000000000000
+      internalID: -7696794295928348535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_94
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a80d55ea4db6070800000000000000
+      internalID: 8100802199985097223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_95
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873ff345d57311a40800000000000000
+      internalID: 5337107907395711864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_96
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 4
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c737ca5d4c940e4a0800000000000000
+      internalID: -6566167146958916740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_97
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6be6a549ca567770800000000000000
+      internalID: 8608167558268775278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_98
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 4
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b810643fd3d129d20800000000000000
+      internalID: 3283719230218174859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bow Level 1A_99
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 8
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22d38a34b561cac00800000000000000
+      internalID: 913129405682302242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bow Level 1A_0: -3808499316555053427
+      Bow Level 1A_1: 4063464042490874139
+      Bow Level 1A_10: -1378804501887944288
+      Bow Level 1A_11: -3159573708972994941
+      Bow Level 1A_12: -5468707199547551360
+      Bow Level 1A_13: 5416744486254238373
+      Bow Level 1A_14: 760516273932707847
+      Bow Level 1A_15: -8900982507296442620
+      Bow Level 1A_16: 4864992860664585029
+      Bow Level 1A_17: 7062892472408180611
+      Bow Level 1A_18: -817761043568458159
+      Bow Level 1A_19: 7067841723960805155
+      Bow Level 1A_2: 2441201840362582495
+      Bow Level 1A_20: 8335506534993675706
+      Bow Level 1A_21: -3750288819962784939
+      Bow Level 1A_22: 4108031521155280934
+      Bow Level 1A_23: -1330401549677930965
+      Bow Level 1A_24: 9206890372274265590
+      Bow Level 1A_25: -7927930877025192954
+      Bow Level 1A_26: 2935697263708128046
+      Bow Level 1A_27: 4407279377762853409
+      Bow Level 1A_28: 5678381341218039690
+      Bow Level 1A_29: 1065445772805383527
+      Bow Level 1A_3: -6426645546687606188
+      Bow Level 1A_30: -6247736834035290881
+      Bow Level 1A_31: -9098778793054378878
+      Bow Level 1A_32: 6135086439041840877
+      Bow Level 1A_33: 6933572079005134773
+      Bow Level 1A_34: -8315195459554970718
+      Bow Level 1A_35: -6653524268127141293
+      Bow Level 1A_36: -3571022833386873228
+      Bow Level 1A_37: 2153273258160137709
+      Bow Level 1A_38: 1031727064902098589
+      Bow Level 1A_39: -7285281270222271405
+      Bow Level 1A_4: 740320958158941168
+      Bow Level 1A_40: 9057810924354315961
+      Bow Level 1A_41: -170092507802721569
+      Bow Level 1A_42: -1088656964926915644
+      Bow Level 1A_43: -59068387446107051
+      Bow Level 1A_44: 5555167838530650021
+      Bow Level 1A_45: -2603687242917704766
+      Bow Level 1A_46: 4106247202006366334
+      Bow Level 1A_47: 2724734703243734898
+      Bow Level 1A_48: 6072427622125070627
+      Bow Level 1A_49: 2386922540804188105
+      Bow Level 1A_5: -8723217036027592746
+      Bow Level 1A_50: -7748204198468886291
+      Bow Level 1A_51: 2146724788184698733
+      Bow Level 1A_52: 7184318727874272374
+      Bow Level 1A_53: -5545287067064832399
+      Bow Level 1A_54: 7594209190878582940
+      Bow Level 1A_55: 349449146658314624
+      Bow Level 1A_56: -1694296240698033129
+      Bow Level 1A_57: -2147726062649096768
+      Bow Level 1A_58: -3128243257586944603
+      Bow Level 1A_59: -6910580326666818148
+      Bow Level 1A_6: -1493791566596753708
+      Bow Level 1A_60: 541088086452050509
+      Bow Level 1A_61: -2794308159399494972
+      Bow Level 1A_62: 29090142137451530
+      Bow Level 1A_63: 4575294825206029583
+      Bow Level 1A_64: 1060337543847734176
+      Bow Level 1A_65: -3566521902323038736
+      Bow Level 1A_66: 8183793617662518885
+      Bow Level 1A_67: 1210933719676376174
+      Bow Level 1A_68: -7681549494921508141
+      Bow Level 1A_69: 9159093566103846673
+      Bow Level 1A_7: -7421041830531595116
+      Bow Level 1A_70: -3924557097850092294
+      Bow Level 1A_71: 5890046182915254512
+      Bow Level 1A_72: 8873333304259171919
+      Bow Level 1A_73: -4321778480220596775
+      Bow Level 1A_74: 8203964441946955729
+      Bow Level 1A_75: 3837983941547518626
+      Bow Level 1A_76: -600251508280573908
+      Bow Level 1A_77: 2356945876668492933
+      Bow Level 1A_78: -583948240015303165
+      Bow Level 1A_79: 6930913347153688468
+      Bow Level 1A_8: -2393294320592736540
+      Bow Level 1A_80: 796759815012913683
+      Bow Level 1A_81: -7210423790667729124
+      Bow Level 1A_82: -7112352545211390449
+      Bow Level 1A_83: -345664429904830124
+      Bow Level 1A_84: -5813974494819210281
+      Bow Level 1A_85: -5307592362819180183
+      Bow Level 1A_86: -7893823187022438187
+      Bow Level 1A_87: -2249793587721039397
+      Bow Level 1A_88: -4840674818543009865
+      Bow Level 1A_89: -1566914488581853778
+      Bow Level 1A_9: -5037352751143025750
+      Bow Level 1A_90: -984080453777509240
+      Bow Level 1A_91: -6144220077581295789
+      Bow Level 1A_92: 3745029674313242149
+      Bow Level 1A_93: -7696794295928348535
+      Bow Level 1A_94: 8100802199985097223
+      Bow Level 1A_95: 5337107907395711864
+      Bow Level 1A_96: -6566167146958916740
+      Bow Level 1A_97: 8608167558268775278
+      Bow Level 1A_98: 3283719230218174859
+      Bow Level 1A_99: 913129405682302242
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

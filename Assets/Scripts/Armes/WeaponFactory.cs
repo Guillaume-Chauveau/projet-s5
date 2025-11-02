@@ -10,13 +10,13 @@ public class WeaponFactory : MonoBehaviour
         //jsonText = jsonFile.text;
     }
 
-    private static Weapon createDistanceWeapon(WeaponData data)
+    /*private static Weapon createDistanceWeapon(WeaponData data)
     {
         GameObject prefab = Resources.Load<GameObject>(data.prefabPath);
         Weapon weapon = new DistanceWeapon(data.name, 1, data.damage, data.cooldown, data.bulletSpeed, data.critical);
 
         return weapon;
-    }
+    }*/
     public static Weapon createWeapon(WeaponData data)
     {
         return null;
@@ -29,7 +29,7 @@ public class WeaponFactory : MonoBehaviour
                 }
                 else
                 {
-                    return createDistanceWeapon(data);
+                    return null;// createDistanceWeapon(data);
                 }
                 break;
             case "melee":

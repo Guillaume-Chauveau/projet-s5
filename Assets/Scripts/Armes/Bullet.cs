@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class Bullet : MonoBehaviour
 {
@@ -27,7 +28,7 @@ public class Bullet : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // Vérifie si l'objet entrant en collision a bien le tag "ennemy"
-        if (collision.gameObject.CompareTag("ennemy"))
+        if (collision.gameObject.CompareTag("Enemy"))
         {
 
             Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
@@ -38,7 +39,7 @@ public class Bullet : MonoBehaviour
                 Destroy(gameObject);
             }
         }
-        else if (collision.gameObject.layer == LayerMask.NameToLayer("Collision"))
+        else if (collision.GetComponent<TilemapCollider2D>() != null)
         {
             Debug.Log("Collision avec un obstacle !");
             Destroy(gameObject); // Détruit le projectile sans appliquer de dégâts

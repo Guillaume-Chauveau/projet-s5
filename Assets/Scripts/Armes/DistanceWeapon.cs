@@ -8,14 +8,14 @@ public class DistanceWeapon : Weapon
     
     // Variables for functionning
     public Camera mainCamera;
-    private Transform shootPoint;
+    protected Transform shootPoint;
     public GameObject bulletPrefab;
-    private Animator animator;
+    protected Animator animator;
     public float defaultAngleAjustment;
     public float bulletDefaultAngleAjustment;
-    private float angle;
-    private Vector2 direction;
-    private float nextFireTime;
+    protected float angle;
+    protected Vector2 direction;
+    protected float nextFireTime;
 
     void Start()
     {
@@ -29,7 +29,7 @@ public class DistanceWeapon : Weapon
         animator = GetComponent<Animator>();
     }
 
-    public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
+    /*public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
     {
         this.name = name;
         this.level = level;
@@ -37,7 +37,7 @@ public class DistanceWeapon : Weapon
         this.cooldown = cooldown;
         this.bulletSpeed = bulletSpeed;
         this.critical = critical;
-    }
+    }*/
 
     void Update()
     {
@@ -50,7 +50,7 @@ public class DistanceWeapon : Weapon
         
     }
 
-    void updateOrientation()
+    protected void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
         Vector3 worldMousePosition = mainCamera.ScreenToWorldPoint(mousePosition);

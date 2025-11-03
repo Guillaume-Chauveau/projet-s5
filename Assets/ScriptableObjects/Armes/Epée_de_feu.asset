@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2600b3848e4b56a40b491823180c103d, type: 3}
+  m_Name: "Ep\xE9e_de_feu"
+  m_EditorClassIdentifier: Assembly-CSharp::FusionData
+  nomArme: "Ep\xE9e de feu"
+  description: "Ep\xE9e de feu qui chaufe fort"
+  damage: 10
+  cooldown: 1.5
+  range: 2
+  armeModel: {fileID: 0}
+  Arme1: {fileID: 11400000, guid: a0804cb1815933b499dce4714d481839, type: 2}
+  Arme2: {fileID: 11400000, guid: 59b9e921fa41c434c90385798fa730cb, type: 2}

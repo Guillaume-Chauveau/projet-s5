@@ -1,0 +1,38 @@
+## Fonctionnement principal du boss agis 
+
+### Animation Idle
+
+Animation de déplacement du boss + animation du surplace du boss
+
+### Animation Teleport_In
+
+Animation de spawn du boss, mais aussi utilisable en tant que respaw (si par exemple, pour ajouter de la longueur dans le boss fight, on le fait disparaître un moment, puis réapparaître)
+
+### Animation Teleport_Out
+
+Animation pour faire despawn le boss, nous permettant, par exemple d'affronter une grande vagues d'ennemis, avant de le faire réapparaître.
+
+### Animation Death 
+
+Animation de mort finale du boss. 
+
+### Animation Attack_1
+
+Phase 1 : Fait apparaître des zones de dégats proches du joueur. Le joueur doit esquiver, sinon il prend des dégats.
+Phase 2 : Les zones de dégats sont plus larges et appliquent en plus un effet de statut aléatoire pendant 5 secondes.
+
+### Animation Attack_2
+
+Phase 1 et 2 : Le boss se régénère de 5% de sa vie maximum. 
+
+### Animation Attack_3 
+
+Phase 1 : Le boss fait des dégats sur une zone connique devant lui, tout en se déplaçant. 
+Phase 2 : Le boss fait des dégats sur une zone connique prenant quasiment toute la taille de la map, mais ne peut plus se déplacer. Le seul moyen d'éviter les dégats est de se "cacher" derrière des obstacles de la map.
+
+### Animation Attack_4
+
+Phase 1 : Le boss ???
+Phase 2 : Le boss ???
+
+PS : si il y a des meilleures idées, ne pas hésitez à modifier ce markdown 

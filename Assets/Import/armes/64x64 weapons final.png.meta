@@ -222,9 +222,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 13
-        y: 56
+        y: 58
         width: 16
-        height: 81
+        height: 79
       alignment: 7
       pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

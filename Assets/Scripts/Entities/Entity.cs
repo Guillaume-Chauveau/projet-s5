@@ -7,7 +7,7 @@ public abstract class Entity : MonoBehaviour
     public int pv_max;
     public int pc;
     public int pc_max;
-    public int speed;
+    public float speed;
     public int def;
     public int luck;
     public float stamina;

@@ -116,7 +116,7 @@ public class perlin : MonoBehaviour{
     }
     
     void GenerateWalls(){
-        int nb_couche_eau =5;
+        int nb_couche_eau =10;
         for (int i=0;i<nb_couche_eau;i++){ //Nombre de couche d'eau sur les cotés et au dessus de la map
             for(int x = 0; x < mapWidth+(nb_couche_eau*2); x++){ //Ajout d'une couche d'eau en haut et en bas de la map
                 tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,mapCenterHeight+i,0),water);

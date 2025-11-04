@@ -5027,3 +5027,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effetManager
+  prefabBrulureGel: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}

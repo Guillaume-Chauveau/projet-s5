@@ -6,6 +6,10 @@ public class effetManager : MonoBehaviour
     // Instances d'effets actifs (composants créés à l'exécution)
     private List<Ieffet> activeEffects = new List<Ieffet>();
 
+    [Header("Effets combinés")]
+    // Prefab pour la combinaison Brulure + Gel -> effet combiné
+    public Ieffet prefabBrulureGel;
+
     // Petit accumulateur pour les ticks par seconde si certains effets sont basés sur le temps
     void Update()
     {
@@ -69,7 +73,47 @@ public class effetManager : MonoBehaviour
         newEff.Initialize(stacks);
         activeEffects.Add(newEff);
         Debug.Log(this.gameObject.name + " reçoit un nouvel effet '" + newEff.nom + "' (stacks: " + newEff.stacks + ")");
+        // Après ajout, essayer de combiner des effets (ex: brulure + gel)
+        TryCombineEffects();
         return newEff;
+    }
+
+    // Vérifie des règles simples de combinaison d'effets et les applique.
+    // Actuellement : Brulure + Gel -> prefabBrulureGel (si renseigné)
+    private void TryCombineEffects()
+    {
+        if (prefabBrulureGel == null) return;
+
+        Ieffet burn = null;
+        Ieffet gel = null;
+
+        // repérer les instances présentes
+        foreach (var e in activeEffects)
+        {
+            if (e == null) continue;
+            if (e is effet_Brulure) burn = e;
+            if (e is effet_Gel) gel = e;
+        }
+
+        if (burn != null && gel != null)
+        {
+            // calcul simple des stacks pour l'effet combiné : somme des stacks des deux effets
+            int combinedStacks = burn.stacks + gel.stacks;
+
+            // retirer les effets de base
+            burn.OnEnd(this.gameObject);
+            Destroy(burn);
+            activeEffects.Remove(burn);
+
+            gel.OnEnd(this.gameObject);
+            Destroy(gel);
+            activeEffects.Remove(gel);
+
+            Debug.Log(this.gameObject.name + " : combinaison d'effets détectée (Brulure + Gel) -> application de l'effet combiné");
+
+            // appliquer l'effet combiné
+            AddEffect(prefabBrulureGel, combinedStacks);
+        }
     }
 
     // Supprime tous les effets d'un type donné

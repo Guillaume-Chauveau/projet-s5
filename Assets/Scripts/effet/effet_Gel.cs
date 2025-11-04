@@ -20,8 +20,6 @@ public class effet_Gel : Ieffet
         if (entityCible != null)
         {
             vitesseOriginale = entityCible.speed;
-            // Applique le ralentissement initial
-            entityCible.speed = vitesseOriginale * (1f - (ralentissement * stacks));
             Debug.Log($"{targetObject.name} est ralenti de {ralentissement * stacks * 100}% (vitesse: {entityCible.speed})");
         }
     }
@@ -35,6 +33,10 @@ public class effet_Gel : Ieffet
         if (entityCible != null)
         {
             entityCible.speed = vitesseOriginale * (1f - (ralentissement * stacks));
+            if (entityCible.speed < 0f)
+            {
+                entityCible.speed = 0f;
+            }
         }
 
         return remainingDuration <= 0f;

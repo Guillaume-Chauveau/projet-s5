@@ -8,16 +8,16 @@ public class PlayerHealth : MonoBehaviour
     public HealthBar healthBar;
     void Start()
     {
-        currentHealth = maxHealth;
+        Player player = GetComponent<Player>();
+        maxHealth = player.pv_max;
+        currentHealth = player.pv;
         healthBar.SetMaxHealth(maxHealth);
+        healthBar.SetHealth(currentHealth);
     }
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.H))
-        {
-            TakeDamage(20);
-        }
+        // Test removed: enemy attacks now handle damage
     }
 
     public void TakeDamage(int damage)

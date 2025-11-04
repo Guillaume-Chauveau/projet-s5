@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7334692205607467643}
   - component: {fileID: 8893473155290886750}
   - component: {fileID: 184212828383838512}
-  - component: {fileID: 1910793221010929642}
+  - component: {fileID: 8367646678181224038}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5017,6 +5017,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8367646678181224038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870280368312271127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::effetManager
+  prefabBrulureGel: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}
 --- !u!1001 &81544472673939339
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -56,6 +56,18 @@ public class EnnemiAttackState : EnnemiState
                 else{
                     Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
                     ennemi.joueur.dealDammage(ennemi.degats);
+
+                    // Si l'ennemi possède un effet à appliquer au contact, l'appliquer au joueur
+                    var effectOnHit = ennemi.GetComponent<EffectOnHit>();
+                    if (effectOnHit != null && effectOnHit.effectPrefab != null)
+                    {
+                        var manager = ennemi.joueur.GetComponent<effetManager>();
+                        if (manager != null)
+                        {
+                            manager.AddEffect(effectOnHit.effectPrefab, effectOnHit.stacks);
+                        }
+                    }
+
                 }
             }
         }

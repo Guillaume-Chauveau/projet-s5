@@ -5,7 +5,7 @@ public class dashState : PlayerState
 {
 
     public float speedMultiplier = 5;
-    public float dashMaxLength = 5;
+    public float dashMaxLength = 10;
     private float dashingLength = 0;
     private int staminaCost = 10;
     private Vector2 dashMove;
@@ -29,6 +29,8 @@ public class dashState : PlayerState
         player.ps.Play();
         player.lastDash = Time.time;
         player.stamina -= staminaCost;
+
+        annim();
         
     }
    
@@ -69,6 +71,41 @@ public class dashState : PlayerState
         Debug.Log("Le joueur quitte l'état dash.");
     }
 
+    public void annim()
+    {
+        Vector2 d = player.direction;
+
+        if(Mathf.Abs(d.x) < 0.2)
+        {
+            if(d.y < 0)
+            {
+                player.animator.Play("Player_dash_down");
+            }
+            else{
+                player.animator.Play("Player_dash_up");
+            }
+        }
+        else{
+            if(d.x > 0){
+                if(d.y <= 0)
+                {
+                    player.animator.Play("Player_dash_right_down");
+                }
+                else{
+                    player.animator.Play("Player_dash_right_up");
+                }
+            }
+            else{
+                if(d.y <= 0)
+                {
+                    player.animator.Play("Player_dash_left_down");
+                }
+                else{
+                    player.animator.Play("Player_dash_left_up");
+                }
+            }
+        }
+    }
 
 }
 

@@ -10,7 +10,7 @@ public class idleState : PlayerState
 
     public override void Enter() { 
         Debug.Log("Le joueur entre dans l'état Idle.");
-        player.animator.Play("Player_idle");
+        player.animator.Play("Player_idle_down");
     }
    
     public override void Update() { 

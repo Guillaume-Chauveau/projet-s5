@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 206926765608881769}
   - component: {fileID: 8898104512423459524}
   - component: {fileID: 532233403581595621}
+  - component: {fileID: 436371591942014744}
   m_Layer: 0
   m_Name: Orc_0
   m_TagString: Enemy
@@ -152,7 +153,7 @@ MonoBehaviour:
   delaiAttaque: 0
   distanceDetection: 0
   nom: 
-  BulletPrefab: 
+  bulletPrefab: {fileID: 0}
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}
@@ -305,3 +306,16 @@ CapsuleCollider2D:
   m_Offset: {x: -0.046931773, y: 0}
   m_Size: {x: 0.13842176, y: 0.24000022}
   m_Direction: 0
+--- !u!114 &436371591942014744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702471743805231496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::effetManager
+  prefabBrulureGel: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}

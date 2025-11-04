@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8898104512423459524}
   - component: {fileID: 3266832075876915457}
   - component: {fileID: 1382157216501999258}
+  - component: {fileID: 2344932693699620369}
   m_Layer: 0
   m_Name: Orc_de_feu
   m_TagString: Untagged
@@ -143,11 +144,17 @@ MonoBehaviour:
   stamina_max: 0
   data: {fileID: 0}
   direction: {x: 0, y: 0}
+  degats_base: 10
+  porteeAttaque_base: 1.5
+  porteeFuite_base: 0
+  delaiAttaque_base: 5
   degats: 10
   porteeAttaque: 1.5
+  porteeFuite: 0
   delaiAttaque: 1
   distanceDetection: 500000
   nom: Orc
+  bulletPrefab: {fileID: 0}
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}
@@ -289,3 +296,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effetManager
+  prefabBrulureGel: {fileID: 0}
+--- !u!70 &2344932693699620369
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702471743805231496}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.04621355, y: -0.001386404}
+  m_Size: {x: 0.12539053, y: 0.15404287}
+  m_Direction: 0

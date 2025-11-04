@@ -1233,7 +1233,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 3.663086, y: 1.8314972}
+  m_AnchoredPosition: {x: 3.663086, y: 1.8315125}
   m_SizeDelta: {x: -31.7471, y: -23.1998}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &622040228
@@ -2376,9 +2376,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6940149691553074657, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2024392559}
-    - targetCorrespondingSourceObject: {fileID: 6940149691553074657, guid: 98e294b811f762d418afedb83aadb741, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1818641752}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4870280368312271127, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       insertIndex: -1
@@ -3201,3 +3198,8 @@ SceneRoots:
   - {fileID: 1947548392}
   - {fileID: 367227284}
   - {fileID: 925088068}
+  - {fileID: 69283109}
+  - {fileID: 1855100647}
+  - {fileID: 443936401}
+  - {fileID: 272765239}
+  - {fileID: 1003001513}

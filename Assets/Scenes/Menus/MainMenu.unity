@@ -909,7 +909,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0e7cc22fd1df1349b6082a5f2afe0aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  SampleScene: SampleScene
   settingsWindow: {fileID: 1956391388}
 --- !u!1 &582203088
 GameObject:
@@ -1638,7 +1637,6 @@ GameObject:
   m_Component:
   - component: {fileID: 951955484}
   - component: {fileID: 951955483}
-  - component: {fileID: 951955482}
   - component: {fileID: 951955485}
   m_Layer: 0
   m_Name: Main Camera
@@ -1647,14 +1645,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &951955482
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 951955481}
-  m_Enabled: 1
 --- !u!20 &951955483
 Camera:
   m_ObjectHideFlags: 0

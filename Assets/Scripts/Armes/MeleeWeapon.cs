@@ -103,7 +103,12 @@ public class MeleeWeapon : Weapon
         if (weaponCollider != null)
         {
             weaponCollider.enabled = true;
-            Debug.Log("Collider activé — prêt à infliger des dégâts !");
+            Debug.Log("Prêt à attaquer !");
+            OnTriggerEnter2D(weaponCollider);
+        }
+        else
+        {
+            Debug.Log("Pas d'ennemie");
         }
     }
 
@@ -122,10 +127,14 @@ public class MeleeWeapon : Weapon
     private void OnTriggerEnter2D(Collider2D collision)
     {
         Ennemi ennemi = collision.GetComponent<Ennemi>();
-        if (ennemi != null)
+        if (ennemi != null && ennemi.tag == "Enemy")
         {
-            ennemi.dealDammage(damage); 
-            Debug.Log($"Coup porté sur {ennemi.name} !");
+            ennemi.dealDammage(damage);
+            Debug.Log($"Coup porté sur ennemie ! DMGGGGGGGGGGGGGGGGGG");
+        }
+        else
+        {
+            Debug.Log("Pas d'ennemie");
         }
     }
 }

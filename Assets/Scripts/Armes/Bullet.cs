@@ -28,7 +28,7 @@ public class Bullet : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // Vérifie si l'objet entrant en collision a bien le tag "ennemy"
-        if (collision.gameObject.CompareTag("ennemy"))
+        if (collision.gameObject.CompareTag("Enemy"))
         {
 
             Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();

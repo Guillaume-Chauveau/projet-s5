@@ -10,6 +10,7 @@ public class Player : Entity
     public SpriteRenderer sprite;
 
     public float lastDash = 0;
+    public float dashCoolDown = 0.25f;
 
     public void Start()
     {

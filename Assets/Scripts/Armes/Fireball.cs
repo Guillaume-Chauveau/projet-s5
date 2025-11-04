@@ -6,6 +6,9 @@ using UnityEngine.Tilemaps;
 public class Fireball : Bullet
 {
     private Animator animator;
+    [Header("Effet Ã  appliquer au contact (optionnel)")]
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dÃ©rivant de Ieffet (ex: effet_Brulure)
+    public int effectStacks = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,7 +31,7 @@ public class Fireball : Bullet
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Vérifie si l'objet entrant en collision a bien le tag "ennemy"
+        // Vï¿½rifie si l'objet entrant en collision a bien le tag "ennemy"
         if (collision.gameObject.CompareTag("Enemy"))
         {
 
@@ -37,14 +40,21 @@ public class Fireball : Bullet
             {
                 Debug.Log("Collision avec un ennemi !");
                 Ennemi.dealDammage(damage); // applique les degats
-                // applique un effet de brûlure (dégâts sur la durée)
+                // applique un effet (ex: brulure) si configurÃ©
+                var manager = collision.gameObject.GetComponent<effetManager>();
+                if (manager != null && effectOnHitPrefab != null)
+                {
+                    manager.AddEffect(effectOnHitPrefab, effectStacks);
+                    Debug.Log(collision.gameObject.name + " reÃ§oit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
+                }
+
                 Destroy(gameObject);
             }
         }
         else if (collision.GetComponent<TilemapCollider2D>() != null)
         {
             Debug.Log("Collision avec un obstacle !");
-            Destroy(gameObject); // Détruit le projectile sans appliquer de dégâts
+            Destroy(gameObject); // Dï¿½truit le projectile sans appliquer de dï¿½gï¿½ts
         }
     }
 }

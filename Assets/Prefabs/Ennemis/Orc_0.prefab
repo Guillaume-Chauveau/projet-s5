@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2857945105275296390}
   - component: {fileID: 206926765608881769}
   - component: {fileID: 8898104512423459524}
+  - component: {fileID: 2630547511079899993}
   m_Layer: 0
   m_Name: Orc_0
   m_TagString: Untagged
@@ -261,3 +262,15 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &2630547511079899993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702471743805231496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::effetManager

@@ -17,11 +17,17 @@ public class Player : Entity
         base.Start();
         tr = transform;
         rb = GetComponent<Rigidbody2D>();
-        ps = GetComponent<ParticleSystem>(); 
-        animator = GetComponent<Animator>(); 
-        sprite = GetComponent<SpriteRenderer>(); 
+        ps = GetComponent<ParticleSystem>();
+        animator = GetComponent<Animator>();
+        sprite = GetComponent<SpriteRenderer>();
 
         stateMachine = new PlayerStateMachine(this);
+    }
+
+    public override void dealDammage(int dammage)
+    {
+        base.dealDammage(dammage);
+        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
     }
 
 

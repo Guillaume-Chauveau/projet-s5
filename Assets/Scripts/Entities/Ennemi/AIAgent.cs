@@ -9,6 +9,8 @@ public class AIAgent : MonoBehaviour
     [SerializeField] private float stopDistanceThreshold = 1f;
     private float distanceToTarget;
 
+    private float distanceDesire = 0;
+
     private void Start()
     {
         path = GetComponent<AIPath>();
@@ -29,23 +31,26 @@ public class AIAgent : MonoBehaviour
         }
 
         distanceToTarget = Vector2.Distance(transform.position, target.position);
-        if ((transform.position.x- target.position.x)>0)
-        {
-            Debug.Log("flip");
-        }
+        Vector3 directionToTarget = (target.position - transform.position).normalized; 
+
         if (distanceToTarget<= stopDistanceThreshold)
         {
             path.destination = transform.position; // stop à proximité
         }
         else
         {
-            path.destination = target.position; // poursuit la cible
+            path.destination = target.position - directionToTarget * distanceDesire; // poursuit la cible
         }
     }
 
     public void SetTarget(Transform player)
     {
         target = player;
+    }
+
+    public void SetDistance(float distance)
+    {
+        distanceDesire = distance;
     }
 
     public void ClearTarget()

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public abstract class Entity : MonoBehaviour
 {
@@ -6,7 +7,7 @@ public abstract class Entity : MonoBehaviour
     public int pv_max;
     public int pc;
     public int pc_max;
-    public int speed;
+    public float speed;
     public int def;
     public int luck;
     public float stamina;
@@ -40,21 +41,21 @@ public abstract class Entity : MonoBehaviour
             stateMachine.Update();
     }
 
-    public void dealDammage(int dammage)
+    public virtual void dealDammage(int dammage)
     {
-        if(dammage >= pv)
+        // Calculate damage after defense
+        int damageTaken = Mathf.Max(0, dammage - def);
+        pv -= damageTaken;
+
+        if (pv <= 0)
         {
-            Debug.Log("mort de joueur");
-        }
-        else
-        {
-            pv -= (dammage-(Mathf.Min(dammage, pv_max) /100 )* (100-def));
+            death();
         }
     }
 
     public void death()
     {
-        Debug.Log("death ToDo");
+        GameOverManager.instance.OnPlayerDeath();
     }
 
     public void stamRegen(float quantity)

@@ -15,6 +15,13 @@ public class Ennemi : Entity
     public string nom = "";
     
     public GameObject bulletPrefab; 
+
+    [Header("Centralized Stats")]
+    [SerializeField]
+    private EnemyStats enemyStatsDefinition;
+
+    [SerializeField]
+    private bool applyEnemyStatsOnStart;
     
     private Animator animator;
     private SpriteRenderer sprite;
@@ -28,24 +35,18 @@ public class Ennemi : Entity
     public new void Start()
     {
         base.Start();
-     
-        if (data is EnnemiData)
-        {
-            EnnemiData Edata  = (EnnemiData)data;
-            degats_base = Edata.degats_base;
-            porteeAttaque_base = Edata.porteeAttaque_base;
-            delaiAttaque_base = Edata.delaiAttaque_base;
-            distanceDetection = Edata.distanceDetection;
-            porteeFuite_base = Edata.porteeFuite_base;
-            nom = Edata.nom;   
 
-            bulletPrefab = Edata.bulletPrefab;
+        if (data is EnnemiData legacyData)
+        {
+            ApplyLegacyEnemyData(legacyData, true);
         }
 
-        degats = degats_base;
-        porteeAttaque = porteeAttaque_base;
-        delaiAttaque = delaiAttaque_base;
-        porteeFuite = porteeFuite_base;
+        if (applyEnemyStatsOnStart && enemyStatsDefinition != null)
+        {
+            ApplyCharacterStats(enemyStatsDefinition, true);
+        }
+
+        RefreshRuntimeStats();
 
      
         joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();;
@@ -140,5 +141,122 @@ public class Ennemi : Entity
     public void death()
     {
         Destroy(gameObject);
-    } 
+    }
+
+    protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
+    {
+        base.ApplyExtendedCharacterStats(stats, overwriteExisting);
+
+        var enemyStats = stats as EnemyStats;
+        if (enemyStats == null)
+        {
+            return;
+        }
+
+        enemyStatsDefinition = enemyStats;
+
+        if (enemyStats.LegacyEnemyData != null)
+        {
+            ApplyLegacyEnemyData(enemyStats.LegacyEnemyData, overwriteExisting);
+        }
+
+        if (overwriteExisting || degats_base == 0)
+        {
+            degats_base = enemyStats.BaseDamage;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeAttaque_base, 0f))
+        {
+            porteeAttaque_base = enemyStats.AttackRange;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeFuite_base, 0f))
+        {
+            porteeFuite_base = enemyStats.FleeRange;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(delaiAttaque_base, 0f))
+        {
+            delaiAttaque_base = enemyStats.AttackDelay;
+        }
+
+        if (overwriteExisting || distanceDetection <= 0f)
+        {
+            distanceDetection = enemyStats.DetectionDistance;
+        }
+
+        if ((overwriteExisting || string.IsNullOrEmpty(nom)) && !string.IsNullOrEmpty(enemyStats.DisplayName))
+        {
+            nom = enemyStats.DisplayName;
+        }
+
+        if ((overwriteExisting || bulletPrefab == null) && enemyStats.BulletPrefab != null)
+        {
+            bulletPrefab = enemyStats.BulletPrefab;
+        }
+
+        RefreshRuntimeStats();
+    }
+
+    private void ApplyLegacyEnemyData(EnnemiData legacyData, bool overwriteExisting)
+    {
+        if (legacyData == null)
+        {
+            return;
+        }
+
+        if (overwriteExisting || degats_base == 0)
+        {
+            degats_base = legacyData.degats_base;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeAttaque_base, 0f))
+        {
+            porteeAttaque_base = legacyData.porteeAttaque_base;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeFuite_base, 0f))
+        {
+            porteeFuite_base = legacyData.porteeFuite_base;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(delaiAttaque_base, 0f))
+        {
+            delaiAttaque_base = legacyData.delaiAttaque_base;
+        }
+
+        if (overwriteExisting || distanceDetection <= 0f)
+        {
+            distanceDetection = legacyData.distanceDetection;
+        }
+
+        if ((overwriteExisting || string.IsNullOrEmpty(nom)) && !string.IsNullOrEmpty(legacyData.nom))
+        {
+            nom = legacyData.nom;
+        }
+
+        if ((overwriteExisting || bulletPrefab == null) && legacyData.bulletPrefab != null)
+        {
+            bulletPrefab = legacyData.bulletPrefab;
+        }
+    }
+
+    private void RefreshRuntimeStats()
+    {
+        degats = degats_base;
+        porteeAttaque = porteeAttaque_base;
+        delaiAttaque = delaiAttaque_base;
+        porteeFuite = porteeFuite_base;
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Apply Centralized Enemy Stats (Editor)")]
+    private void ApplyEnemyStatsFromContext()
+    {
+        if (enemyStatsDefinition != null)
+        {
+            ApplyCharacterStats(enemyStatsDefinition, true);
+        }
+    }
+#endif
 }

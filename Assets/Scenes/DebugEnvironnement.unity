@@ -119,6 +119,51 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &17871704
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 17871706}
+  - component: {fileID: 17871705}
+  m_Layer: 0
+  m_Name: effet_UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &17871705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17871704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54a06de3c3f56eb48b1120446f8d5185, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffetUI
+  playerEntity: {fileID: 2052785266}
+--- !u!4 &17871706
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17871704}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.35104, y: -6.00095, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &25124970
 GameObject:
   m_ObjectHideFlags: 0
@@ -745,9 +790,57 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: pv
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: 7910e811e3908024bbeeba7c2f1dd926, type: 2}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: degats
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: pv_max
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: degats_base
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: delaiAttaque
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: porteeAttaque
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: delaiAttaque_base
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: distanceDetection
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: porteeAttaque_base
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1702471743805231496, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
       propertyPath: m_Name
       value: Orc_de_feu
+      objectReference: {fileID: 0}
+    - target: {fileID: 1702471743805231496, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1614,9 +1707,61 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: pv
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: 7910e811e3908024bbeeba7c2f1dd926, type: 2}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: degats
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: pv_max
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: degats_base
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: delaiAttaque
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: porteeAttaque
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: delaiAttaque_base
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: distanceDetection
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1362722528968695451, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: porteeAttaque_base
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1702471743805231496, guid: c224a2dd868a37247802c226454cca9d, type: 3}
       propertyPath: m_Name
       value: Orc_de_Gel
+      objectReference: {fileID: 0}
+    - target: {fileID: 1702471743805231496, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1712450891506202321, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+      propertyPath: m_Offset.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8601777067258113109, guid: c224a2dd868a37247802c226454cca9d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1658,7 +1803,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1382157216501999258, guid: c224a2dd868a37247802c226454cca9d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3055,6 +3201,17 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   healthBar: {fileID: 1972269969}
+--- !u!114 &2052785266 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2941748055675796398, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+  m_PrefabInstance: {fileID: 1636914954}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052785257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b3edda05514a648b6bd6babcb6e0f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!1 &2054976119
 GameObject:
   m_ObjectHideFlags: 0
@@ -3203,3 +3360,4 @@ SceneRoots:
   - {fileID: 443936401}
   - {fileID: 272765239}
   - {fileID: 1003001513}
+  - {fileID: 17871706}

@@ -16,6 +16,9 @@ public abstract class Entity : MonoBehaviour
     public EntityData data;
     public Vector2 direction;
 
+    // Référence au gestionnaire d'effets qui sera ajoutée automatiquement
+    public effetManager effetManager;
+
     protected StateMachine stateMachine;
 
     public void Start()
@@ -32,6 +35,13 @@ public abstract class Entity : MonoBehaviour
             stamina = data.stamina_max;
             stamina_max = data.stamina_max;
             
+        }
+
+        // S'assurer qu'un effetManager est présent sur cette entité
+        effetManager = GetComponent<effetManager>();
+        if (effetManager == null)
+        {
+            effetManager = gameObject.AddComponent<effetManager>();
         }
     }
 
@@ -55,6 +65,12 @@ public abstract class Entity : MonoBehaviour
 
     public void death()
     {
+        // retire les effet a la mort
+        if (effetManager != null)
+        {
+            effetManager.RemoveAllEffects();
+        }
+
         GameOverManager.instance.OnPlayerDeath();
     }
 

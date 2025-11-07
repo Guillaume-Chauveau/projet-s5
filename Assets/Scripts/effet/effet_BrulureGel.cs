@@ -23,10 +23,8 @@ public class effet_BrulureGel : Ieffet
         if (entityCible != null)
         {
             vitesseOriginale = entityCible.speed;
-            // applique le ralentissement additionnel * stacks (clamp pour éviter négatif)
             entityCible.speed = Mathf.Max(0f, vitesseOriginale * (1f - ralentissementSupplementaire * stacks));
         }
-        // appliquera le burst au premier Tick
         appliedBurst = false;
     }
 
@@ -38,11 +36,11 @@ public class effet_BrulureGel : Ieffet
             appliedBurst = true;
             if (entityCible != null)
             {
-                int dmg = Mathf.FloorToInt(burstDamagePerStack * stacks);
+                int dmg = Mathf.FloorToInt(entityCible.pv_max * 0.5f);
                 if (dmg > 0)
                 {
                     entityCible.dealDammage(dmg);
-                    Debug.Log($"{target.name} prend {dmg} de dégât (effet Brulure+Gel)");
+                    Debug.Log($"{target.name} perd instantanément la moitié de sa vie max ({dmg} PV) (effet Brulure+Gel)");
                 }
             }
         }

@@ -13,6 +13,13 @@ public abstract class Entity : MonoBehaviour
     public float stamina;
     public float stamina_max;
 
+    [Header("Centralized Stats")]
+    [SerializeField]
+    private CharacterStats statsDefinition;
+
+    [SerializeField]
+    private bool applyStatsOnStart;
+
     public EntityData data;
     public Vector2 direction;
 
@@ -36,12 +43,16 @@ public abstract class Entity : MonoBehaviour
             stamina_max = data.stamina_max;
             
         }
-
         // S'assurer qu'un effetManager est présent sur cette entité
         effetManager = GetComponent<effetManager>();
         if (effetManager == null)
         {
             effetManager = gameObject.AddComponent<effetManager>();
+        }
+
+        if (applyStatsOnStart && statsDefinition != null)
+        {
+            ApplyCharacterStats(statsDefinition, true);
         }
     }
 
@@ -78,4 +89,93 @@ public abstract class Entity : MonoBehaviour
     {
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);
     }
+
+    public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
+    {
+        if (stats == null)
+        {
+            return;
+        }
+
+        statsDefinition = stats;
+
+        if (stats.LegacyEntityData != null)
+        {
+            data = stats.LegacyEntityData;
+        }
+
+        if (overwriteExisting || pv_max == 0)
+        {
+            pv_max = stats.MaxHealth;
+        }
+
+        if (overwriteExisting || pv == 0)
+        {
+            pv = pv_max;
+        }
+        else
+        {
+            pv = Mathf.Min(pv, pv_max);
+        }
+
+        if (overwriteExisting || pc_max == 0)
+        {
+            pc_max = stats.MaxMana;
+        }
+
+        if (overwriteExisting || pc == 0)
+        {
+            pc = pc_max;
+        }
+        else
+        {
+            pc = Mathf.Min(pc, pc_max);
+        }
+
+        if (overwriteExisting || speed == 0f)
+        {
+            speed = stats.MoveSpeed;
+        }
+
+        if (overwriteExisting || def == 0)
+        {
+            def = stats.Defense;
+        }
+
+        if (overwriteExisting || luck == 0)
+        {
+            luck = stats.Luck;
+        }
+
+        if (overwriteExisting || stamina_max == 0f)
+        {
+            stamina_max = stats.MaxStamina;
+        }
+
+        if (overwriteExisting || stamina == 0f)
+        {
+            stamina = stamina_max;
+        }
+        else
+        {
+            stamina = Mathf.Min(stamina, stamina_max);
+        }
+
+        ApplyExtendedCharacterStats(stats, overwriteExisting);
+    }
+
+    protected virtual void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
+    {
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Apply Centralized Character Stats (Editor)")]
+    private void ApplyStatsFromContext()
+    {
+        if (statsDefinition != null)
+        {
+            ApplyCharacterStats(statsDefinition, true);
+        }
+    }
+#endif
 }

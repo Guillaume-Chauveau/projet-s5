@@ -134,12 +134,12 @@ public class Ennemi : Entity
         else{
             this.sprite.flipX = (joueur.transform.position.x > transform.position.x);
         }
-        
-        
+         
     }
 
     public void death()
     {
+        GetComponent<LootBag>().InstantiateLoot(transform.position);
         Destroy(gameObject);
     }
 

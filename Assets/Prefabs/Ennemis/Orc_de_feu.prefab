@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8898104512423459524}
   - component: {fileID: 3266832075876915457}
   - component: {fileID: 1382157216501999258}
+  - component: {fileID: -4409221496064852477}
   m_Layer: 0
   m_Name: Orc_de_feu
   m_TagString: Untagged
@@ -141,13 +142,23 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 0}
   direction: {x: 0, y: 0}
+  degats_base: 10
+  porteeAttaque_base: 1.5
+  porteeFuite_base: 0
+  delaiAttaque_base: 5
   degats: 10
   porteeAttaque: 1.5
+  porteeFuite: 0
   delaiAttaque: 1
   distanceDetection: 500000
   nom: Orc
+  bulletPrefab: {fileID: 0}
+  enemyStatsDefinition: {fileID: 0}
+  applyEnemyStatsOnStart: 0
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}
@@ -289,3 +300,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effetManager
+  prefabBrulureGel: {fileID: 0}
+--- !u!114 &-4409221496064852477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1702471743805231496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a470622b59e704428c030712e0a9220, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LootBag
+  droppedItemPrefab: {fileID: 513619671360794692, guid: 8ec1db4325d64b84d9e05a6a9781e5fa, type: 3}

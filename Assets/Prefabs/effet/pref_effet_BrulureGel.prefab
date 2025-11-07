@@ -45,13 +45,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effet_BrulureGel
   nom: Brulure de gel
-  dureeMax: 10
-  degat: 10
+  dureeMax: 1
+  degat: 50
   ralentisementDeplacement: 10
   ralentisementAttack: 10
   stackable: 0
   maxStacks: 1
   stacks: 1
   remainingDuration: 0
-  burstDamagePerStack: 5
+  burstDamagePerStack: 50
   ralentissementSupplementaire: -0.2

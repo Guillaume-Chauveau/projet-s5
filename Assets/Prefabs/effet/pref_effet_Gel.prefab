@@ -47,10 +47,10 @@ MonoBehaviour:
   nom: Gel
   dureeMax: 5
   degat: 0
-  ralentisementDeplacement: 50
+  ralentisementDeplacement: 0
   ralentisementAttack: 0
   stackable: 1
   maxStacks: 5
   stacks: 1
   remainingDuration: 0
-  ralentissement: 0.5
+  ralentissement: 0.25

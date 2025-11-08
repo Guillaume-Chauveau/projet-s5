@@ -25,6 +25,7 @@ public class AnimationEventRelay : MonoBehaviour
         {
             meleeWeaponScript.DoDamage();
         }
+
     }
 
     // Fonction appelée par l'Animation Event pour déclencher EndDamage()
@@ -35,4 +36,10 @@ public class AnimationEventRelay : MonoBehaviour
             meleeWeaponScript.EndDamage();
         }
     }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        meleeWeaponScript.OnTriggerEnter2D(collision);
+    }
 }
+

@@ -104,7 +104,7 @@ public class MeleeWeapon : Weapon
         {
             weaponCollider.enabled = true;
             Debug.Log("Prêt à attaquer !");
-            OnTriggerEnter2D(weaponCollider);
+            //OnTriggerEnter2D(weaponCollider);
         }
         else
         {
@@ -124,17 +124,27 @@ public class MeleeWeapon : Weapon
 
     // Le OnTriggerEnter2D doit rester ici pour gérer les dégâts 
     // lorsque le collider de l'enfant touche un ennemi.
-    private void OnTriggerEnter2D(Collider2D collision)
+    public void OnTriggerEnter2D(Collider2D collision)
     {
-        Ennemi ennemi = collision.GetComponent<Ennemi>();
-        if (ennemi != null && ennemi.tag == "Enemy")
+        Debug.Log($"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
+    // On vérifie d'abord que l'objet en collision a le tag "Enemy" (très important!)
+    if (collision.gameObject.CompareTag("Enemy"))
+    {
+        
+        // On essaie de récupérer le script Ennemi
+        Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
+        
+        if (Ennemi != null)
         {
-            ennemi.dealDammage(damage);
-            Debug.Log($"Coup porté sur ennemie ! DMGGGGGGGGGGGGGGGGGG");
-        }
-        else
-        {
-            Debug.Log("Pas d'ennemie");
+            // --- C'est ici que les dégâts sont appliqués ---
+            Ennemi.dealDammage(damage); 
+            
+            Debug.Log($"Coup porté sur {Ennemi.name}! Dégâts infligés: {damage}");
+            
+            // Si vous ne voulez pas que le coup touche plusieurs ennemis, 
+            // vous pouvez désactiver le collider immédiatement après le premier impact.
+            // weaponCollider.enabled = false; 
         }
     }
+}
 }

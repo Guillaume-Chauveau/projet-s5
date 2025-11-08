@@ -31,6 +31,8 @@ public class Player : Entity
         expActuel = 0;
         expMax = 60;
         niveauActuel = 1;
+
+        GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
     }
 
     public override void dealDammage(int dammage)
@@ -61,10 +63,26 @@ public class Player : Entity
         }
 
         if (collider.GetComponent<ExpGros>() != null) {
-           recupExp(30);
-           Destroy(collider.gameObject);
+            recupExp(30);
+            Destroy(collider.gameObject);
+        }
+
+        if (collider.GetComponent<Pickable>() != null) {
+            
+            Pickable obj = collider.gameObject.GetComponent<Pickable>();// à assigner dans l’inspecteur
+
+            // Instanciation de l’enfant
+            GameObject nouvelEnfant = Instantiate(obj.Prefab);
+
+            // Définir le parent du nouvel objet
+            nouvelEnfant.transform.SetParent(tr);
+
+            // Optionnel : réinitialiser la position locale
+            nouvelEnfant.transform.position = tr.position;
+            nouvelEnfant.transform.rotation = tr.rotation;
+
+            Destroy(collider.gameObject);
         }
     }
-
 
 }

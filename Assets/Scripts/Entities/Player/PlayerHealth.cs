@@ -4,6 +4,7 @@ public class PlayerHealth : MonoBehaviour
 {
     public int maxHealth = 100;
     public int currentHealth;
+    public Player player;
 
     public HealthBar healthBar;
     void Start()
@@ -22,7 +23,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
+        currentHealth = player.pv;
         healthBar.SetHealth(currentHealth);
     }
 }

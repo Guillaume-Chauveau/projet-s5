@@ -131,6 +131,25 @@ public class effetManager : MonoBehaviour
         }
     }
 
+    // Supprime tous les effets actuellement appliqués
+    public void RemoveAllEffects()
+    {
+        for (int i = activeEffects.Count - 1; i >= 0; i--)
+        {
+            var e = activeEffects[i];
+            if (e == null) continue;
+            e.OnEnd(this.gameObject);
+            Destroy(e);
+            activeEffects.RemoveAt(i);
+        }
+    }
+
+    // Retourne une copie de la liste d'effets actifs (lecture seule)
+    public List<Ieffet> GetActiveEffects()
+    {
+        return new List<Ieffet>(activeEffects);
+    }
+
     // Utilitaire : copie des champs sérialisés du prefab vers l'instance (copie superficielle)
     private void CopyEffectFields(Ieffet from, Ieffet to)
     {

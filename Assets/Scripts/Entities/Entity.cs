@@ -35,7 +35,7 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    public void Update()
+    public virtual void Update()
     {
         if (stateMachine != null)
             stateMachine.Update();

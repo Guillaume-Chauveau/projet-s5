@@ -46,23 +46,37 @@ public class Player : Entity
         base.dealDammage(dammage);
         GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
     }
+
+    // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {
         base.Update();
         // Vérifie si le joueur appuie sur la touche de fusion
         if (Input.GetKeyDown(fusionKey))
         {
+            Debug.Log("CheckAndFuseWeapons");
             CheckAndFuseWeapons();
         }
     }
+
     private void CheckAndFuseWeapons()
     {
-        // Cherche les armes requises parmi les enfants du joueur
-        Bow bow = GetComponentInChildren<Bow>();
-        Fireball fireball = GetComponentInChildren<Fireball>();
+    // Cherche les armes (inclut les enfants inactifs) et vérifie qu'elles sont actives
+    Bow bow = GetComponentInChildren<Bow>(true);
+    // Le FireballShooter prefab n'a pas de classe FireballShooter; il dérive de DistanceWeapon.
+    // Récupère le premier DistanceWeapon qui n'est pas le Bow (s'il existe)
+    DistanceWeapon fireballWeapon = null;
+    DistanceWeapon[] distWeapons = GetComponentsInChildren<DistanceWeapon>(true);
+    foreach (var w in distWeapons)
+    {
+        if (w != null && w.GetComponent<Bow>() == null)
+        {
+            fireballWeapon = w;
+            break;
+        }
+    }
 
-
-        if (bow != null && fireball != null)
+    if (bow != null && bow.gameObject.activeInHierarchy && fireballWeapon != null && fireballWeapon.gameObject.activeInHierarchy)
         {
             // Mémorise la position de l'une des armes pour placer l'AK47
             Vector3 weaponPosition = bow.transform.position;
@@ -70,20 +84,30 @@ public class Player : Entity
 
             // Détruit les deux armes
             Destroy(bow.gameObject);
-            Destroy(fireball.gameObject);
+            Destroy(fireballWeapon.gameObject);
 
             // Instancie l'AK47
             if (ak47Prefab != null)
             {
-                GameObject ak47 = Instantiate(ak47Prefab, weaponPosition, weaponRotation);
-                ak47.transform.SetParent(transform, true);
-                Debug.Log("Armes fusionnées ! Bow + Fireball -> AK47");
+                // Instancie l'AK47 et le colle au joueur
+                GameObject ak47 = Instantiate(ak47Prefab);
+                Transform parent = tr;
+                ak47.transform.SetParent(parent, false);
+                // Snap local transform so it's fixed to the mount
+                ak47.transform.localPosition = Vector3.zero;
+                ak47.transform.localRotation = Quaternion.identity;
+
+                Debug.Log("Armes fusionnées ! Bow + Fireball -> AK47 (fixe au joueur)");
             }
             else
             {
                 Debug.LogError("AK47Prefab non assigné dans l'Inspector du Player!");
             }
         }
+        else{
+            Debug.Log("Pas d'arc et boulle de feu");
+        }
+        
     }
     private void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {

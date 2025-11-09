@@ -2465,12 +2465,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555402388e40e6d47a9be26f318ac74a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
-  level: 0
-  ExpSlider: {fileID: 0}
-  currentExp: 0
-  expToLevel: 20
-  expGrowthMultiplier: 1.5
-  currentLevelTxt: {fileID: 0}
 --- !u!1 &1383417892
 GameObject:
   m_ObjectHideFlags: 0

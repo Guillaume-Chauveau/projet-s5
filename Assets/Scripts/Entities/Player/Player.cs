@@ -101,11 +101,11 @@ public class Player : Entity
             }
             else
             {
-                Debug.LogError("AK47Prefab non assigné dans l'Inspector du Player!");
+                //Debug.LogError("AK47Prefab non assigné dans l'Inspector du Player!");
             }
         }
         else{
-            Debug.Log("Pas d'arc et boulle de feu");
+            //Debug.Log("Pas d'arc et boulle de feu");
         }
         
     }

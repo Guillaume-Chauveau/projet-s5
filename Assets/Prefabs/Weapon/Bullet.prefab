@@ -79,8 +79,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -468609073
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 5461207383676967041, guid: a6902e01e5c257b449f51d209721fe7c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -180,6 +180,8 @@ MonoBehaviour:
   direction: {x: 0, y: 0}
   parentCollider: {fileID: 0}
   damage: 0
+  c1: {fileID: 0}
+  rb: {fileID: 0}
 --- !u!50 &5701128149304886585
 Rigidbody2D:
   serializedVersion: 5

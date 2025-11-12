@@ -12,7 +12,7 @@ public class MainMenu : MonoBehaviour
     {
         // Charge la scène principale du jeu nommée "DebugEnvironnement"
         // (la scène doit être ajoutée dans les Build Settings)
-        SceneManager.LoadScene("Demo");
+        SceneManager.LoadScene("DebugEnvironnement");
     }
 
     // Méthode appelée lorsqu’on clique sur le bouton "Paramètres"

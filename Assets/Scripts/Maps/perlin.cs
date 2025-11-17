@@ -15,6 +15,7 @@ public class perlin : MonoBehaviour{
 
     public Tilemap tileMapGround;
     public Tilemap tileMapObstacles;
+    public Tilemap tileMapWater;
 
     int mapWidth =40;
     int mapHeight = 20;
@@ -66,7 +67,7 @@ public class perlin : MonoBehaviour{
     void GenerateMap(){
         tileMapGround.ClearAllTiles();
         tileMapObstacles.ClearAllTiles();
-
+        tileMapWater.ClearAllTiles();
         mapCenterWidth =(int)Math.Round((float)mapWidth/2);
         mapCenterHeight =(int)Math.Round((float)mapHeight/2);
 
@@ -82,14 +83,14 @@ public class perlin : MonoBehaviour{
                     TileBase current_tile = tileList[tile_id];
                     tileMapGround.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_tile); 
                     if(tile_id==0){
-                        tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_tile);
+                        tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_tile);
                         ChangeWaterShape(x,y); //Agrandis le point d'eau
                     }
                     else if(!isInCleanZone(x,y)){
                         int obstacleId = GetIdFromPerlinObstacle(x, y);
                         if(obstacleId<obstacleList.Count){
                             TileBase current_obstacle = obstacleList[obstacleId];
-                            if((!tileMapObstacles.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))){
+                            if((!tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))){
                                 tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_obstacle);
                             }
                         }
@@ -119,12 +120,12 @@ public class perlin : MonoBehaviour{
         int nb_couche_eau =10;
         for (int i=0;i<nb_couche_eau;i++){ //Nombre de couche d'eau sur les cotés et au dessus de la map
             for(int x = 0; x < mapWidth+(nb_couche_eau*2); x++){ //Ajout d'une couche d'eau en haut et en bas de la map
-                tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,mapCenterHeight+i,0),water);
-                tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,-1-mapCenterHeight-i,0),water);
+                tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,mapCenterHeight+i,0),water);
+                tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,-1-mapCenterHeight-i,0),water);
             }
             for(int y = 0; y < mapHeight; y++){ //Ajout d'une couche d'eau sur les cotés de la map
-                tileMapObstacles.SetTile(new Vector3Int(mapCenterWidth+i,y-mapCenterHeight,0),water);
-                tileMapObstacles.SetTile(new Vector3Int(-1-mapCenterWidth-i,y-mapCenterHeight,0),water);
+                tileMapWater.SetTile(new Vector3Int(mapCenterWidth+i,y-mapCenterHeight,0),water);
+                tileMapWater.SetTile(new Vector3Int(-1-mapCenterWidth-i,y-mapCenterHeight,0),water);
             }
         }
 
@@ -158,34 +159,34 @@ public class perlin : MonoBehaviour{
         tileMapGround.SetTile(new Vector3Int(x+1-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
         tileMapGround.SetTile(new Vector3Int(x+1-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
 
-        tileMapObstacles.SetTile(new Vector3Int(x+1-mapCenterWidth,y-mapCenterHeight,0),current_tile);
-        tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
-        tileMapObstacles.SetTile(new Vector3Int(x+1-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
-        tileMapObstacles.SetTile(new Vector3Int(x+1-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
+        tileMapWater.SetTile(new Vector3Int(x+1-mapCenterWidth,y-mapCenterHeight,0),current_tile);
+        tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
+        tileMapWater.SetTile(new Vector3Int(x+1-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
+        tileMapWater.SetTile(new Vector3Int(x+1-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
 
 
         if((!tileMapObstacles.HasTile(new Vector3Int(x-1-mapCenterWidth,y-mapCenterHeight,0)))){
             tileMapGround.SetTile(new Vector3Int(x-1-mapCenterWidth,y-mapCenterHeight,0),current_tile);            
-            tileMapObstacles.SetTile(new Vector3Int(x-1-mapCenterWidth,y-mapCenterHeight,0),current_tile);
+            tileMapWater.SetTile(new Vector3Int(x-1-mapCenterWidth,y-mapCenterHeight,0),current_tile);
             
         }
         
         if((!tileMapObstacles.HasTile(new Vector3Int(x-mapCenterWidth,y-1-mapCenterHeight,0)))){
             tileMapGround.SetTile(new Vector3Int(x-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
-            tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
+            tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
 
             
         }
 
         if((!tileMapObstacles.HasTile(new Vector3Int(x-1-mapCenterWidth,y+1-mapCenterHeight,0)))){
             tileMapGround.SetTile(new Vector3Int(x-1-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
-            tileMapObstacles.SetTile(new Vector3Int(x-1-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
+            tileMapWater.SetTile(new Vector3Int(x-1-mapCenterWidth,y+1-mapCenterHeight,0),current_tile);
 
         }
 
         if((!tileMapObstacles.HasTile(new Vector3Int(x-1-mapCenterWidth,y-1-mapCenterHeight,0)))){
             tileMapGround.SetTile(new Vector3Int(x-1-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
-            tileMapObstacles.SetTile(new Vector3Int(x-1-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
+            tileMapWater.SetTile(new Vector3Int(x-1-mapCenterWidth,y-1-mapCenterHeight,0),current_tile);
 
         }
     }

@@ -45,12 +45,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effet_Brulure
   nom: Brulure
-  dureeMax: 1000
-  degat: 50
+  dureeMax: 10
+  degat: 2
   ralentisementDeplacement: 0
   ralentisementAttack: 0
   stackable: 1
-  maxStacks: 50
+  maxStacks: 5
   stacks: 1
   remainingDuration: 0
-  dps: 1
+  dps: 2

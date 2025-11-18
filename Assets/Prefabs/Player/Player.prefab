@@ -61,8 +61,11 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 11400000, guid: 2e7053e41f2ec744f968ac8bfbc2e969, type: 2}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   tr: {fileID: 0}
   rb: {fileID: 0}
   ps: {fileID: 0}
@@ -70,6 +73,9 @@ MonoBehaviour:
   sprite: {fileID: 0}
   lastDash: 0
   dashCoolDown: 0.25
+  expActuel: 0
+  expMax: 0
+  niveauActuel: 0
 --- !u!50 &4317593723721702533
 Rigidbody2D:
   serializedVersion: 5
@@ -178,10 +184,10 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1801346163
-  m_SortingLayer: 3
+  m_SortingLayerID: -468609073
+  m_SortingLayer: 2
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2311659948842064771, guid: 6ebb3166975f84b47bd900368a056533, type: 3}
+  m_Sprite: {fileID: 8793639957104055765, guid: 9d5d374a4f0b2894a8687f775f2e27c4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5005,7 +5011,7 @@ Animator:
   m_GameObject: {fileID: 4870280368312271127}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 218708971879b8443bcf42b19a2d7f74, type: 2}
+  m_Controller: {fileID: 9100000, guid: eb228832c432c8f4db7c9d4373494c0f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

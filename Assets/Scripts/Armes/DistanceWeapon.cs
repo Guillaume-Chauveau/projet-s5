@@ -90,4 +90,22 @@ public class DistanceWeapon : Weapon
             rb.linearVelocity = shootPoint.right * bulletSpeed;
         }
     }
+
+    protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
+    {
+        if (stats == null)
+        {
+            return;
+        }
+
+        if (overwriteExisting || bulletSpeed == 0)
+        {
+            bulletSpeed = stats.BulletSpeed;
+        }
+
+        if ((overwriteExisting || bulletPrefab == null) && stats.ProjectilePrefab != null)
+        {
+            bulletPrefab = stats.ProjectilePrefab;
+        }
+    }
 }

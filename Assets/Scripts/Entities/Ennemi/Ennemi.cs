@@ -49,7 +49,7 @@ public class Ennemi : Entity
         RefreshRuntimeStats();
 
      
-        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();;
+        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (joueur == null)
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
         agent = GetComponent<AIAgent>();

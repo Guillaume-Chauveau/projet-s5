@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 8898104512423459524}
   - component: {fileID: 532233403581595621}
   - component: {fileID: 1413517434833160452}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Orc_fireBall
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -145,6 +145,7 @@ MonoBehaviour:
   applyStatsOnStart: 0
   data: {fileID: 11400000, guid: e37bff3c89360714cb5b63e42b99b588, type: 2}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   degats_base: 0
   porteeAttaque_base: 0
   porteeFuite_base: 0

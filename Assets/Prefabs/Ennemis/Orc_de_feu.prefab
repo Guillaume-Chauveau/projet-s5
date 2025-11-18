@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 3266832075876915457}
   - component: {fileID: 2344932693699620369}
   - component: {fileID: -8714020558424540872}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Orc_de_feu
   m_TagString: Enemy
   m_Icon: {fileID: 0}

@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 3266832075876915457}
   - component: {fileID: 1712450891506202321}
   - component: {fileID: 7867733521783307645}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Orc_de_Gel
   m_TagString: Enemy
   m_Icon: {fileID: 0}

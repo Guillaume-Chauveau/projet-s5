@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 8898104512423459524}
   - component: {fileID: 532233403581595621}
   - component: {fileID: -5245512056425939631}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Orc_forc
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -145,6 +145,7 @@ MonoBehaviour:
   applyStatsOnStart: 0
   data: {fileID: 11400000, guid: f4b9e398d31e053408acf4d4974b26f8, type: 2}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   degats_base: 0
   porteeAttaque_base: 0
   porteeFuite_base: 0

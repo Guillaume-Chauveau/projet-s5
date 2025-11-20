@@ -1,9 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Boid : MonoBehaviour
+public class Boid : Entity
 {
-    public float speed = 5f;
     public float neighborDistance = 3f;
     public float playerDistance = 9f;
     public float separationDistance = 1f;
@@ -16,6 +15,7 @@ public class Boid : MonoBehaviour
 
     public void Start()
     {
+        base.Start();
         rb = GetComponent<Rigidbody2D>();
         joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
     }
@@ -31,6 +31,12 @@ public class Boid : MonoBehaviour
         Vector3 velocity = v1 + v2 + v3 + v4 + v5;
         rb.linearVelocity = ((Vector2)velocity.normalized) * speed;
 
+    }
+
+    public override void death()
+    {
+        manager.boids.Remove(this);
+        Destroy(gameObject);
     }
 
     Vector3 PlayerDirection()

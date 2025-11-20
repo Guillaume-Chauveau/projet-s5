@@ -74,15 +74,13 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    public void death()
+    public virtual void death()
     {
         // retire les effet a la mort
         if (effetManager != null)
         {
             effetManager.RemoveAllEffects();
         }
-
-        GameOverManager.instance.OnPlayerDeath();
     }
 
     public void stamRegen(float quantity)

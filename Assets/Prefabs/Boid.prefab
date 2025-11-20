@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7458427406108772041}
   m_Layer: 12
   m_Name: Boid
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,7 +105,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 652eeef5a1c42774cbff23afbd167bda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boid
+  pv: 0
+  pv_max: 0
+  pc: 0
+  pc_max: 0
   speed: 5
+  def: 0
+  luck: 0
+  stamina: 0
+  stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
+  data: {fileID: 11400000, guid: 846b746fff5948440992fcc6557735b1, type: 2}
+  direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   neighborDistance: 3
   playerDistance: 9
   separationDistance: 1
@@ -164,7 +177,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

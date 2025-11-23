@@ -65,7 +65,7 @@ public abstract class Entity : MonoBehaviour
     public virtual void dealDammage(int dammage)
     {
         // Calculate damage after defense
-        int damageTaken = Mathf.Max(0, dammage - def);
+        int damageTaken = Mathf.Max(1, dammage - def);
         pv -= damageTaken;
 
         if (pv <= 0)

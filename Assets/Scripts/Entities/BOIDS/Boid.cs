@@ -8,6 +8,11 @@ public class Boid : Entity
     public float separationDistance = 1f;
     public float innertie = 1.25f;
 
+    public float hitCoolDown = 1f;
+    public float lastHit = 0f;
+
+    public int dammage = 1;
+
     public Rigidbody2D rb;
 
     [HideInInspector] public BoidManager manager;
@@ -110,5 +115,18 @@ public class Boid : Entity
             return avgVelocity.normalized * 0.5f;
         }
         return Vector3.zero;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider) {
+        //Debug.Log("triger");
+        if (collider.GetComponent<Player>() != null) {
+            // Debug.Log("player");
+            Player p = collider.GetComponent<Player>();
+            if (this.lastHit + this.hitCoolDown < Time.time)
+            {
+                p.dealDammage(this.dammage);
+                this.lastHit = Time.time;
+            }
+        }
     }
 }

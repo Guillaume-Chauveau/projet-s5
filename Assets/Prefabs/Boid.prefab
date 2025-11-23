@@ -123,6 +123,9 @@ MonoBehaviour:
   playerDistance: 9
   separationDistance: 1
   innertie: 1.25
+  hitCoolDown: 1
+  lastHit: 0
+  dammage: 1
   rb: {fileID: 0}
   manager: {fileID: 0}
   joueur: {fileID: 0}
@@ -156,7 +159,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

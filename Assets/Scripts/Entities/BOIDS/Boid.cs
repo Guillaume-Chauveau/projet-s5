@@ -118,9 +118,9 @@ public class Boid : Entity
     }
 
     private void OnTriggerEnter2D(Collider2D collider) {
-        //Debug.Log("triger");
+        Debug.Log("triger");
         if (collider.GetComponent<Player>() != null) {
-            // Debug.Log("player");
+            Debug.Log("player");
             Player p = collider.GetComponent<Player>();
             if (this.lastHit + this.hitCoolDown < Time.time)
             {

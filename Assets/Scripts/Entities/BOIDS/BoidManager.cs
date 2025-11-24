@@ -24,10 +24,6 @@ public class BoidManager : MonoBehaviour
 
     void Update()
     {
-        // Ex : appuie sur la touche espace pour ajouter un nouveau boid
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            AddBoid();
-        }
+        
     }
 }

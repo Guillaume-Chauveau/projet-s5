@@ -29,6 +29,7 @@ public class PlayerExperience : MonoBehaviour
     
     public void GainExperience(int amount)
     {
+        Debug.Log("J'ai reçu " + amount + " points d'expérience !");
         currentExp += amount;
         if(currentExp >= expToLevel)
         {

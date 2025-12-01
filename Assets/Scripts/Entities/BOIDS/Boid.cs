@@ -18,11 +18,19 @@ public class Boid : Entity
     [HideInInspector] public BoidManager manager;
     [HideInInspector] public Player joueur;
 
+    public HealthBar healthBar;
+
     public void Start()
     {
         base.Start();
         rb = GetComponent<Rigidbody2D>();
         joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
+
+        if (healthBar != null)
+        {
+            healthBar.SetMaxHealth(pv_max);
+            healthBar.SetHealth(pv);
+        }
     }
 
     void Update()
@@ -36,6 +44,16 @@ public class Boid : Entity
         Vector3 velocity = v1 + v2 + v3 + v4 + v5;
         rb.linearVelocity = ((Vector2)velocity.normalized) * speed;
 
+    }
+
+    public override void dealDammage(int dammage)
+    {
+        base.dealDammage(dammage);
+
+        if (healthBar != null)
+        {
+            healthBar.SetHealth(pv);
+        }
     }
 
     public override void death()

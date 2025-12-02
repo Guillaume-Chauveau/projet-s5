@@ -8,12 +8,12 @@ public class AnimationEventRelay : MonoBehaviour
 
     void Awake()
     {
-        // On récupère le script MeleeWeapon sur le parent direct
-        meleeWeaponScript = transform.parent.GetComponent<MeleeWeapon>();
+        // On récupère le script MeleeWeapon sur un parent (pas forcément le direct)
+        meleeWeaponScript = GetComponentInParent<MeleeWeapon>();
 
         if (meleeWeaponScript == null)
         {
-            Debug.LogError("Erreur: Le script MeleeWeapon n'a pas été trouvé sur le parent (WeaponPivot)!");
+            Debug.LogError("Erreur: Le script MeleeWeapon n'a pas été trouvé dans les parents!");
         }
     }
 

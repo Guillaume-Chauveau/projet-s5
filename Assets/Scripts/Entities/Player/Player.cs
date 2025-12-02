@@ -39,6 +39,33 @@ public class Player : Entity
         niveauActuel = 1;
 
         GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+
+        // Weapon Selection Logic
+        if (GameSession.Instance != null)
+        {
+            if (GameSession.Instance.selectedWeapon != null)
+            {
+                Debug.Log($"[Player] Spawning weapon: {GameSession.Instance.selectedWeapon.weaponName}");
+                GameObject weaponPrefab = GameSession.Instance.selectedWeapon.weaponPrefab;
+                if (weaponPrefab != null)
+                {
+                    GameObject weaponInstance = Instantiate(weaponPrefab, transform);
+                    weaponInstance.transform.localPosition = Vector3.zero;
+                }
+                else
+                {
+                    Debug.LogError("[Player] Selected weapon prefab is NULL!");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("[Player] No weapon selected in GameSession.");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("[Player] GameSession Instance is NULL.");
+        }
     }
 
     public override void dealDammage(int dammage)

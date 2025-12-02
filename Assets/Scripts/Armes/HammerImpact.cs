@@ -12,7 +12,7 @@ public class HammerImpact : MonoBehaviour
     [HideInInspector] public int damageValue;
 
     // Fonction appelée par le script Parent pour déclencher l'impact
-    public void LauchImpact()
+    public void LaunchImpact()
     {
         // 1. Position : Utilise la position de l'objet sur lequel le script est attaché (le Marteau)
         Vector2 defCenterRadiusImpact = transform.position;
@@ -27,7 +27,6 @@ public class HammerImpact : MonoBehaviour
             if(ennemie)
                 ennemie.dealDammage(damageValue);
         }
-        //Faire conditionnement.
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,13 +42,9 @@ public class HammerImpact : MonoBehaviour
     }
 
     private void OnDrawGizmosSelected()
-    {
-        // Ne dessine que lorsque le GameObject est sélectionné dans l'éditeur
-        
-        // Assurez-vous d'utiliser le même centre que dans ApplyImpactZone()
+    {        
+        // Utilise le même centre que dans ApplyImpactZone()
         Vector2 impactCenter = transform.position;
-
-        // Change la couleur du dessin
         Gizmos.color = Color.red; 
 
         // Dessine une sphère/cercle pour visualiser la zone d'impact

@@ -93,7 +93,6 @@ public class MeleeWeapon : Weapon
         equippedWeaponAnimator.SetTrigger("Attack");
     }
 
-
     public void DoDamage()
     {
         // Logique conditionnelle : Si le script du marteau est trouvé...
@@ -101,7 +100,7 @@ public class MeleeWeapon : Weapon
         {
             // 1. Marteau : Transférer les dégâts et lancer l'impact de zone.
             hammerImpactScript.damageValue = damage; // Transfert des dégâts
-            hammerImpactScript.LauchImpact();
+            hammerImpactScript.LaunchImpact();
             
             // IMPORTANT : Désactiver le collider de la lance s'il était actif, car l'attaque est finie.
             if (weaponCollider != null) 
@@ -111,7 +110,7 @@ public class MeleeWeapon : Weapon
         }
         else
         {
-            // 2. Autre arme (Lance/Épée) : Utiliser le collider de mêlée normal.
+            // 2. Autre arme, utiliser le collider de mêlée normal.
             if (weaponCollider != null)
             {
                 weaponCollider.enabled = true;
@@ -119,6 +118,33 @@ public class MeleeWeapon : Weapon
             }
         }
     }
+
+
+    // public void DoDamage()
+    // {
+    //     // Logique conditionnelle : Si le script du marteau est trouvé...
+    //     if (hammerImpactScript != null)
+    //     {
+    //         // 1. Marteau : Transférer les dégâts et lancer l'impact de zone.
+    //         hammerImpactScript.damageValue = damage; // Transfert des dégâts
+    //         hammerImpactScript.LaunchImpact();
+            
+    //         // IMPORTANT : Désactiver le collider de la lance s'il était actif, car l'attaque est finie.
+    //         if (weaponCollider != null) 
+    //         {
+    //             weaponCollider.enabled = false; 
+    //         }
+    //     }
+    //     else
+    //     {
+    //         // 2. Autre arme, utiliser le collider de mêlée normal.
+    //         if (weaponCollider != null)
+    //         {
+    //             weaponCollider.enabled = true;
+    //             Debug.Log("Prêt à attaquer avec le collider !");
+    //         }
+    //     }
+    // }
 
     public void EndDamage()
     {

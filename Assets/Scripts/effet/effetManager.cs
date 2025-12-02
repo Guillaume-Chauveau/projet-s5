@@ -155,10 +155,5 @@ public class effetManager : MonoBehaviour
     {
         to.nom = from.nom;
         to.dureeMax = from.dureeMax;
-        to.degat = from.degat;
-        to.ralentisementDeplacement = from.ralentisementDeplacement;
-        to.ralentisementAttack = from.ralentisementAttack;
-        to.stackable = from.stackable;
-        to.maxStacks = from.maxStacks;
     }
 }

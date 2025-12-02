@@ -5,13 +5,24 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
-    public Text nameText;
-    public Text dialogueText;
+    public Text nameShop;
+    public Text salemanText;
+    
+
+    public Text nameNPC;
+    public Text NPCText;
 
     public GameObject sellButtonPrefab;
     public Transform sellButtonParent;
 
-    public Animator animator;
+    public GameObject fuseButtonPrefab;
+    public GameObject fuseButtonParent;
+
+    public Animator animatorShop;
+    public Animator animatorDialogue;
+    public Animator animatorForgue;
+
+    
 
     private Queue<string> sentences;
 
@@ -21,7 +32,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (instance != null)
         {
-            Debug.LogWarning("il a plus d'une instance de DialogueManager dans la scène");
+            Debug.LogWarning("il a plus d'une instance de DialogueManager dans la scï¿½ne");
             return;
         }
         instance = this;
@@ -50,15 +61,27 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    public void StartDialogue(Dialogue dialogue, Items[] itemsToSell)
+    void UpdateWeaponToFuse(Items[] item)
     {
-        animator.SetBool("isOpen", true);
-        nameText.text = dialogue.name;
+        // a finir 
+    }
 
-        if (itemsToSell != null)
-        {
+    public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
+    {
+        if (isAShop){
+            animatorShop.SetBool("isOpen", true);
+            nameShop.text = dialogue.name; 
             UpdateItemsToSell(itemsToSell);
         }
+        if (isABS){
+            animatorForgue.SetBool("isOpen", true);
+            UpdateWeaponToFuse(weaponToFuse);
+        }
+        else {
+            animatorDialogue.SetBool("isOpen", true);
+            nameNPC.text = dialogue.name;
+        }
+
         sentences.Clear();
 
         foreach (string sentence in dialogue.sentences)
@@ -85,17 +108,18 @@ public class DialogueManager : MonoBehaviour
 
     IEnumerator TypeSentence(string sentence)
     {
-        dialogueText.text = "";
+        NPCText.text = "";
         foreach(char letter in sentence.ToCharArray())
         {
-            dialogueText.text += letter;
-            yield return new WaitForSeconds(0.05f);
+            NPCText.text += letter;
+            yield return new WaitForSeconds(0.01f);
         }
     }
 
     public void EndDialogue()
     {
-        animator.SetBool("isOpen", false);
+        animatorShop.SetBool("isOpen", false);
+        animatorDialogue.SetBool("isOpen", false);
     }
 
 }

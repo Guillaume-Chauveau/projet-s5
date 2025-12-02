@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2896310162802277347}
   - component: {fileID: 5592723128012130551}
   - component: {fileID: 739790982243893426}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4852,7 +4852,7 @@ GameObject:
   - component: {fileID: 8135008881801457834}
   - component: {fileID: 1543635832344586518}
   - component: {fileID: 1509010284517420092}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Ennemi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5087,13 +5087,24 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 0}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
+  degats_base: 10
+  porteeAttaque_base: 1.5
+  porteeFuite_base: 0
+  delaiAttaque_base: 5
   degats: 10
   porteeAttaque: 1
+  porteeFuite: 0
   delaiAttaque: 10
   distanceDetection: 500000
   nom: 
+  bulletPrefab: {fileID: 0}
+  enemyStatsDefinition: {fileID: 0}
+  applyEnemyStatsOnStart: 0
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}

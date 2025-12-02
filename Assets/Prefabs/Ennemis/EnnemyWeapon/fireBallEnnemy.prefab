@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5970282204930470988}
   - component: {fileID: 5815556474231625724}
   - component: {fileID: 6977739763117859583}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: fireBallEnnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}

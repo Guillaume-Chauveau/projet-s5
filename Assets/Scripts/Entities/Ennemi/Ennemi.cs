@@ -32,6 +32,8 @@ public class Ennemi : Entity
 
     public EnnemiState etatActuel;
 
+    public HealthBar healthBar;
+
     public new void Start()
     {
         base.Start();
@@ -49,13 +51,19 @@ public class Ennemi : Entity
         RefreshRuntimeStats();
 
      
-        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();;
+        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (joueur == null)
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
         agent = GetComponent<AIAgent>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
         ChangerEtat(new EnnemiIdleState(this));
+
+        if (healthBar != null)
+        {
+            healthBar.SetMaxHealth(pv_max);
+            healthBar.SetHealth(pv);
+        }
     }
 
     public void Update()
@@ -120,6 +128,11 @@ public class Ennemi : Entity
         {
             base.dealDammage(dammage);
             this.JouerAnimation("Hurt");
+        }
+
+        if (healthBar != null)
+        {
+            healthBar.SetHealth(pv);
         }
     }
 

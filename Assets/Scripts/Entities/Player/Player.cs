@@ -47,6 +47,17 @@ public class Player : Entity
         GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
     }
 
+    public override void death()
+    {
+        // retire les effet a la mort
+        if (effetManager != null)
+        {
+            effetManager.RemoveAllEffects();
+        }
+
+        GameOverManager.instance.OnPlayerDeath();
+    }
+
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {

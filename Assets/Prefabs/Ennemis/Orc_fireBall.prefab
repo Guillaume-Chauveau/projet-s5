@@ -145,6 +145,7 @@ MonoBehaviour:
   applyStatsOnStart: 0
   data: {fileID: 11400000, guid: e37bff3c89360714cb5b63e42b99b588, type: 2}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   degats_base: 0
   porteeAttaque_base: 0
   porteeFuite_base: 0
@@ -322,4 +323,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a470622b59e704428c030712e0a9220, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootBag
-  droppedItemPrefab: {fileID: 513619671360794692, guid: 8ec1db4325d64b84d9e05a6a9781e5fa, type: 3}
+  droppedItemPrefab: {fileID: 4587728853787486637, guid: c6f316fdb8f530c4c81cb7ca4e5728e7, type: 3}
+  lootList:
+  - {fileID: 11400000, guid: 8db9c1212b881854da0c0a44bccc3135, type: 2}
+  - {fileID: 11400000, guid: 4bf500650f1af8a40b4ea7798d807ea0, type: 2}
+  - {fileID: 11400000, guid: a6a75bc5bd1b53243be3723fa394314f, type: 2}

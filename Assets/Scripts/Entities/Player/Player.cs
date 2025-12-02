@@ -120,20 +120,28 @@ public class Player : Entity
     }
 
     private void OnTriggerEnter2D(Collider2D collider) {
-        if (collider.GetComponent<ExpPetit>() != null) {
-            recupExp(10);
-            Destroy(collider.gameObject);
-        }
+        if (collider.GetComponent<LootItem>() != null){
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
+                recupExp(10);
+                Destroy(collider.gameObject);
+            }   
 
-        if (collider.GetComponent<ExpMoyen>() != null) {
-            recupExp(20);
-            Destroy(collider.gameObject);
-        }
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
+                recupExp(20);
+                Destroy(collider.gameObject);
+            }
 
-        if (collider.GetComponent<ExpGros>() != null) {
-            recupExp(30);
-            Destroy(collider.gameObject);
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
+                recupExp(30);
+                Destroy(collider.gameObject);
+            }
+
+            if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
+                Destroy(collider.gameObject);
+            }
+
         }
+        
 
         if (collider.GetComponent<Pickable>() != null) {
             

@@ -50,7 +50,6 @@ public class Player : Entity
 
     public override void death()
     {
-        resetSave();
 
         // retire les effet a la mort
         if (effetManager != null)
@@ -175,7 +174,7 @@ public class Player : Entity
         return;
     }
 
-    private void save()
+    public void save()
     {
         if(saveData != null)
         {
@@ -196,7 +195,7 @@ public class Player : Entity
 
     }
 
-    private void loadSave()
+    public void loadSave()
     {
         if(saveData != null)
         {
@@ -218,7 +217,7 @@ public class Player : Entity
 
     }
 
-    private void resetSave()
+    public void resetSave()
     {
         if(saveData != null)
         {

@@ -15,6 +15,9 @@ public class StatusEffectController : MonoBehaviour
 
     private float[] activeTimers;
 
+    [Header("UI Reference")]
+    public StatusUIManager uiManager;
+
     void Start()
     {
         int enumLength = System.Enum.GetNames(typeof(StatusEffectType)).Length;
@@ -55,6 +58,7 @@ public class StatusEffectController : MonoBehaviour
         if (targetPS != null && !targetPS.isPlaying)
         {
             targetPS.Play();
+            if (uiManager != null) uiManager.ToggleIcon(effect, true);
         }
     }
 
@@ -64,6 +68,7 @@ public class StatusEffectController : MonoBehaviour
         if (targetPS != null)
         {
             targetPS.Stop();
+            if (uiManager != null) uiManager.ToggleIcon(effect, false);
         }
     }
 
@@ -76,7 +81,7 @@ public class StatusEffectController : MonoBehaviour
         }
     }
 
-    // Une petite fonction utilitaire pour convertir l'Enum en ParticleSystem
+    // Petite fonction utilitaire pour convertir l'Enum en ParticleSystem
     private ParticleSystem GetParticleSystem(StatusEffectType type)
     {
         switch (type)

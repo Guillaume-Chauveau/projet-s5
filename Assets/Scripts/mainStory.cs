@@ -5,8 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class mainStory : MonoBehaviour
 {
-    void OnEnable()
+    public void OnEnable()
     {
-        SceneManager.LoadScene("testScene", LoadSceneMode.Single);
+        SceneManager.LoadScene("testMap", LoadSceneMode.Single);
     }
 }

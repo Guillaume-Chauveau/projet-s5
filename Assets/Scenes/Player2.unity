@@ -749,16 +749,23 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 11400000, guid: 2e7053e41f2ec744f968ac8bfbc2e969, type: 2}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   tr: {fileID: 0}
   rb: {fileID: 0}
   ps: {fileID: 0}
+  animator: {fileID: 0}
+  sprite: {fileID: 0}
+  lastDash: 0
+  dashCoolDown: 0.25
   expActuel: 0
   expMax: 0
   niveauActuel: 0
-  pieces: 0
-  lastDash: 0
+  fusionKey: 102
+  ak47Prefab: {fileID: 0}
 --- !u!50 &1436233808
 Rigidbody2D:
   serializedVersion: 5

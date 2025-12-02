@@ -4,10 +4,8 @@ using UnityEngine.AI;
 public class effet_paralysi : Ieffet
 {
     // Conserve la vitesse originale pour restauration
+    public float puissance= 1;
     private float vitesseOriginale = 0f;
-    private NavMeshAgent navAgent = null;
-    private float navAgentVitesseOriginale = 0f;
-    private bool navAgentWasStopped = false;
 
     private Entity entityCible;
     private GameObject targetObject;
@@ -19,22 +17,15 @@ public class effet_paralysi : Ieffet
         targetObject = gameObject;
         entityCible = targetObject.GetComponent<Entity>();
 
-        // Capture et applique immédiatement l'immobilisation
-        if (entityCible != null)
+        // Réinitialiser les cooldowns de toutes les armes attachées au joueur/cible
+        var armes = targetObject.GetComponentsInChildren<Weapon>(true);
+        foreach (var arme in armes)
         {
-            vitesseOriginale = entityCible.speed;
-            entityCible.speed = 0f;
-            Debug.Log($"{targetObject.name} paralysé (speed -> 0)");
-        }
-
-        // Si un NavMeshAgent est présent, l'arrêter aussi
-        navAgent = targetObject.GetComponent<NavMeshAgent>();
-        if (navAgent != null)
-        {
-            navAgentVitesseOriginale = navAgent.speed;
-            navAgentWasStopped = navAgent.isStopped;
-            navAgent.isStopped = true;
-            navAgent.speed = 0f;
+            if (arme != null)
+            {
+                arme.addCooldown(puissance);
+                Debug.Log($"Reset cooldown for weapon {arme.name} on {targetObject.name}");
+            }
         }
     }
 
@@ -53,12 +44,14 @@ public class effet_paralysi : Ieffet
             entityCible.speed = vitesseOriginale;
             Debug.Log($"Effet de paralysie terminé sur {targetObject.name}, vitesse restaurée à {vitesseOriginale}");
         }
-
-        // Restaurer l'état du NavMeshAgent
-        if (navAgent != null)
+        var armes = targetObject.GetComponentsInChildren<Weapon>(true);
+        foreach (var arme in armes)
         {
-            navAgent.isStopped = navAgentWasStopped;
-            navAgent.speed = navAgentVitesseOriginale;
+            if (arme != null)
+            {
+                arme.addCooldown(-puissance);
+                Debug.Log($"Reset cooldown for weapon {arme.name} on {targetObject.name}");
+            }
         }
     }
 
@@ -70,11 +63,6 @@ public class effet_paralysi : Ieffet
         if (entityCible != null)
         {
             entityCible.speed = 0f;
-        }
-        if (navAgent != null)
-        {
-            navAgent.isStopped = true;
-            navAgent.speed = 0f;
         }
     }
 }

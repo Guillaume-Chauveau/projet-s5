@@ -69,6 +69,12 @@ public class MeleeWeapon : Weapon
         Attack();
     }
 
+    public override void addCooldown(float puissance)
+    {
+        // Permet d'attaquer immédiatement
+        cooldown +=puissance;
+    }
+
 
     // Cette fonction fait tourner le PIVOT (correct)
     void updateOrientation()

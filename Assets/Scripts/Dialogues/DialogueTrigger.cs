@@ -10,6 +10,10 @@ public class DialogueTrigger : MonoBehaviour
     private Text interactUI;
 
     public Items[] itemsToSell;
+    public Items[] weaponToFuse; /*les armes ne sont pas des items, je ne sait pas encore comment elles sont gérer */
+
+    public bool isAShop;
+    public bool isABS;
 
     void Update()
     {
@@ -39,7 +43,7 @@ public class DialogueTrigger : MonoBehaviour
  
     void TriggerDialogue()
     {
-        DialogueManager.instance.StartDialogue(dialogue, itemsToSell);
+        DialogueManager.instance.StartDialogue(dialogue, itemsToSell,weaponToFuse, isAShop, isABS);
     }
     
     

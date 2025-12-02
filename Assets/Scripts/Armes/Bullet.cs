@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class Bullet : MonoBehaviour
 {
@@ -7,8 +8,8 @@ public class Bullet : MonoBehaviour
     public PolygonCollider2D parentCollider;
     public int damage;
 
-    private PolygonCollider2D c1;
-    private Rigidbody2D rb;
+    public PolygonCollider2D c1;
+    public Rigidbody2D rb;
 
 
     private void Start()
@@ -26,12 +27,22 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
-        if (Ennemi != null)
+        // Vérifie si l'objet entrant en collision a bien le tag "ennemy"
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            Debug.Log("Collision avec un ennemi !");
-            Ennemi.dealDammage(damage); // applique les d�g�ts
-            Destroy(gameObject);
+
+            Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
+            if (Ennemi != null)
+            {
+                Debug.Log("Collision avec un ennemi !");
+                Ennemi.dealDammage(damage); // applique les degats
+                Destroy(gameObject);
+            }
+        }
+        else if (collision.GetComponent<TilemapCollider2D>() != null)
+        {
+            Debug.Log("Collision avec un obstacle !");
+            Destroy(gameObject); // Détruit le projectile sans appliquer de dégâts
         }
     }
 }

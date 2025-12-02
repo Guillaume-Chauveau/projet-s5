@@ -8,13 +8,14 @@ public class DistanceWeapon : Weapon
     
     // Variables for functionning
     public Camera mainCamera;
-    private Transform shootPoint;
+    protected Transform shootPoint;
     public GameObject bulletPrefab;
-    private Animator animator;
+    protected Animator animator;
     public float defaultAngleAjustment;
-    private float angle;
-    private Vector2 direction;
-    private float nextFireTime;
+    public float bulletDefaultAngleAjustment;
+    protected float angle;
+    protected Vector2 direction;
+    protected float nextFireTime;
 
     void Start()
     {
@@ -28,7 +29,7 @@ public class DistanceWeapon : Weapon
         animator = GetComponent<Animator>();
     }
 
-    public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
+    /*public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
     {
         this.name = name;
         this.level = level;
@@ -36,7 +37,7 @@ public class DistanceWeapon : Weapon
         this.cooldown = cooldown;
         this.bulletSpeed = bulletSpeed;
         this.critical = critical;
-    }
+    }*/
 
     void Update()
     {
@@ -49,7 +50,7 @@ public class DistanceWeapon : Weapon
         
     }
 
-    void updateOrientation()
+    protected void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
         Vector3 worldMousePosition = mainCamera.ScreenToWorldPoint(mousePosition);
@@ -71,7 +72,7 @@ public class DistanceWeapon : Weapon
         
         Debug.Log("Shooting a bullet from " + shootPoint.position + " with speed " + bulletSpeed);
         
-        GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, 180));
+        GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, bulletDefaultAngleAjustment));
         Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
         Bullet bulletScript = bullet.GetComponent<Bullet>();
         if (bulletScript != null)
@@ -87,6 +88,24 @@ public class DistanceWeapon : Weapon
         if (rb != null)
         {
             rb.linearVelocity = shootPoint.right * bulletSpeed;
+        }
+    }
+
+    protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
+    {
+        if (stats == null)
+        {
+            return;
+        }
+
+        if (overwriteExisting || bulletSpeed == 0)
+        {
+            bulletSpeed = stats.BulletSpeed;
+        }
+
+        if ((overwriteExisting || bulletPrefab == null) && stats.ProjectilePrefab != null)
+        {
+            bulletPrefab = stats.ProjectilePrefab;
         }
     }
 }

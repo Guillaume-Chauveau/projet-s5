@@ -53,7 +53,7 @@ public class MeleeWeapon : Weapon
         
         if (weaponCollider == null)
         {
-            Debug.LogWarning("Aucun PolygonCollider2D trouvé sur l’arme !");
+            Debug.LogWarning("Aucun PolygonCollider2D trouvé sur l'arme !");
         }
         else
         {
@@ -126,25 +126,44 @@ public class MeleeWeapon : Weapon
     // lorsque le collider de l'enfant touche un ennemi.
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log($"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
-    // On vérifie d'abord que l'objet en collision a le tag "Enemy" (très important!)
-    if (collision.gameObject.CompareTag("Enemy"))
-    {
+        Debug.Log($"Collision détectée avec: {collision.gameObject.name}");
         
-        // On essaie de récupérer le script Ennemi
-        Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
-        
-        if (Ennemi != null)
+        // Première vérification: si l'objet a le tag "Enemy"
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            // --- C'est ici que les dégâts sont appliqués ---
-            Ennemi.dealDammage(damage); 
+            // On essaie de récupérer le script Ennemi
+            Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
             
-            Debug.Log($"Coup porté sur {Ennemi.name}! Dégâts infligés: {damage}");
-            
-            // Si vous ne voulez pas que le coup touche plusieurs ennemis, 
-            // vous pouvez désactiver le collider immédiatement après le premier impact.
-            // weaponCollider.enabled = false; 
+            if (Ennemi != null)
+            {
+                // --- C'est ici que les dégâts sont appliqués ---
+                Ennemi.dealDammage(damage); 
+                
+                Debug.Log($"Coup porté sur {Ennemi.name}! Dégâts infligés: {damage}");
+                
+                // Si vous ne voulez pas que le coup touche plusieurs ennemis, 
+                // vous pouvez désactiver le collider immédiatement après le premier impact.
+                // weaponCollider.enabled = false; 
+                return; // On sort après avoir appliqué les dégâts
+            }
+        }
+        
+        // Deuxième vérification: si c'est une entité (inclut les Boids et autres ennemis sans tag "Enemy")
+        Entity entity = collision.gameObject.GetComponent<Entity>();
+        if (entity != null)
+        {
+            // Vérifier que ce n'est pas le joueur
+            if (entity.GetComponent<Player>() == null)
+            {
+                // --- Appliquer les dégâts à l'entité ---
+                entity.dealDammage(damage);
+                
+                Debug.Log($"Coup porté sur l'entité {entity.gameObject.name}! Dégâts infligés: {damage}");
+                
+                // Si vous ne voulez pas que le coup touche plusieurs ennemis, 
+                // vous pouvez désactiver le collider immédiatement après le premier impact.
+                // weaponCollider.enabled = false; 
+            }
         }
     }
-}
 }

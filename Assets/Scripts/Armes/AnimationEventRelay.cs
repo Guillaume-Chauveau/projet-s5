@@ -8,12 +8,12 @@ public class AnimationEventRelay : MonoBehaviour
 
     void Awake()
     {
-        // On récupère le script MeleeWeapon sur le parent direct
-        meleeWeaponScript = transform.parent.GetComponent<MeleeWeapon>();
+        // On récupère le script MeleeWeapon sur un parent (pas forcément le direct)
+        meleeWeaponScript = GetComponentInParent<MeleeWeapon>();
 
         if (meleeWeaponScript == null)
         {
-            Debug.LogError("Erreur: Le script MeleeWeapon n'a pas été trouvé sur le parent (WeaponPivot)!");
+            Debug.LogError("Erreur: Le script MeleeWeapon n'a pas été trouvé dans les parents!");
         }
     }
 
@@ -21,10 +21,12 @@ public class AnimationEventRelay : MonoBehaviour
     // Le nom de cette fonction sera utilisé dans l'Animation Window.
     public void RelayDoDamage()
     {
+        gameObject.GetComponentInChildren<Renderer>().enabled = true;
         if (meleeWeaponScript != null)
         {
             meleeWeaponScript.DoDamage();
         }
+
     }
 
     // Fonction appelée par l'Animation Event pour déclencher EndDamage()
@@ -34,5 +36,12 @@ public class AnimationEventRelay : MonoBehaviour
         {
             meleeWeaponScript.EndDamage();
         }
+        gameObject.GetComponentInChildren<Renderer>().enabled = false;
+    }
+
+    public void OnTriggerEnter2D(Collider2D collision)
+    {
+        meleeWeaponScript.OnTriggerEnter2D(collision);
     }
 }
+

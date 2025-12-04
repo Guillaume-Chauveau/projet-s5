@@ -2,49 +2,87 @@
 
 public class Ennemi : Entity
 {
-    public int degats = 10;
-    public float porteeAttaque = 1.5f;
-    public float delaiAttaque = 5;
+    public int degats_base = 10;
+    public float porteeAttaque_base = 1.5f;
+    public float porteeFuite_base = 0;
+    public float delaiAttaque_base = 5;
+
+    public int degats;
+    public float porteeAttaque;
+    public float porteeFuite;
+    public float delaiAttaque;
     public float distanceDetection = 500000;
     public string nom = "";
+    
+    public GameObject bulletPrefab; 
+
+    [Header("Centralized Stats")]
+    [SerializeField]
+    private EnemyStats enemyStatsDefinition;
+
+    [SerializeField]
+    private bool applyEnemyStatsOnStart;
+    
     private Animator animator;
     private SpriteRenderer sprite;
 
-    [HideInInspector] public Transform joueur;
+    [HideInInspector] public Player joueur;
     [HideInInspector] public float tempsDerniereAttaque = 0f;
     [HideInInspector] public AIAgent agent;
 
-    private IState etatActuel;
+    public EnnemiState etatActuel;
+
+    public HealthBar healthBar;
 
     public new void Start()
     {
         base.Start();
-        joueur = GameObject.FindGameObjectWithTag("Player")?.transform;
+
+        if (data is EnnemiData legacyData)
+        {
+            ApplyLegacyEnemyData(legacyData, true);
+        }
+
+        if (applyEnemyStatsOnStart && enemyStatsDefinition != null)
+        {
+            ApplyCharacterStats(enemyStatsDefinition, true);
+        }
+
+        RefreshRuntimeStats();
+
+     
+        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (joueur == null)
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
         agent = GetComponent<AIAgent>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
-        ChangerEtat(new IdleState());
+        ChangerEtat(new EnnemiIdleState(this));
+
+        if (healthBar != null)
+        {
+            healthBar.SetMaxHealth(pv_max);
+            healthBar.SetHealth(pv);
+        }
     }
 
     public void Update()
     {
         if (etatActuel != null)
-            etatActuel.Update(this);
+            etatActuel.Update();
     }
 
 
-    public void ChangerEtat(IState nouvelEtat)
+    public void ChangerEtat(EnnemiState nouvelEtat)
     {
         if (etatActuel != null)
-            etatActuel.Exit(this);
+            etatActuel.Exit();
 
         etatActuel = nouvelEtat;
         Debug.Log("etatActuel " + etatActuel);
         if (etatActuel != null)
         {
-            etatActuel.Enter(this);
+            etatActuel.Enter();
             Debug.Log("etatActuel " + etatActuel);
         }
     }
@@ -59,19 +97,179 @@ public class Ennemi : Entity
 
         animator.Play(animationName,0);
     }
-    public void dealDammage(int dammage)
+
+    public void JouerAnimationAfter(string etat, string old_etat)
     {
-        
-        base.dealDammage(dammage);
-        this.JouerAnimation("Hurt");
+        if (animator == null) return;
+
+        // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
+        string animationName = nom + "_" + etat;
+        string oldAnimationName = nom + "_" + old_etat;
+
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+
+        // Vérifie si l'animation "Animation1" est terminée (normalizedTime >= 1)
+        if (state.IsName("oldAnimationName") && state.normalizedTime >= 1f) {
+            // Lancer la prochaine animation seulement après la fin de la précédente
+            animator.Play("animationName");
+        }
     }
 
-    public void FlipVersJoueur()
+
+
+    public void dealDammage(int dammage)
+    {
+        if(dammage >= pv)
+        {
+            this.death();
+        }
+        else
+        {
+            base.dealDammage(dammage);
+            this.JouerAnimation("Hurt");
+        }
+
+        if (healthBar != null)
+        {
+            healthBar.SetHealth(pv);
+        }
+    }
+
+    public void FlipVersJoueur(bool ok)
     {
         if (joueur == null) return;
 
         // Si le joueur est à gauche → flip X = true, sinon false
-        this.sprite.flipX = (joueur.position.x < transform.position.x);
-        
+        if(ok){
+            this.sprite.flipX = (joueur.transform.position.x < transform.position.x);
+        }
+        else{
+            this.sprite.flipX = (joueur.transform.position.x > transform.position.x);
+        }
+         
     }
+
+    public void death()
+    {
+        GetComponent<LootBag>().InstantiateLoot(transform.position);
+        Destroy(gameObject);
+    }
+
+    protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
+    {
+        base.ApplyExtendedCharacterStats(stats, overwriteExisting);
+
+        var enemyStats = stats as EnemyStats;
+        if (enemyStats == null)
+        {
+            return;
+        }
+
+        enemyStatsDefinition = enemyStats;
+
+        if (enemyStats.LegacyEnemyData != null)
+        {
+            ApplyLegacyEnemyData(enemyStats.LegacyEnemyData, overwriteExisting);
+        }
+
+        if (overwriteExisting || degats_base == 0)
+        {
+            degats_base = enemyStats.BaseDamage;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeAttaque_base, 0f))
+        {
+            porteeAttaque_base = enemyStats.AttackRange;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeFuite_base, 0f))
+        {
+            porteeFuite_base = enemyStats.FleeRange;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(delaiAttaque_base, 0f))
+        {
+            delaiAttaque_base = enemyStats.AttackDelay;
+        }
+
+        if (overwriteExisting || distanceDetection <= 0f)
+        {
+            distanceDetection = enemyStats.DetectionDistance;
+        }
+
+        if ((overwriteExisting || string.IsNullOrEmpty(nom)) && !string.IsNullOrEmpty(enemyStats.DisplayName))
+        {
+            nom = enemyStats.DisplayName;
+        }
+
+        if ((overwriteExisting || bulletPrefab == null) && enemyStats.BulletPrefab != null)
+        {
+            bulletPrefab = enemyStats.BulletPrefab;
+        }
+
+        RefreshRuntimeStats();
+    }
+
+    private void ApplyLegacyEnemyData(EnnemiData legacyData, bool overwriteExisting)
+    {
+        if (legacyData == null)
+        {
+            return;
+        }
+
+        if (overwriteExisting || degats_base == 0)
+        {
+            degats_base = legacyData.degats_base;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeAttaque_base, 0f))
+        {
+            porteeAttaque_base = legacyData.porteeAttaque_base;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(porteeFuite_base, 0f))
+        {
+            porteeFuite_base = legacyData.porteeFuite_base;
+        }
+
+        if (overwriteExisting || Mathf.Approximately(delaiAttaque_base, 0f))
+        {
+            delaiAttaque_base = legacyData.delaiAttaque_base;
+        }
+
+        if (overwriteExisting || distanceDetection <= 0f)
+        {
+            distanceDetection = legacyData.distanceDetection;
+        }
+
+        if ((overwriteExisting || string.IsNullOrEmpty(nom)) && !string.IsNullOrEmpty(legacyData.nom))
+        {
+            nom = legacyData.nom;
+        }
+
+        if ((overwriteExisting || bulletPrefab == null) && legacyData.bulletPrefab != null)
+        {
+            bulletPrefab = legacyData.bulletPrefab;
+        }
+    }
+
+    private void RefreshRuntimeStats()
+    {
+        degats = degats_base;
+        porteeAttaque = porteeAttaque_base;
+        delaiAttaque = delaiAttaque_base;
+        porteeFuite = porteeFuite_base;
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Apply Centralized Enemy Stats (Editor)")]
+    private void ApplyEnemyStatsFromContext()
+    {
+        if (enemyStatsDefinition != null)
+        {
+            ApplyCharacterStats(enemyStatsDefinition, true);
+        }
+    }
+#endif
 }

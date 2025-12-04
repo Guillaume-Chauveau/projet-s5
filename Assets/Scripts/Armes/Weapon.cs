@@ -8,6 +8,13 @@ public class Weapon : MonoBehaviour
     public float range = 1f;
     protected float critical;
 
+    [Header("Centralized Stats")]
+    [SerializeField]
+    private WeaponStats statsDefinition;
+
+    [SerializeField]
+    private bool applyStatsOnAwake;
+
     // Optional reference to the ScriptableObject that describes this weapon
     public ArmeData armeData;
     // If this weapon was created from a fusion recipe, keep a reference
@@ -15,6 +22,14 @@ public class Weapon : MonoBehaviour
 
     // Instance of the visual model (if any)
     private GameObject modelInstance;
+
+    protected virtual void Awake()
+    {
+        if (applyStatsOnAwake && statsDefinition != null)
+        {
+            ApplyWeaponStats(statsDefinition, true);
+        }
+    }
 
     // Apply values from a ScriptableObject (useful when creating from data assets)
     public void ApplyArmeData(ArmeData data)
@@ -25,17 +40,7 @@ public class Weapon : MonoBehaviour
         cooldown = data.cooldown;
         range = data.range;
 
-        if (modelInstance != null)
-        {
-            Destroy(modelInstance);
-            modelInstance = null;
-        }
-
-        if (data.armeModel != null)
-        {
-            modelInstance = Instantiate(data.armeModel, this.transform);
-            modelInstance.name = data.nomArme + "_Model";
-        }
+        ReplaceModel(data.armeModel, data.nomArme);
     }
 
     // Set stats directly (used by fusion routine)
@@ -57,17 +62,51 @@ public class Weapon : MonoBehaviour
         cooldown = data.cooldown;
         range = data.range;
 
-        if (modelInstance != null)
+        ReplaceModel(data.armeModel, data.nomArme);
+    }
+
+    public void ApplyWeaponStats(WeaponStats stats, bool overwriteExisting = true)
+    {
+        if (stats == null)
         {
-            Destroy(modelInstance);
-            modelInstance = null;
+            return;
         }
 
-        if (data.armeModel != null)
+        statsDefinition = stats;
+
+        if (overwriteExisting || damage == 0)
         {
-            modelInstance = Instantiate(data.armeModel, this.transform);
-            modelInstance.name = data.nomArme + "_Model";
+            damage = stats.BaseDamage;
         }
+
+        if (overwriteExisting || cooldown <= 0f)
+        {
+            cooldown = stats.Cooldown;
+        }
+
+        if (overwriteExisting || range <= 0f)
+        {
+            range = stats.Range;
+        }
+
+        if (overwriteExisting || critical <= 0f)
+        {
+            critical = stats.CriticalChance;
+        }
+
+        if (stats.LegacyArmeData != null)
+        {
+            armeData = stats.LegacyArmeData;
+        }
+
+        if (stats.LegacyFusionData != null)
+        {
+            fusionData = stats.LegacyFusionData;
+        }
+
+        ReplaceModel(stats.ModelPrefab, stats.DisplayName);
+
+        ApplySpecializedWeaponStats(stats, overwriteExisting);
     }
 
     public void attack()
@@ -79,4 +118,50 @@ public class Weapon : MonoBehaviour
         level++;
     }
 
+    public virtual void addCooldown(float puissance)
+    {
+        // default: nothing
+    }
+
+    protected virtual void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
+    {
+    }
+
+    private void ReplaceModel(GameObject prefab, string label)
+    {
+        if (modelInstance != null)
+        {
+            if (Application.isPlaying)
+            {
+                Destroy(modelInstance);
+            }
+            else
+            {
+                DestroyImmediate(modelInstance);
+            }
+            modelInstance = null;
+        }
+
+        if (prefab == null)
+        {
+            return;
+        }
+
+        modelInstance = Instantiate(prefab, transform);
+        if (!string.IsNullOrEmpty(label))
+        {
+            modelInstance.name = label + "_Model";
+        }
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Apply Centralized Stats (Editor)")]
+    private void ApplyCentralizedStatsFromContext()
+    {
+        if (statsDefinition != null)
+        {
+            ApplyWeaponStats(statsDefinition, true);
+        }
+    }
+#endif
 }

@@ -51,6 +51,7 @@ public class Player : Entity
                 {
                     GameObject weaponInstance = Instantiate(weaponPrefab, transform);
                     weaponInstance.transform.localPosition = Vector3.zero;
+                    weaponInstance.transform.localScale = GameSession.Instance.selectedWeapon.spawnScale;
                 }
                 else
                 {

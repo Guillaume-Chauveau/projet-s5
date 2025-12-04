@@ -7,6 +7,8 @@ public class MeleeWeapon : Weapon
     public float attackRange;
     public LayerMask EnnemiLayer;
     private float lastAttackTime;
+
+    private HammerImpact hammerImpactScript; // Pour avoir une référence sur le marteau.
     
     // NOUVELLE RÉFÉRENCE: L'Animator de l'arme équipée (la Lance Enfant)
     public Animator equippedWeaponAnimator; 
@@ -18,11 +20,7 @@ public class MeleeWeapon : Weapon
     
     // RÉFÉRENCE AU COLLIDER DE L'ENFANT (Lance)
     private PolygonCollider2D weaponCollider; 
-
-    // Note: Les variables 'defaultAngleAjustment' et 'animator' ne sont plus nécessaires
-    // car le décalage est fixe (-90) et l'Animator est maintenant 'equippedWeaponAnimator'.
     
-    // Le constructeur reste inchangé.
     public MeleeWeapon(string name, int level, int damage, int cooldown, float critical)
     {
         this.name = name;
@@ -35,18 +33,19 @@ public class MeleeWeapon : Weapon
     private void Start()
     {
         camera = Camera.main;
+
+        // Vérifier si l'arme équipée a le script HammerImpact
+        hammerImpactScript = GetComponentInChildren<HammerImpact>();
         
         // 1. Trouver le Collider sur le GameObject enfant (la Lance)
         // 'GetComponentInChildren' cherche le composant dans les enfants du Pivot.
         weaponCollider = GetComponentInChildren<PolygonCollider2D>(); 
 
         // 2. Vérifier si l'Animator a été assigné
-        if (equippedWeaponAnimator == null)
-        {
+        if (equippedWeaponAnimator == null){
              // On suppose que l'Animator est aussi sur l'enfant, on essaie de le trouver
              equippedWeaponAnimator = GetComponentInChildren<Animator>();
-             if (equippedWeaponAnimator == null)
-             {
+             if (equippedWeaponAnimator == null){
                  Debug.LogError("L'Animator de l'arme équipée doit être assigné sur le Pivot ou trouvé sur l'enfant !");
              }
         }
@@ -55,8 +54,7 @@ public class MeleeWeapon : Weapon
         {
             Debug.LogWarning("Aucun PolygonCollider2D trouvé sur l'arme !");
         }
-        else
-        {
+        else{
             weaponCollider.isTrigger = true;
             weaponCollider.enabled = false; // désactivé par défaut
         }
@@ -96,21 +94,58 @@ public class MeleeWeapon : Weapon
         equippedWeaponAnimator.SetTrigger("Attack");
     }
 
-
     public void DoDamage()
     {
-        // Active le collider trouvé sur l'enfant
-        if (weaponCollider != null)
+        // Logique conditionnelle : Si le script du marteau est trouvé...
+        if (hammerImpactScript != null)
         {
-            weaponCollider.enabled = true;
-            Debug.Log("Prêt à attaquer !");
-            //OnTriggerEnter2D(weaponCollider);
+            // 1. Marteau : Transférer les dégâts et lancer l'impact de zone.
+            hammerImpactScript.damageValue = damage; // Transfert des dégâts
+            hammerImpactScript.LaunchImpact();
+            
+            // IMPORTANT : Désactiver le collider de la lance s'il était actif, car l'attaque est finie.
+            if (weaponCollider != null) 
+            {
+                weaponCollider.enabled = false; 
+            }
         }
         else
         {
-            Debug.Log("Pas d'ennemie");
+            // 2. Autre arme, utiliser le collider de mêlée normal.
+            if (weaponCollider != null)
+            {
+                weaponCollider.enabled = true;
+                Debug.Log("Prêt à attaquer avec le collider !");
+            }
         }
     }
+
+
+    // public void DoDamage()
+    // {
+    //     // Logique conditionnelle : Si le script du marteau est trouvé...
+    //     if (hammerImpactScript != null)
+    //     {
+    //         // 1. Marteau : Transférer les dégâts et lancer l'impact de zone.
+    //         hammerImpactScript.damageValue = damage; // Transfert des dégâts
+    //         hammerImpactScript.LaunchImpact();
+            
+    //         // IMPORTANT : Désactiver le collider de la lance s'il était actif, car l'attaque est finie.
+    //         if (weaponCollider != null) 
+    //         {
+    //             weaponCollider.enabled = false; 
+    //         }
+    //     }
+    //     else
+    //     {
+    //         // 2. Autre arme, utiliser le collider de mêlée normal.
+    //         if (weaponCollider != null)
+    //         {
+    //             weaponCollider.enabled = true;
+    //             Debug.Log("Prêt à attaquer avec le collider !");
+    //         }
+    //     }
+    // }
 
     public void EndDamage()
     {
@@ -147,7 +182,6 @@ public class MeleeWeapon : Weapon
                 return; // On sort après avoir appliqué les dégâts
             }
         }
-        
         // Deuxième vérification: si c'est une entité (inclut les Boids et autres ennemis sans tag "Enemy")
         Entity entity = collision.gameObject.GetComponent<Entity>();
         if (entity != null)

@@ -21,6 +21,7 @@ public class AnimationEventRelay : MonoBehaviour
     // Le nom de cette fonction sera utilisé dans l'Animation Window.
     public void RelayDoDamage()
     {
+        gameObject.GetComponentInChildren<Renderer>().enabled = true;
         if (meleeWeaponScript != null)
         {
             meleeWeaponScript.DoDamage();
@@ -35,6 +36,7 @@ public class AnimationEventRelay : MonoBehaviour
         {
             meleeWeaponScript.EndDamage();
         }
+        gameObject.GetComponentInChildren<Renderer>().enabled = false;
     }
 
     public void OnTriggerEnter2D(Collider2D collision)

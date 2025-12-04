@@ -14,13 +14,14 @@ GameObject:
   - component: {fileID: 2879061784985941364}
   - component: {fileID: 2349804769437981761}
   - component: {fileID: 7635102689315916718}
+  - component: {fileID: 5181629622517790907}
   m_Layer: 0
   m_Name: Epee
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1813534107323782509
 Transform:
   m_ObjectHideFlags: 0
@@ -232,3 +233,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fa076d22fad2f4a986be3b6571a912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
+--- !u!114 &5181629622517790907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4516981625147200035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
+  damage: 10
+  cooldown: 3
+  range: 1
+  statsDefinition: {fileID: 0}
+  applyStatsOnAwake: 0
+  armeData: {fileID: 0}
+  fusionData: {fileID: 0}
+  attackRange: 0
+  EnnemiLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  equippedWeaponAnimator: {fileID: 0}
+  camera: {fileID: 0}

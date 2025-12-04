@@ -39,12 +39,50 @@ public class Player : Entity
         niveauActuel = 1;
 
         GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+
+        // Weapon Selection Logic
+        if (GameSession.Instance != null)
+        {
+            if (GameSession.Instance.selectedWeapon != null)
+            {
+                Debug.Log($"[Player] Spawning weapon: {GameSession.Instance.selectedWeapon.weaponName}");
+                GameObject weaponPrefab = GameSession.Instance.selectedWeapon.weaponPrefab;
+                if (weaponPrefab != null)
+                {
+                    GameObject weaponInstance = Instantiate(weaponPrefab, transform);
+                    weaponInstance.transform.localPosition = Vector3.zero;
+                }
+                else
+                {
+                    Debug.LogError("[Player] Selected weapon prefab is NULL!");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("[Player] No weapon selected in GameSession.");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("[Player] GameSession Instance is NULL.");
+        }
     }
 
     public override void dealDammage(int dammage)
     {
         base.dealDammage(dammage);
         GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+    }
+
+    public override void death()
+    {
+        // retire les effet a la mort
+        if (effetManager != null)
+        {
+            effetManager.RemoveAllEffects();
+        }
+
+        GameOverManager.instance.OnPlayerDeath();
     }
 
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
@@ -120,20 +158,28 @@ public class Player : Entity
     }
 
     private void OnTriggerEnter2D(Collider2D collider) {
-        if (collider.GetComponent<ExpPetit>() != null) {
-            recupExp(10);
-            Destroy(collider.gameObject);
-        }
+        if (collider.GetComponent<LootItem>() != null){
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
+                recupExp(10);
+                Destroy(collider.gameObject);
+            }   
 
-        if (collider.GetComponent<ExpMoyen>() != null) {
-            recupExp(20);
-            Destroy(collider.gameObject);
-        }
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
+                recupExp(20);
+                Destroy(collider.gameObject);
+            }
 
-        if (collider.GetComponent<ExpGros>() != null) {
-            recupExp(30);
-            Destroy(collider.gameObject);
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
+                recupExp(30);
+                Destroy(collider.gameObject);
+            }
+
+            if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
+                Destroy(collider.gameObject);
+            }
+
         }
+        
 
         if (collider.GetComponent<Pickable>() != null) {
             

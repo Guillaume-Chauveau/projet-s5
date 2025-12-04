@@ -7,4 +7,5 @@ public class WeaponDataSO : ScriptableObject
     [TextArea] public string description;
     public Sprite icon;
     public GameObject weaponPrefab;
+    public Vector3 spawnScale = Vector3.one;
 }

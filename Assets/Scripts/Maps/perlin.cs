@@ -83,6 +83,18 @@ public class perlin : MonoBehaviour{
             &&((y-mapCenterHeight <= radiusOstacleFreeZone) 
             &&( y-mapCenterHeight >= -radiusOstacleFreeZone)));
     }
+    bool canPutObstacleHere(int x, int y){
+        return (!tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0))
+        && !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight+1,0))
+        && !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth+1,y-mapCenterHeight,0))
+        && !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth-1,y-mapCenterHeight,0))
+        && !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight-1,0))
+        && (x<(mapWidth - 2)  )
+        && (x > 1)
+        && (y < (mapHeight-2))
+        && (y > 1 )
+        );
+    }
     void GenerateMap(){
         tileMapGround.ClearAllTiles();
         tileMapObstacles.ClearAllTiles();
@@ -110,9 +122,15 @@ public class perlin : MonoBehaviour{
                         if(obstacleId<obstacleList.Count){
                             TileBase current_obstacle = obstacleList[obstacleId];
                             //if((!tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))){
-                            if((tileMapGround.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))&& !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0))){
+                            //if((tileMapGround.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))&& !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0))){
+                            if (canPutObstacleHere(x,y)){
 
                                 tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_obstacle);
+                            }
+                            else{
+                                Debug.Log("Maps obstacle position : ");
+                                Debug.Log("Maps : " + (x));
+                                Debug.Log("Maps : " + (y));
                             }
                         }
                     }

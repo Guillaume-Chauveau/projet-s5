@@ -46,7 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   nameShop: {fileID: 0}
   salemanText: {fileID: 0}
-  ForgeNom: {fileID: 0}
   nameNPC: {fileID: 0}
   NPCText: {fileID: 0}
   sellButtonPrefab: {fileID: 1097024424585663682, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}

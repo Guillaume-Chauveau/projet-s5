@@ -5040,6 +5040,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effetManager
   prefabBrulureGel: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}
+  prefabBrulurePara: {fileID: 3113794071215374175, guid: f85f1752e330cb94487b4ba23972796f, type: 3}
+  prefabParaGel: {fileID: 3453742042236129012, guid: 431485acb50fcc34194e40190a3402c3, type: 3}
 --- !u!114 &4399627387016502203
 MonoBehaviour:
   m_ObjectHideFlags: 0

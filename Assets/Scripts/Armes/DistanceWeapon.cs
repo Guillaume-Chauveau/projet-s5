@@ -59,6 +59,7 @@ public class DistanceWeapon : Weapon
     protected void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
+        mousePosition.z = -mainCamera.transform.position.z;
         Vector3 worldMousePosition = mainCamera.ScreenToWorldPoint(mousePosition);
         direction = (Vector2)(worldMousePosition - transform.position);
 

@@ -78,6 +78,7 @@ public class MeleeWeapon : Weapon
     void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
+        mousePosition.z = -camera.transform.position.z;
         Vector3 worldMousePosition = camera.ScreenToWorldPoint(mousePosition);
         
         // La position du Pivot est utilisée comme point de référence

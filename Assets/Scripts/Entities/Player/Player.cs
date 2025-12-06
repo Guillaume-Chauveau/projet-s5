@@ -8,6 +8,7 @@ public class Player : Entity
     public ParticleSystem ps;
     public Animator animator;
     public SpriteRenderer sprite;
+    public StaminaBar staminaBar;
 
     public float lastDash = 0;
     public float dashCoolDown = 0.25f;
@@ -39,6 +40,10 @@ public class Player : Entity
         niveauActuel = 1;
 
         GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        if (staminaBar != null)
+        {
+            staminaBar.SetMaxStamina(stamina_max);
+        }
 
         // Weapon Selection Logic
         if (GameSession.Instance != null)
@@ -89,7 +94,14 @@ public class Player : Entity
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {
+
+
         base.Update();
+
+        if (staminaBar != null)
+        {
+            staminaBar.SetStamina(stamina);
+        }
         // Vérifie si le joueur appuie sur la touche de fusion
         if (Input.GetKeyDown(fusionKey))
         {

@@ -41,6 +41,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Demo/Demo2/Menus/MainMenu.unity
     guid: 6480d0eddd161034981395818d80853d
+  - enabled: 1
+    path: Assets/Demo/Demo2/marchant.unity
+    guid: e921fd715a41cb745b8644dc61dcf1bb
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

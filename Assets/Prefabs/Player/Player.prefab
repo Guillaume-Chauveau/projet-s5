@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 184212828383838512}
   - component: {fileID: 8367646678181224038}
   - component: {fileID: 4399627387016502203}
+  - component: {fileID: 3822083591575749162}
   m_Layer: 13
   m_Name: Player
   m_TagString: Player
@@ -5061,6 +5062,22 @@ MonoBehaviour:
   freezeParticles: {fileID: 3092877175100013164}
   paralysisParticles: {fileID: 6521700670210671673}
   uiManager: {fileID: 0}
+--- !u!114 &3822083591575749162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870280368312271127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff5c8bd0ec2b29a4ca5e8c2ca4ebcd1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  maxHealth: 100
+  currentHealth: 0
+  player: {fileID: 0}
+  healthBar: {fileID: 0}
 --- !u!1 &6606308994755852649
 GameObject:
   m_ObjectHideFlags: 0

@@ -50,9 +50,16 @@ public class DistanceWeapon : Weapon
         
     }
 
+    public override void addCooldown(float puissance)
+    {
+        // Permet d'attaquer immédiatement
+        cooldown +=puissance;
+    }
+
     protected void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
+        mousePosition.z = -mainCamera.transform.position.z;
         Vector3 worldMousePosition = mainCamera.ScreenToWorldPoint(mousePosition);
         direction = (Vector2)(worldMousePosition - transform.position);
 

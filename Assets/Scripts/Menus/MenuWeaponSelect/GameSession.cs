@@ -3,7 +3,7 @@ using UnityEngine;
 public class GameSession : MonoBehaviour
 {
     public static GameSession Instance { get; private set; }
-    public WeaponData selectedWeapon;
+    public WeaponDataSO selectedWeapon;
 
     private void Awake()
     {
@@ -18,7 +18,7 @@ public class GameSession : MonoBehaviour
         }
     }
 
-    public void SetSelectedWeapon(WeaponData weapon)
+    public void SetSelectedWeapon(WeaponDataSO weapon)
     {
         selectedWeapon = weapon;
     }

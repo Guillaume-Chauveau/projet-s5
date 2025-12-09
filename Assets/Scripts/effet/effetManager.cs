@@ -9,6 +9,8 @@ public class effetManager : MonoBehaviour
     [Header("Effets combinés")]
     // Prefab pour la combinaison Brulure + Gel -> effet combiné
     public Ieffet prefabBrulureGel;
+    public Ieffet prefabBrulurePara;
+    public Ieffet prefabParaGel;
 
     // Petit accumulateur pour les ticks par seconde si certains effets sont basés sur le temps
     void Update()
@@ -86,6 +88,7 @@ public class effetManager : MonoBehaviour
 
         Ieffet burn = null;
         Ieffet gel = null;
+        Ieffet para = null;
 
         // repérer les instances présentes
         foreach (var e in activeEffects)
@@ -93,6 +96,7 @@ public class effetManager : MonoBehaviour
             if (e == null) continue;
             if (e is effet_Brulure) burn = e;
             if (e is effet_Gel) gel = e;
+            if (e is effet_paralysi) para = e;
         }
 
         if (burn != null && gel != null)
@@ -113,6 +117,30 @@ public class effetManager : MonoBehaviour
 
             // appliquer l'effet combiné
             AddEffect(prefabBrulureGel, combinedStacks);
+        }
+        else if (burn != null && para != null){
+            int combinedStacks = para.stacks + burn.stacks;
+            burn.OnEnd(this.gameObject);
+            Destroy(burn);
+            activeEffects.Remove(burn);
+
+            para.OnEnd(this.gameObject);
+            Destroy(para);
+            activeEffects.Remove(para);
+
+            AddEffect(prefabBrulurePara, combinedStacks);
+        }
+        else if(gel != null && para != null){
+            int combinedStacks = para.stacks + gel.stacks;
+            gel.OnEnd(this.gameObject);
+            Destroy(gel);
+            activeEffects.Remove(gel);
+
+            para.OnEnd(this.gameObject);
+            Destroy(para);
+            activeEffects.Remove(para);
+
+            AddEffect(prefabParaGel, combinedStacks);
         }
     }
 
@@ -155,10 +183,5 @@ public class effetManager : MonoBehaviour
     {
         to.nom = from.nom;
         to.dureeMax = from.dureeMax;
-        to.degat = from.degat;
-        to.ralentisementDeplacement = from.ralentisementDeplacement;
-        to.ralentisementAttack = from.ralentisementAttack;
-        to.stackable = from.stackable;
-        to.maxStacks = from.maxStacks;
     }
 }

@@ -6,8 +6,6 @@ public class effet_paralysi : Ieffet
     // Conserve la vitesse originale pour restauration
     public float puissance= 1;
     private float vitesseOriginale = 0f;
-
-    private Entity entityCible;
     private GameObject targetObject;
 
     public override void Initialize(int initialStacks = 1)
@@ -15,7 +13,6 @@ public class effet_paralysi : Ieffet
         base.Initialize(initialStacks);
 
         targetObject = gameObject;
-        entityCible = targetObject.GetComponent<Entity>();
 
         // Réinitialiser les cooldowns de toutes les armes attachées au joueur/cible
         var armes = targetObject.GetComponentsInChildren<Weapon>(true);
@@ -38,12 +35,6 @@ public class effet_paralysi : Ieffet
 
     public override void OnEnd(GameObject target)
     {
-        // Restaurer la vitesse de l'Entity
-        if (entityCible != null)
-        {
-            entityCible.speed = vitesseOriginale;
-            Debug.Log($"Effet de paralysie terminé sur {targetObject.name}, vitesse restaurée à {vitesseOriginale}");
-        }
         var armes = targetObject.GetComponentsInChildren<Weapon>(true);
         foreach (var arme in armes)
         {
@@ -59,10 +50,5 @@ public class effet_paralysi : Ieffet
     {
         // Empilement rafraîchit la durée mais ne cumule pas d'effet supplémentaire (immobilisation reste totale)
         base.OnStack(addedStacks);
-        // s'assurer que la cible reste paralysée pendant le rafraîchissement
-        if (entityCible != null)
-        {
-            entityCible.speed = 0f;
-        }
     }
 }

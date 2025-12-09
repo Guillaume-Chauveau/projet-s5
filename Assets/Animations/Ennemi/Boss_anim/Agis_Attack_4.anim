@@ -266,7 +266,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 4.5833335
-    functionName: SpawnBigZone
+    functionName: AE_Attack4_SpawnTracking
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

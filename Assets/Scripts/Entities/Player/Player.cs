@@ -8,10 +8,12 @@ public class Player : Entity
     public ParticleSystem ps;
     public Animator animator;
     public SpriteRenderer sprite;
+    public StaminaBar staminaBar;
 
     public float lastDash = 0;
     public float dashCoolDown = 0.25f;
 
+    public PlayerSaveData saveData;
 
     [Header("Expérience")]
     public int expActuel;
@@ -26,6 +28,9 @@ public class Player : Entity
     public void Start()
     {
         base.Start();
+
+        loadSave();
+
         tr = transform;
         rb = GetComponent<Rigidbody2D>();
         ps = GetComponent<ParticleSystem>();
@@ -34,11 +39,12 @@ public class Player : Entity
 
         stateMachine = new PlayerStateMachine(this);
 
-        expActuel = 0;
-        expMax = 60;
-        niveauActuel = 1;
 
         GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        if (staminaBar != null)
+        {
+            staminaBar.SetMaxStamina(stamina_max);
+        }
 
         // Weapon Selection Logic
         if (GameSession.Instance != null)
@@ -77,6 +83,7 @@ public class Player : Entity
 
     public override void death()
     {
+
         // retire les effet a la mort
         if (effetManager != null)
         {
@@ -84,12 +91,20 @@ public class Player : Entity
         }
 
         GameOverManager.instance.OnPlayerDeath();
+        loadSave();
     }
 
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {
+
+
         base.Update();
+
+        if (staminaBar != null)
+        {
+            staminaBar.SetStamina(stamina);
+        }
         // Vérifie si le joueur appuie sur la touche de fusion
         if (Input.GetKeyDown(fusionKey))
         {
@@ -148,6 +163,7 @@ public class Player : Entity
         }
         
     }
+
     private void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {
             niveauActuel += 1;
@@ -199,4 +215,76 @@ public class Player : Entity
             Destroy(collider.gameObject);
         }
     }
+
+    private void OnDestroy()
+    {
+        save();
+        return;
+    }
+
+    public void save()
+    {
+        if(saveData != null)
+        {
+            saveData.pv = pv;
+            saveData.pv_max = pv_max;
+            saveData.pc = pc;
+            saveData.pc_max = pc_max;
+            saveData.speed = speed;
+            saveData.def = def;
+            saveData.luck = luck;
+            saveData.stamina = stamina;
+            saveData.stamina_max = stamina_max; 
+
+            saveData.expActuel = expActuel;
+            saveData.expMax = expMax;
+            saveData.niveauActuel = niveauActuel;
+        }
+
+    }
+
+    public void loadSave()
+    {
+        if(saveData != null)
+        {
+            pv = saveData.pv;
+            pv_max = saveData.pv_max;
+            pc = saveData.pc;
+            pc_max = saveData.pc_max;
+            speed = saveData.speed;
+            def = saveData.def;
+            luck = saveData.luck;
+            stamina = saveData.stamina;
+            stamina_max = saveData.stamina_max;
+
+            expActuel = saveData.expActuel;
+            expMax = saveData.expMax;
+            niveauActuel = saveData.niveauActuel;
+
+        }
+
+    }
+
+    public void resetSave()
+    {
+        if(saveData != null)
+        {
+            saveData.pv = data.pv_max;
+            saveData.pv_max = data.pv_max;
+            saveData.pc = data.pc_max;
+            saveData.pc_max = data.pc_max;
+            saveData.speed = data.speed;
+            saveData.def = data.def;
+            saveData.luck = data.luck;
+            saveData.stamina = data.stamina_max;
+            saveData.stamina_max = data.stamina_max; 
+
+            saveData.expActuel = 0;
+            saveData.expMax = 60;
+            saveData.niveauActuel = 1;
+        }
+
+    }
+
+
 }

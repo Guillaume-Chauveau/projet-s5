@@ -257,4 +257,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   equippedWeaponAnimator: {fileID: 0}
-  camera: {fileID: 0}
+  defaultAngleAdjustment: 90
+  flipSprite: 1

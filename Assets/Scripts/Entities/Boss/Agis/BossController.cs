@@ -30,7 +30,7 @@ public class BossController : Entity {
     private bool isTeleporting = false; 
     private Rigidbody2D rb;
 
-    // Ajout d'une sécurité pour éviter que le boss ne boucle si l'event est oublié
+    // MAINTENANT UTILISÉ POUR SYNCHRONISER LA BOUCLE DE COMBAT AVEC L'ANIMATION
     private bool isAttacking = false; 
 
     protected void Start() {
@@ -46,11 +46,18 @@ public class BossController : Entity {
             rb.gravityScale = 0f;
         }
 
+        // Sécurité si le joueur n'est pas assigné (en phase de test)
+        if (player == null) {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null) player = p.transform;
+        }
+
         StartCoroutine(CombatLoop());
     }
 
     protected void Update() {
         base.Update();
+        // S'assurer que le boss ne bouge pas s'il est Kinematic
         if (rb != null) rb.linearVelocity = Vector2.zero;
     }
 
@@ -58,69 +65,77 @@ public class BossController : Entity {
         if (isInvincible || isTeleporting) return;
         base.dealDammage(dammage);
 
+        // Transition Phase 2 à 50% de PV Max
         if (!isClone && !isPhaseTwo && pv <= pv_max * 0.5f) {
             StartCoroutine(TransitionToPhaseTwo());
         }
     }
 
     IEnumerator CombatLoop() {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(1f); // Délai initial
 
         while (pv > 0) {
-            if (isTeleporting) { yield return null; continue; }
+            if (isTeleporting || isInvincible) { yield return null; continue; }
 
+            // Attente entre les attaques
             yield return new WaitForSeconds(timeBetweenAttacks);
 
-            if (isTeleporting) continue;
+            if (isTeleporting || isInvincible) continue;
 
             // Téléportation (25% de chance)
             if (!isClone && Random.value < 0.25f) {
                 yield return TeleportSequence();
             }
 
-            if (isTeleporting) continue;
+            if (isTeleporting || isInvincible) continue;
 
             // Choix Attaque
-            int attackChoice = isClone ? Random.Range(0, 3) : Random.Range(0, 4);
-            if (isClone && attackChoice == 1) attackChoice = (Random.value > 0.5f) ? 0 : 2;
+            int attackChoice = isClone ? Random.Range(0, 3) : Random.Range(0, 3);
+            // Sécurité pour les clones qui n'ont pas l'Attack 1 (zone) en Phase 1
+            if (isClone && attackChoice == 1) attackChoice = (Random.value > 0.5f) ? 0 : 2; 
 
-            // Lancement de l'animation
+            // Lancement de l'animation et marquage de début d'attaque
             isAttacking = true;
             switch (attackChoice) {
-                case 0: 
+                case 0: // Attack 1: Small Zones
                     if(animator) animator.Play("Agis_Attack_1", 0);
-                    // On attend arbitrairement le temps de l'anim + un petit buffer
-                    yield return new WaitForSeconds(1.5f); 
                     break;
-                case 1: 
+                case 1: // Attack 2: Heal/Invincibility (Boss Principal uniquement)
                     if(animator) animator.Play("Agis_Attack_2", 0);
-                    yield return new WaitForSeconds(2.0f); 
                     break;
-                case 2: 
+                case 2: // Attack 4: Tracking Zone
                     if(animator) animator.Play("Agis_Attack_4", 0);
-                    yield return new WaitForSeconds(1.5f); 
                     break;
-                case 3: 
+                case 3: // Attack 3: Spawn Clone (Boss Principal uniquement)
                     if(animator) animator.Play("Agis_Attack_3", 0);
-                    yield return new WaitForSeconds(1.5f); 
                     break;
             }
-            
-            isAttacking = false;
+
+            // SYNCHRONISATION CLÉ: Attend que l'Animation Event AE_Attack_End soit appelé
+            float startTime = Time.time;
+            // On attend au maximum 5 secondes pour la fin de l'attaque
+            yield return new WaitUntil(() => !isAttacking || Time.time > startTime + 5.0f);
+
+            // Sécurité contre le blocage :
+            if (isAttacking)
+            {
+                Debug.LogError("ATTENTION: L'Animation Event AE_Attack_End n'a pas été appelé. Forçage de la fin d'attaque après 5s.");
+                isAttacking = false;
+            }
         }
     }
 
     // ===================================================================================
     //  ANIMATION EVENTS (AE_)
-    //  Ce sont ces fonctions que tu dois lier dans l'onglet Animation de Unity
+    //  Ces fonctions DOIVENT être liées aux animations dans l'éditeur Unity
     // ===================================================================================
 
-    // À placer au moment où le boss frappe/lève le bras pour l'attaque de zones
+    // AE à placer au moment où le boss frappe/lève le bras (début de l'effet)
     public void AE_Attack1_Trigger() {
         StartCoroutine(Logic_SmallZonesSequence());
     }
 
-    // À placer au moment de l'éclat de lumière (fin du cast)
+    // AE à placer au moment de l'éclat de lumière (fin du cast pour le soin)
     public void AE_Attack2_TriggerHeal() {
         if (isPhaseTwo) isInvincible = true; 
         
@@ -131,15 +146,15 @@ public class BossController : Entity {
         int amount = isPhaseTwo ? 60 : 40;
         pv = Mathf.Min(pv + amount, pv_max);
         
-        // Note: L'invincibilité sera retirée via le temps ou un autre event si besoin, 
-        // ici on la laisse tomber après un court instant pour simplifier
-        Invoke("DisableInvincibility", 1.0f);
+        // Retirer l'invincibilité après 1 seconde si elle a été appliquée
+        if (isPhaseTwo) Invoke("DisableInvincibility", 1.0f);
     }
 
-    // À placer au moment où le clone apparaît visuellement
+    // AE à placer au moment où le clone apparaît visuellement
     public void AE_Attack3_SpawnClone() {
         int cloneCount = isPhaseTwo ? 2 : 1; 
         for(int i=0; i < cloneCount; i++) {
+            // Décalage des clones pour ne pas être empilés
             Vector2 spawnPos = (Vector2)transform.position + new Vector2((i==0?-2:2), 0);
             
             if(clonePrefab) {
@@ -147,10 +162,12 @@ public class BossController : Entity {
                 BossController cloneAI = clone.GetComponent<BossController>();
                 if (cloneAI) {
                     cloneAI.isClone = true; 
+                    // Les clones font moins de dégâts et ont moins de PV
                     cloneAI.damageMultiplier = 0.33f; 
                     cloneAI.pv_max = this.pv_max / 2; 
                     cloneAI.pv = cloneAI.pv_max;
                     cloneAI.player = this.player; 
+                    // Assurer que l'Animator est correctement assigné au clone
                     cloneAI.animator = clone.GetComponent<Animator>();
                     if(!cloneAI.animator) cloneAI.animator = clone.GetComponentInChildren<Animator>();
                 }
@@ -158,9 +175,10 @@ public class BossController : Entity {
         }
     }
 
-    // À placer au moment où le boss lance le projectile/la marque
+    // AE à placer au moment où le boss lance le projectile/la marque
     public void AE_Attack4_SpawnTracking() {
-        if(bigZonePrefab) {
+        if(bigZonePrefab && player != null) {
+            // Spawn de la zone à la position du boss (elle se dirigera vers le joueur)
             GameObject zone = Instantiate(bigZonePrefab, transform.position, Quaternion.identity);
             BossZone zoneScript = zone.GetComponent<BossZone>();
             if (zoneScript) {
@@ -170,40 +188,47 @@ public class BossController : Entity {
                     string[] effects = { "Poison", "Gel", "Brulure", "Paralysie" };
                     effect = effects[Random.Range(0, effects.Length)];
                 }
+                // SetupTracking initie le suivi du joueur et définit le délai d'explosion
                 zoneScript.SetupTracking(player, duration, effect);
                 zoneScript.SetDamage(Mathf.RoundToInt(20 * damageMultiplier));
             }
         }
     }
 
-    // Events utilitaires pour la téléportation (optionnel, pour sync le son/disparition)
+    // NOUVEL EVENT ESSENTIEL
+    // À placer à la TOUTE DERNIÈRE FRAME de CHAQUE animation d'attaque (1, 2, 3, 4)
+    public void AE_Attack_End() {
+        isAttacking = false;
+    }
+
+    // Events utilitaires pour la téléportation
     public void AE_Teleport_Vanish() {
         Collider2D col = GetComponent<Collider2D>();
         if(col) col.enabled = false;
-        // Ici tu pourrais jouer un son "Poof"
+        // Optionnel : Jouer un son "Poof"
     }
 
     public void AE_Teleport_Appear() {
         Collider2D col = GetComponent<Collider2D>();
         if(col) col.enabled = true;
-        // Ici tu pourrais jouer un son "Tadaa"
+        // Optionnel : Jouer un son "Tadaa"
     }
 
     // ===================================================================================
-    // LOGIQUE INTERNE (Appelée par les AE ou les Transitions)
+    // LOGIQUE INTERNE
     // ===================================================================================
 
     private void DisableInvincibility() {
         isInvincible = false;
     }
 
-    // Cette logique reste dans une coroutine car elle s'étale sur le temps (plusieurs zones)
-    // Mais elle est lancée par l'Event AE_Attack1_Trigger
+    // Lancée par l'Event AE_Attack1_Trigger
     IEnumerator Logic_SmallZonesSequence() {
         int count = isPhaseTwo ? 6 : 3;
         for (int i = 0; i < count; i++) {
-            if(player == null) break; // Sécurité si le joueur meurt pendant l'attaque
+            if(player == null) break; 
 
+            // Position autour du joueur
             Vector2 pos = (Vector2)player.position + Random.insideUnitCircle * 3f;
             
             if(smallZonePrefab) {
@@ -216,7 +241,7 @@ public class BossController : Entity {
     }
 
     // ===================================================================================
-    // TRANSITIONS (Gardées en Coroutines car elles contrôlent le flux global)
+    // TRANSITIONS
     // ===================================================================================
 
     IEnumerator TransitionToPhaseTwo() {
@@ -225,13 +250,13 @@ public class BossController : Entity {
         isTeleporting = true; 
 
         if(animator) animator.Play("Agis_Teleport_Out",0); 
-        // Note: On pourrait utiliser un Event ici, mais pour une transition de phase majeure,
-        // le WaitForSeconds est plus sûr pour garantir que le boss a bien disparu avant de bouger
         yield return new WaitForSeconds(1f); 
 
+        // Téléportation hors de l'arène
         Vector3 centerArena = new Vector3((arenaMin.x + arenaMax.x)/2, (arenaMin.y + arenaMax.y)/2, 0);
         transform.position = new Vector3(1000, 1000, 0); 
 
+        // Phase des sbires (Minion Phase)
         List<GameObject> activeMinions = new List<GameObject>();
         for (int i = 0; i < minionCount; i++) {
             Vector2 spawnPos = (Vector2)centerArena + Random.insideUnitCircle * 3f;
@@ -240,19 +265,21 @@ public class BossController : Entity {
                 activeMinions.Add(minion);
             }
         }
-
+        
+        // Attend que tous les sbires soient détruits (ou null)
         yield return new WaitUntil(() => {
             activeMinions.RemoveAll(minion => minion == null);
             return activeMinions.Count == 0;
         });
 
+        // Retour dans l'arène
         transform.position = centerArena; 
         if(animator) animator.Play("Agis_Teleport_In",0);
         yield return new WaitForSeconds(1f); 
         
-        // On s'assure que tout est reset
         Collider2D col = GetComponent<Collider2D>();
         if(col) col.enabled = true;
+
         isInvincible = false;
         isTeleporting = false; 
     }
@@ -261,14 +288,13 @@ public class BossController : Entity {
         isTeleporting = true;
         
         if(animator) animator.Play("Agis_Teleport_Out",0);
-        // Ici on utilise AE_Teleport_Vanish via l'anim si configuré, 
-        // sinon le code ci-dessous sert de fallback ou de timing global
         yield return new WaitForSeconds(0.8f); 
         
-        // Au cas où l'event n'est pas mis, on force le collider off
+        // S'assurer que le collider est désactivé
         Collider2D col = GetComponent<Collider2D>();
         if(col) col.enabled = false;
 
+        // Nouvelle position aléatoire
         Vector2 targetPos = new Vector2(
             Random.Range(arenaMin.x, arenaMax.x),
             Random.Range(arenaMin.y, arenaMax.y)

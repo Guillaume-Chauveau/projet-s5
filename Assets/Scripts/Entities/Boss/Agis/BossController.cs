@@ -7,6 +7,10 @@ public class BossController : Entity {
     [Header("Configuration VITALES")]
     public Animator animator; 
     public Transform player;
+
+    [Header("Anti-Superposition")]
+    public float separationRadius = 1.5f;
+    public float separationSpeed = 2.0f;  
     
     [Header("Réglages")]
     public float timeBetweenAttacks = 2.0f;
@@ -49,6 +53,7 @@ public class BossController : Entity {
     protected void Update() {
         base.Update();
         if (rb != null) rb.linearVelocity = Vector2.zero;
+        HandleSeparation();
     }
 
     public void dealDammage(int dammage) {
@@ -96,27 +101,29 @@ public class BossController : Entity {
         }
     }
 
-    // --- C'est ici que la magie opère ---
-    // Cette fonction lance l'anim et attend exactement sa durée
-    IEnumerator PlayAttackAndWait(string animationName) {
+    IEnumerator PlayAttackAndWait(string animationStateName) {
         if(animator) {
-            // 1. On lance l'animation
-            animator.Play(animationName, 0, 0f);
-
-            // 2. On attend 1 frame pour que l'Animator change d'état
-            // C'est CRUCIAL : sans ça, Unity nous renvoie la durée de l'ancienne anim (Idle)
+            // 1. On lance l'état
+            animator.Play(animationStateName, 0, 0f);
+            
+            // 2. On attend une frame pour que l'Animator prenne en compte la demande
             yield return null; 
 
-            // 3. On récupère les infos de l'animation en cours
+            // 3. On récupère l'état actuel
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-
-            // 4. On attend la durée exacte du clip
-            // stateInfo.length contient la durée en secondes du clip dans l'Animator
-            yield return new WaitForSeconds(stateInfo.length);
+            
+            // SÉCURITÉ : Est-ce qu'on joue bien l'animation demandée ?
+            // (Si le nom est faux, stateInfo.IsName renvoie false, on évite d'attendre pour rien)
+            if(stateInfo.IsName(animationStateName)) {
+                yield return new WaitForSeconds(stateInfo.length);
+            }
+            else {
+                Debug.LogWarning("ATTENTION : Le nom de l'état '" + animationStateName + "' n'existe pas dans l'Animator ou n'a pas démarré !");
+                yield return new WaitForSeconds(1.0f); // Temps de sécurité par défaut
+            }
         }
         else {
-            // Sécurité si pas d'animator : on attend juste un temps par défaut
-            yield return new WaitForSeconds(1.5f);
+            yield return new WaitForSeconds(1.0f);
         }
     }
 
@@ -141,21 +148,34 @@ public class BossController : Entity {
 
     public void AE_Attack3_SpawnClone() {
         int cloneCount = isPhaseTwo ? 2 : 1; 
+
         for(int i=0; i < cloneCount; i++) {
-            Vector2 spawnPos = (Vector2)transform.position + new Vector2((i==0?-2:2), 0);
+            // 1. CHANGEMENT ICI : Position aléatoire dans l'arène au lieu de "à côté"
+            Vector2 spawnPos = new Vector2(
+                Random.Range(arenaMin.x, arenaMax.x),
+                Random.Range(arenaMin.y, arenaMax.y)
+            );
+            
             if(clonePrefab) {
                 GameObject clone = Instantiate(clonePrefab, spawnPos, Quaternion.identity);
-                // Configuration du clone... (J'ai raccourci pour la lisibilité)
+                
                 BossController cloneAI = clone.GetComponent<BossController>();
                 if (cloneAI) {
+                    // Configuration des stats du clone (inchangé)
                     cloneAI.isClone = true; 
                     cloneAI.damageMultiplier = 0.33f; 
                     cloneAI.pv_max = this.pv_max / 2; 
                     cloneAI.pv = cloneAI.pv_max;
-                    cloneAI.player = this.player;
-                    // Important : le clone doit trouver son propre animator
-                    cloneAI.animator = clone.GetComponent<Animator>(); 
+                    cloneAI.player = this.player; 
+                    
+                    cloneAI.animator = clone.GetComponent<Animator>();
                     if(!cloneAI.animator) cloneAI.animator = clone.GetComponentInChildren<Animator>();
+
+                    // 2. PETIT BONUS VISUEL : 
+                    // On fait jouer l'animation d'apparition au clone pour qu'il n'apparaisse pas brutalement
+                    if(cloneAI.animator) {
+                        cloneAI.animator.Play("Agis_Teleport_In", 0, 0f);
+                    }
                 }
             }
         }
@@ -228,18 +248,75 @@ public class BossController : Entity {
 
     IEnumerator TeleportSequence() {
         isTeleporting = true;
-        
+
+        // 1. On coupe la physique : Le boss devient un pur objet visuel
+        // Cela empêche le Clone de bloquer le mouvement ou Unity de calculer des collisions
+        if (rb) rb.simulated = false; 
+
+        // Animation de disparition
         yield return PlayAttackAndWait("Agis_Teleport_Out");
         
-        // On bouge pendant que le boss est invisible
+        // Sécurité supplémentaire : Collider off (même si simulated=false fait déjà le job)
+        Collider2D col = GetComponent<Collider2D>();
+        if(col) col.enabled = false;
+
+        // 2. Déplacement (Maintenant libre de toute contrainte physique)
         Vector2 targetPos = new Vector2(
             Random.Range(arenaMin.x, arenaMax.x),
             Random.Range(arenaMin.y, arenaMax.y)
         );
         transform.position = targetPos;
 
+        // Attente technique (1 frame) pour que Unity enregistre la nouvelle position
+        yield return null; 
+
+        // Animation d'apparition
         yield return PlayAttackAndWait("Agis_Teleport_In");
         
+        // 3. Retour à la normale
+        if(col) col.enabled = true;
+        if (rb) rb.simulated = true; // On réactive la physique
+        
         isTeleporting = false;
+    }
+
+    // ===================================================================================
+    // PHYSIQUE PERSONNALISÉE (Anti-Overlap)
+    // ===================================================================================
+
+    void HandleSeparation() {
+        // On ne bouge pas si on se téléporte ou si la physique est coupée
+        if (isTeleporting || (rb != null && !rb.simulated)) return;
+
+        Collider2D[] neighbors = Physics2D.OverlapCircleAll(transform.position, separationRadius);
+        Vector2 pushVector = Vector2.zero;
+        int count = 0;
+
+        foreach (var col in neighbors) {
+            // On ignore ses propres colliders (enfant ou parent)
+            if (col.transform.root == transform.root) continue;
+
+            // CORRECTION MAJEURE ICI :
+            // On cherche le script sur l'objet touché, OU sur son parent
+            BossController otherBoss = col.GetComponent<BossController>();
+            if (otherBoss == null) otherBoss = col.GetComponentInParent<BossController>();
+            
+            if (otherBoss != null) {
+                Vector2 direction = (transform.position - otherBoss.transform.position).normalized;
+                if (direction == Vector2.zero) direction = Random.insideUnitCircle.normalized;
+                pushVector += direction;
+                count++;
+            }
+        }
+
+        if (count > 0) {
+            pushVector = pushVector.normalized * separationSpeed * Time.deltaTime;
+            Vector3 newPos = transform.position + (Vector3)pushVector;
+            
+            newPos.x = Mathf.Clamp(newPos.x, arenaMin.x, arenaMax.x);
+            newPos.y = Mathf.Clamp(newPos.y, arenaMin.y, arenaMax.y);
+
+            transform.position = newPos;
+        }
     }
 }

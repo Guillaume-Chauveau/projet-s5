@@ -1886,7 +1886,7 @@ PrefabInstance:
       objectReference: {fileID: 155932381}
     - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
       propertyPath: timeBetweenAttacks
-      value: 2.5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5717362536602640970, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
       propertyPath: m_Name

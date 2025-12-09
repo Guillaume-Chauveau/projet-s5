@@ -18,6 +18,13 @@ public class LevelManager : MonoBehaviour
     {
 
         // Empêche les duplicatas au changement de scène
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        if (balise == null)
+        {
+            Destroy(gameObject);
+        }
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);

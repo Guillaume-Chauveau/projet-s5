@@ -51,6 +51,7 @@ public class dashState : PlayerState
             stateMachine.ChangeState(new idleState(stateMachine,player));
         }
 
+        
         // Raycast 2D : utilisez la direction de dash (ou transform.right/transform.up selon votre orientation)
         Vector2 dir = dashMove.normalized;
         Vector2 origin = (Vector2)player.tr.position + dir;
@@ -62,8 +63,9 @@ public class dashState : PlayerState
         RaycastHit2D hit2D = Physics2D.Raycast(origin, dir, maxDist);
         if (hit2D.collider != null)
         {
-            stateMachine.ChangeState(new onWallState(stateMachine,player));
+            stateMachine.ChangeState(new idleState(stateMachine,player));
         }
+        
     }
 
     public override void Exit()

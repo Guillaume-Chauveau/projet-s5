@@ -42,7 +42,9 @@ public class perlin : MonoBehaviour{
         GenerateWallsandDecorativeWater();
 
         tileMapObstacles.GetComponent<TilemapCollider2D>().enabled = false;
+        tileMapWater.GetComponent<TilemapCollider2D>().enabled = false;
         tileMapObstacles.GetComponent<TilemapCollider2D>().enabled = true;
+        tileMapWater.GetComponent<TilemapCollider2D>().enabled = true;
 
         AstarPath.active.Scan();
     }

@@ -463,7 +463,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7183130879441025587, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: waveDuration
-      value: 30
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 8733210000874522050, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: m_LocalPosition.x

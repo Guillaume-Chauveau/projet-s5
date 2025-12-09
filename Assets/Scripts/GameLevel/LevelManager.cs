@@ -6,6 +6,7 @@ using System.Collections.Generic;
 
 public class LevelManager : MonoBehaviour
 {
+    public float waveDuration = 120;
 
     public State currentState;
     public List<LevelData> datas;
@@ -33,7 +34,6 @@ public class LevelManager : MonoBehaviour
         if (Instance == null)
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
-            player.resetSave();
         }
 
         Instance = this;
@@ -43,7 +43,10 @@ public class LevelManager : MonoBehaviour
 
     public void Start()
     {
-        currentState = new WavePhase(datas[0]);
+        WavePhase s = new WavePhase(datas[0]);
+        s.waveDuration = waveDuration;
+        currentState = s;
+        currentState.Enter();
     }
 
     public void ChangeState(State newState)

@@ -690,7 +690,7 @@ MonoBehaviour:
   selectedWeaponDescription: {fileID: 0}
   weapon1Data: {fileID: 11400000, guid: e1008fd2895240c469cb41873f5c78b0, type: 2}
   weapon2Data: {fileID: 11400000, guid: 0b02750d58830da47969c64b4c67f1e1, type: 2}
-  gameSceneName: DebugEnvironnement
+  gameSceneName: villageDemo
 --- !u!4 &1068644012
 Transform:
   m_ObjectHideFlags: 0

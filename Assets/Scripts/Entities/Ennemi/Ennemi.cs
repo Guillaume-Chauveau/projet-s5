@@ -120,7 +120,7 @@ public class Ennemi : Entity
 
     public void dealDammage(int dammage)
     {
-        if(dammage >= pv)
+        if(dammage >= pv|| pv<=0)
         {
             this.death();
         }
@@ -152,6 +152,7 @@ public class Ennemi : Entity
 
     public void death()
     {
+        Debug.Log("mort");
         GetComponent<LootBag>().InstantiateLoot(transform.position);
         Destroy(gameObject);
     }

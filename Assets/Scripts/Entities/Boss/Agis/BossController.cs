@@ -57,12 +57,19 @@ public class BossController : Entity {
     }
 
     public void dealDammage(int dammage) {
-        if (isInvincible || isTeleporting) return;
+        //if (isInvincible || isTeleporting) return;
         base.dealDammage(dammage);
 
-        if (!isClone && !isPhaseTwo && pv <= pv_max * 0.5f) {
-            StartCoroutine(TransitionToPhaseTwo());
-        }
+        //if (!isClone && !isPhaseTwo && pv <= pv_max * 0.5f) {
+            //StartCoroutine(TransitionToPhaseTwo());
+        //}
+    }
+
+    public void death()
+    {
+        Debug.Log("mort");
+        GetComponent<LootBag>().InstantiateLoot(transform.position);
+        Destroy(gameObject);
     }
 
     // ===================================================================================

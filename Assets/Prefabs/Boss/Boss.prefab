@@ -18,9 +18,9 @@ GameObject:
   - component: {fileID: 386140464755496225}
   - component: {fileID: 6440608433882588298}
   - component: {fileID: 3847346457438076286}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -130,7 +130,7 @@ Rigidbody2D:
   m_GameObject: {fileID: 5717362536602640970}
   m_BodyType: 1
   m_Simulated: 1
-  m_UseFullKinematicContacts: 1
+  m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
@@ -146,7 +146,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!60 &749766152005795017
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -177,7 +177,7 @@ PolygonCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -398,8 +398,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e9da51e7557754ca815fb027ff4aee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
-  pv: 50
-  pv_max: 50
+  pv: 5
+  pv_max: 5
   pc: 0
   pc_max: 0
   speed: 50
@@ -407,10 +407,15 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 0}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   animator: {fileID: 907942206745455630}
   player: {fileID: 0}
+  separationRadius: 1.5
+  separationSpeed: 2
   timeBetweenAttacks: 3
   isClone: 0
   damageMultiplier: 1
@@ -482,7 +487,7 @@ MonoBehaviour:
   height: 2
   canMove: 1
   maxSpeed: 1
-  gravity: {x: NaN, y: NaN, z: NaN}
+  gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295

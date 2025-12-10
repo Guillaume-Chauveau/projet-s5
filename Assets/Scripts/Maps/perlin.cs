@@ -22,8 +22,8 @@ public class perlin : MonoBehaviour{
     public Tilemap tileMapWater;
     public Tilemap tileMapDecorativeWater;
 
-    int mapWidth =40;
-    int mapHeight = 20;
+    int mapWidth =100;
+    int mapHeight = 100;
     int radiusOstacleFreeZone = 5; //rayon de la zone au centre de la map qui ne contiendra pas d'obstacle
     int mapCenterWidth;
     int mapCenterHeight;
@@ -190,7 +190,7 @@ public class perlin : MonoBehaviour{
     int GetIdFromPerlinObstacle(int x,int y){
         seedObstacle = UnityEngine.Random.Range(0,1000);
         magnification=4.0f;
-        int emptyTileMultiplier = 40;
+        int emptyTileMultiplier = 20;
 
         float raw_perlin = Mathf.PerlinNoise(
             (x - seedObstacle) / magnification,

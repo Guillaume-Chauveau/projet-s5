@@ -1295,12 +1295,12 @@ GameObject:
   - component: {fileID: 611850814}
   - component: {fileID: 611850815}
   m_Layer: 0
-  m_Name: WeaponPivot
+  m_Name: WeaponPivotLivreGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &611850814
 Transform:
   m_ObjectHideFlags: 0
@@ -8640,7 +8640,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2041575039
 MonoBehaviour:
   m_ObjectHideFlags: 0

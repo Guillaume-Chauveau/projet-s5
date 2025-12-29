@@ -4040,7 +4040,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6718069857162759135, guid: a23688ca156f85d43977bf04eec3765c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8347722217883075193, guid: a23688ca156f85d43977bf04eec3765c, type: 3}
+      propertyPath: damageRadius
+      value: 30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

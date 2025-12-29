@@ -7,8 +7,9 @@ public class MeleeWeapon : Weapon
     public float attackRange;
     public LayerMask EnnemiLayer;
     private float lastAttackTime;
-    private HammerImpact hammerImpactScript;
-    private SnowBook snowBookScript;
+    // private HammerImpact hammerImpactScript;
+    // private SnowBook snowBookScript;
+    private WeaponEffect specialWeaponEffet;
     
     public Animator equippedWeaponAnimator; 
     
@@ -18,40 +19,28 @@ public class MeleeWeapon : Weapon
     private Vector2 direction;
     private PolygonCollider2D weaponCollider; 
     
-    public MeleeWeapon(string name, int level, int damage, int cooldown, float critical)
-    {
-        this.name = name;
-        this.level = level;
-        this.damage = damage;
-        this.cooldown = cooldown;
-        this.critical = critical;
-    }
+    // public MeleeWeapon(string name, int level, int damage, int cooldown, float critical)
+    // {
+    //     this.name = name;
+    //     this.level = level;
+    //     this.damage = damage;
+    //     this.cooldown = cooldown;
+    //     this.critical = critical;
+    // }
 
     private void Start()
     {
         camera = Camera.main;
-
-        hammerImpactScript = GetComponentInChildren<HammerImpact>();
-        snowBookScript= GetComponentInChildren<SnowBook>();
         
         // Trouver le Collider sur le GameObject enfant.
         // GetComponentInChildren cherche le composant dans les enfants du Pivot.
-        weaponCollider = GetComponentInChildren<PolygonCollider2D>(); 
+        specialWeaponEffet = GetComponentInChildren<WeaponEffect>(); 
 
-        // On vérifie si l'Animator a été assigné.
-        if (equippedWeaponAnimator == null){
-             // On suppose que l'Animator est aussi sur l'enfant, on essaie de le trouver
-             equippedWeaponAnimator = GetComponentInChildren<Animator>();
-             if (equippedWeaponAnimator == null){
-                 Debug.LogError("L'Animator de l'arme équipée doit être assigné sur le Pivot ou trouvé sur l'enfant !");
-             }
-        }
+        weaponCollider = GetComponentInChildren<PolygonCollider2D>(); 
+        equippedWeaponAnimator = GetComponentInChildren<Animator>();
         
-        if (weaponCollider == null)
+        if (weaponCollider != null)
         {
-            Debug.LogWarning("Aucun PolygonCollider2D trouvé sur l'arme !");
-        }
-        else{
             weaponCollider.isTrigger = true;
             weaponCollider.enabled = false; // désactivé par défaut
         }
@@ -101,32 +90,18 @@ void Attack()
 public void DoDamage()
 {
     // 1. VÉRIFICATION DU MARTEAU
-    if (hammerImpactScript != null)
+    if (specialWeaponEffet != null)
     {
-        hammerImpactScript.damageValue = damage;
-        hammerImpactScript.LaunchImpact();
+        specialWeaponEffet.damageValue = damage; // Récupère les dégâts
+        specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont sera fait les dégâts
         
         // La zone d'impact est instantanée, le collider de mêlée est inutile/doit être désactivé
         if (weaponCollider) weaponCollider.enabled = false; 
     }
-    // 2. VÉRIFICATION DU SNOWBOOK (Utilisation de ELSE IF pour l'exclusivité)
-    else if (snowBookScript != null)
-    {
-        snowBookScript.damageValue = damage; 
-        snowBookScript.LaunchImpact();
-        
-        // La zone d'impact est instantanée, le collider de mêlée est inutile/doit être désactivé
-        if (weaponCollider) weaponCollider.enabled = false; 
-    }
-    // 3. ARMES PAR DÉFAUT (Lance, Épée) : Utilisées si aucune arme spécialisée n'est trouvée.
     else 
     {
-        // Active le collider de mêlée normal (Lance, Épée...)
         if (weaponCollider != null)
-        {
             weaponCollider.enabled = true;
-            Debug.Log("Prêt à attaquer avec le collider !");
-        }
     }
 }
 

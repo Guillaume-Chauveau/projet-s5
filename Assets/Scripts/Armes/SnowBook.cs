@@ -1,13 +1,11 @@
 using UnityEngine;
 
 // Ce script gère l'effet de zone et le système de particules pour le Snowbook.
-public class SnowBook : MonoBehaviour
+public class SnowBook : WeaponEffect
 {
     public ParticleSystem areaEffectParticles;
     public float damageRadius;     
     public LayerMask enemyLayer; 
-    
-    [HideInInspector] public int damageValue; // Valeur des dégâts transférée depuis MeleeWeapon
     [HideInInspector] CircleCollider2D collCircleDmg;
 
     void Start()
@@ -16,7 +14,7 @@ public class SnowBook : MonoBehaviour
     }
 
     // Fonction appelée par le script Parent (MeleeWeapon) pour lancer l'attaque
-    public void LaunchImpact()
+    public override void LaunchImpact()
     {
         // Définition de la zone de dégâts
         // La zone est centrée sur la position du Snowbook.
@@ -32,9 +30,7 @@ public class SnowBook : MonoBehaviour
         {
             Ennemi ennemie = hit.GetComponent<Ennemi>();
             if(ennemie)
-            {
                 ennemie.dealDammage(damageValue);
-            }
         }
     }
 

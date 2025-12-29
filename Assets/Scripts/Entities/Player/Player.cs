@@ -40,7 +40,7 @@ public class Player : Entity
         stateMachine = new PlayerStateMachine(this);
 
 
-        GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        //GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
         if (staminaBar != null)
         {
             staminaBar.SetMaxStamina(stamina_max);

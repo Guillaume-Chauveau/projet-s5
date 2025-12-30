@@ -5,7 +5,12 @@ public class DistanceWeapon : Weapon
 {
     // Variables for the stats of the weapon
     public int bulletSpeed;
-    
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    public int effectStacks = 1;
+    public int nbRebonds;
+    public int bulletDistance;
+
+
     // Variables for functionning
     public Camera mainCamera;
     protected Transform shootPoint;
@@ -22,7 +27,7 @@ public class DistanceWeapon : Weapon
         shootPoint = transform.Find("shootPoint");
         if (shootPoint == null)
         {
-            Debug.LogError("ShootPoint not found! Please create an empty GameObject named 'ShootPoint' as a child of the weapon.");
+            Debug.LogError("ShootPoint not found! Please create an empty GameObject named 'shootPoint' as a child of the weapon.");
         }
         mainCamera = Camera.main;
         nextFireTime = 0;
@@ -87,6 +92,13 @@ public class DistanceWeapon : Weapon
             bulletScript.damage = damage;
             bulletScript.speed = bulletSpeed;
             bulletScript.direction = direction;
+            if (effectOnHitPrefab != null)
+            {
+                bulletScript.effectOnHitPrefab = effectOnHitPrefab;
+                bulletScript.effectStacks = effectStacks;
+            }
+            bulletScript.rebondsRestants = nbRebonds;
+            bulletScript.bulletDistance = bulletDistance;
         }
         else
         {

@@ -6,12 +6,12 @@ using UnityEngine.Tilemaps;
 public class Eclair : Bullet
 {
     private Animator animator;
-    [Header("Effet à appliquer au contact (optionnel)")]
-    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    /*[Header("Effet ï¿½ appliquer au contact (optionnel)")]
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dï¿½rivant de Ieffet (ex: effet_Brulure)
     public int effectStacks = 1;
     public GameObject nextCible;
     public GameObject actualCible;
-    public int rebondsRestants = 3;
+    public int rebondsRestants = 3;*/
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -51,12 +51,12 @@ public class Eclair : Bullet
                 Debug.Log("Collision avec un ennemi !");
                 actualCible = collision.gameObject;
                 Ennemi.dealDammage(damage); // applique les degats
-                // applique un effet (ex: brulure) si configuré
+                // applique un effet (ex: brulure) si configurï¿½
                 var manager = collision.gameObject.GetComponent<effetManager>();
                 if (manager != null && effectOnHitPrefab != null)
                 {
                     manager.AddEffect(effectOnHitPrefab, effectStacks);
-                    Debug.Log(collision.gameObject.name + " reçoit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
+                    Debug.Log(collision.gameObject.name + " reï¿½oit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
                 }
                 if(rebondsRestants > 0)
                 {
@@ -85,7 +85,7 @@ public class Eclair : Bullet
 
         if(enemies.Length == 0)
         {
-            Debug.Log("Aucun ennemi trouvé.");
+            Debug.Log("Aucun ennemi trouvï¿½.");
             return null;
         }
 

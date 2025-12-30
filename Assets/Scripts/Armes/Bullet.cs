@@ -13,7 +13,7 @@ public class Bullet : MonoBehaviour
     public int bulletDistance;
     public GameObject nextCible;
     public GameObject actualCible;
-    private Vector3 startPosition;
+    protected Vector3 startPosition;
 
     public PolygonCollider2D c1;
     public Rigidbody2D rb;

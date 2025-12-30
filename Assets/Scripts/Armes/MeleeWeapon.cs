@@ -89,20 +89,17 @@ void Attack()
 
 public void DoDamage()
 {
-    // 1. VÉRIFICATION DU MARTEAU
     if (specialWeaponEffet != null)
     {
         specialWeaponEffet.damageValue = damage; // Récupère les dégâts
-        specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont sera fait les dégâts
+        specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont seront fait les dégâts
         
         // La zone d'impact est instantanée, le collider de mêlée est inutile/doit être désactivé
         if (weaponCollider) weaponCollider.enabled = false; 
+        return;
     }
-    else 
-    {
-        if (weaponCollider != null)
-            weaponCollider.enabled = true;
-    }
+
+    if (weaponCollider != null) weaponCollider.enabled = true;
 }
 
     public void EndDamage()
@@ -111,7 +108,6 @@ public void DoDamage()
         if (weaponCollider != null)
         {
             weaponCollider.enabled = false;
-            Debug.Log("Collider désactivé — fin de l'attaque.");
         }
     }
 
@@ -119,18 +115,21 @@ public void DoDamage()
     // lorsque le collider de l'enfant touche un ennemi.
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log($"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
         // On vérifie d'abord que l'objet en collision a le tag "Enemy" (très important!)
         if (collision.gameObject.CompareTag("Enemy"))
         {  
             // On essaie de récupérer le script Ennemi
             Ennemi ennemi = collision.gameObject.GetComponent<Ennemi>();
             
+            /*
+            Ici et plus tard if ennemi == null alors ennemi.ennemi = collision.gameObject.GetComponent<Boss>();
+            */
+            
+            // Si on arrive a récupéré le script 'ennemie.cs' du gameobject des ennemies
             if (ennemi != null)
             {
                 // --- C'est ici que les dégâts sont appliqués ---
                 ennemi.dealDammage(damage); 
-                
                 Debug.Log($"Coup porté sur {ennemi.name}! Dégâts infligés: {damage}");
             }
         }

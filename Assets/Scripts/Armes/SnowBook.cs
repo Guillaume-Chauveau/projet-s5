@@ -13,7 +13,7 @@ public class SnowBook : WeaponEffect
         areaEffectParticles = GetComponent<ParticleSystem>();
     }
 
-    // Fonction appelée par le script Parent (MeleeWeapon) pour lancer l'attaque
+    // Fonction appelée par le script Parent (MeleeWeapon) via WeaponEffect pour lancer l'attaque
     public override void LaunchImpact()
     {
         // Définition de la zone de dégâts
@@ -29,7 +29,7 @@ public class SnowBook : WeaponEffect
         foreach(Collider2D hit in enemyHit)
         {
             Ennemi ennemie = hit.GetComponent<Ennemi>();
-            if(ennemie)
+            if(ennemie != null)
                 ennemie.dealDammage(damageValue);
         }
     }

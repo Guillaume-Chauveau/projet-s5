@@ -606,6 +606,71 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!1001 &280646632
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1702471743805231496, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_Name
+      value: Orc_de_feu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166905528521556232, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166905528521556232, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.04251957
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.8040768
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
 --- !u!1 &361178579
 GameObject:
   m_ObjectHideFlags: 0
@@ -1996,12 +2061,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555402388e40e6d47a9be26f318ac74a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
-  level: 0
-  ExpSlider: {fileID: 0}
-  currentExp: 0
-  expToLevel: 20
-  expGrowthMultiplier: 1.5
-  currentLevelTxt: {fileID: 0}
 --- !u!1 &1383417892
 GameObject:
   m_ObjectHideFlags: 0
@@ -3472,6 +3531,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be95f84a5a19cd04cbe659472b35e144, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::perlin
+  waterBiomeList: []
+  grassBiomeList: []
+  obstacle1BiomeList: []
+  obstacle2BiomeList: []
+  obstacle3BiomeList: []
   water: {fileID: 11400000, guid: 6b72098b493f27a4fba213de87d40156, type: 2}
   grass: {fileID: 11400000, guid: b36c295d7cd1d5e47a8b2ac12b5d3bb1, type: 2}
   obstacle1: {fileID: 11400000, guid: 5af2bb1a481730b438176e1c3b5ec438, type: 2}
@@ -3480,6 +3544,7 @@ MonoBehaviour:
   tileMapGround: {fileID: 544108613}
   tileMapObstacles: {fileID: 178735153}
   tileMapWater: {fileID: 0}
+  tileMapDecorativeWater: {fileID: 0}
 --- !u!4 &2119841169
 Transform:
   m_ObjectHideFlags: 0
@@ -3510,3 +3575,4 @@ SceneRoots:
   - {fileID: 17871706}
   - {fileID: 1875300962}
   - {fileID: 1743370487}
+  - {fileID: 280646632}

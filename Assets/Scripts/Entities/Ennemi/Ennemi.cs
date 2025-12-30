@@ -68,6 +68,7 @@ public class Ennemi : Entity
 
     public void Update()
     {
+        //joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (etatActuel != null)
             etatActuel.Update();
     }

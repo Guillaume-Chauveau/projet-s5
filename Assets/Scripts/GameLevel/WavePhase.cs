@@ -1,17 +1,24 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class WavePhase : State
 {
+    public string nScene = "marchant";
+
+    public float startingTimeWave = 0;
+    public float waveDuration = 0;
     private float lastSpawn = 0; 
     private LevelData data;
+
+
 
     public WavePhase(LevelData data){
         this.data = data;
     }
 
     public override void Enter() { 
-        
+        startingTimeWave = Time.time;
     }
    
     public override void Update() { 
@@ -27,6 +34,10 @@ public class WavePhase : State
                 }   
             }
     
+        }
+        if(startingTimeWave + waveDuration < Time.time)
+        {
+            SceneManager.LoadScene(nScene);
         }
     }
 

@@ -2,10 +2,12 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class nextScene : MonoBehaviour
 {    
+
+    public string scene = "testMap";
+
     void OnTriggerEnter2D(Collider2D collision){
-        string nextScene = "testMap" ;
         if(collision.CompareTag("Player")){
-            SceneManager.LoadScene(nextScene);
+            SceneManager.LoadScene(scene);
         }
     }
 

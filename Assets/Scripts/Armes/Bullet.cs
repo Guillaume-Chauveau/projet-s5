@@ -7,6 +7,13 @@ public class Bullet : MonoBehaviour
     public Vector2 direction;
     public PolygonCollider2D parentCollider;
     public int damage;
+    public Ieffet effectOnHitPrefab;
+    public int effectStacks = 1;
+    public int rebondsRestants;
+    public int bulletDistance;
+    public GameObject nextCible;
+    public GameObject actualCible;
+    private Vector3 startPosition;
 
     public PolygonCollider2D c1;
     public Rigidbody2D rb;
@@ -16,13 +23,28 @@ public class Bullet : MonoBehaviour
     {
         c1 = GetComponent<PolygonCollider2D>();
         rb = GetComponent<Rigidbody2D>();
-
+        startPosition = transform.position;
 
     }
 
     void Update()
     {
-        rb.linearVelocity = direction.normalized * speed;
+        if (nextCible == null)
+        {
+            rb.linearVelocity = direction.normalized * speed;
+        }
+        else
+        {
+            Vector2 directionToCible = (nextCible.transform.position - transform.position).normalized;
+            rb.linearVelocity = directionToCible * speed;
+            float angle = Mathf.Atan2(directionToCible.y, directionToCible.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        }
+        if (bulletDistance > 0 && Vector2.Distance(transform.position, startPosition) >= bulletDistance)
+        {
+            Debug.Log("[BULLET] Distance maximale atteinte - projectile détruit");
+            Destroy(gameObject);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -45,6 +67,25 @@ public class Bullet : MonoBehaviour
             {
                 Debug.Log($"[BULLET] Dégâts appliqués à l'ennemi {collision.gameObject.name}: {damage} points");
                 ennemi.dealDammage(damage);
+                if (effectOnHitPrefab != null)
+                {
+                    var manager = collision.gameObject.GetComponent<effetManager>();
+                    if (manager != null)
+                    {
+                        manager.AddEffect(effectOnHitPrefab, effectStacks);
+                        Debug.Log($"[BULLET] {collision.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
+                    }
+                }
+                if (rebondsRestants > 0)
+                {
+                    rebondsRestants--;
+                    Debug.Log($"[BULLET] Rebond restant: {rebondsRestants}");
+                }
+                else
+                {
+                    Debug.Log("[BULLET] Projectile détruit après impact");
+                    Destroy(gameObject);
+                }
                 Destroy(gameObject);
                 return;
             }
@@ -69,5 +110,55 @@ public class Bullet : MonoBehaviour
         }
         
         Debug.Log($"[BULLET] Collision non gérée avec {collision.gameObject.name}");
+    }
+
+    GameObject EnnemisPlusProche()
+    {
+        // Renvoie un tableau contenant tous les objets actifs avec le tag "Enemy"
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        if (enemies.Length == 0)
+        {
+            Debug.Log("Aucun ennemi trouvé.");
+            return null;
+        }
+
+        if (enemies.Length == 0)
+        {
+            return null;
+        }
+        if (enemies[0] == actualCible && enemies.Length == 1)
+        {
+            return null;
+        }
+        else if (enemies[0] == actualCible)
+        {
+            enemies[0] = enemies[1];
+        }
+        GameObject closestEnemy = enemies[0];
+
+        for (int i = 1; i < enemies.Length; i++)
+        {
+            float currentDistance = Vector3.Distance(transform.position, closestEnemy.transform.position);
+            float newDistance = Vector3.Distance(transform.position, enemies[i].transform.position);
+            if (newDistance < currentDistance & enemies[i] != actualCible)
+            {
+                closestEnemy = enemies[i];
+            }
+        }
+
+        return closestEnemy;
+    }
+
+    private void rebond()
+    {
+        // TO DO chercher l'ennemi le plus proche et envoyer l'eclair vers lui
+        nextCible = EnnemisPlusProche();
+        if (nextCible == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        rebondsRestants -= 1;
     }
 }

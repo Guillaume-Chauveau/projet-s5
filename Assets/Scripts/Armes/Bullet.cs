@@ -78,16 +78,17 @@ public class Bullet : MonoBehaviour
                 }
                 if (rebondsRestants > 0)
                 {
-                    rebondsRestants--;
+                    actualCible = collision.gameObject;
+                    rebond();
                     Debug.Log($"[BULLET] Rebond restant: {rebondsRestants}");
+                    return;
                 }
                 else
                 {
                     Debug.Log("[BULLET] Projectile détruit après impact");
                     Destroy(gameObject);
+                    return;
                 }
-                Destroy(gameObject);
-                return;
             }
         }
         

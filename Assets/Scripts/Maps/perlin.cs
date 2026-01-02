@@ -22,9 +22,9 @@ public class perlin : MonoBehaviour{
     public Tilemap tileMapWater;
     public Tilemap tileMapDecorativeWater;
 
-    int mapWidth =100;
-    int mapHeight = 100;
-    int radiusOstacleFreeZone = 5; //rayon de la zone au centre de la map qui ne contiendra pas d'obstacle
+    public int mapWidth =100;
+    public int mapHeight = 100;
+    public int radiusOstacleFreeZone = 5; //rayon de la zone au centre de la map qui ne contiendra pas d'obstacle
     int mapCenterWidth;
     int mapCenterHeight;
 

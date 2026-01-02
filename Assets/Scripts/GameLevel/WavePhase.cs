@@ -8,7 +8,12 @@ public class WavePhase : State
 
     public float startingTimeWave = 0;
     public float waveDuration = 0;
+
+    public int mapWidth = 100;
+    public int mapHeight = 100;
+
     private float lastSpawn = 0; 
+    
     private LevelData data;
 
 
@@ -37,6 +42,12 @@ public class WavePhase : State
         }
         if(startingTimeWave + waveDuration < Time.time)
         {
+            GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+            if (playerGO != null)
+            {
+                Player joueur = playerGO.GetComponent<Player>();
+                joueur.resetPosition();
+            }
             SceneManager.LoadScene(nScene);
         }
     }
@@ -48,6 +59,24 @@ public class WavePhase : State
 
     void Spawn(GameObject entity)
     {
-        GameObject.Instantiate(entity, Vector3.zero, Quaternion.identity);
+        int maxAttempts = 50;
+        float radius = 0.4f; 
+        LayerMask blockedLayers = LayerMask.GetMask("Obstacles", "Eau");
+
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            float x = Random.Range(-mapWidth/2, mapWidth/2);
+            float y = Random.Range(-mapHeight/2, mapHeight/2);
+
+            Vector3 position = new Vector3(x, y, 0f);
+
+            Collider2D hit = Physics2D.OverlapCircle(position, radius, blockedLayers);
+
+            if (hit == null)
+            {
+                GameObject.Instantiate(entity, position, Quaternion.identity);
+                return;
+            }
+        }
     }
 }

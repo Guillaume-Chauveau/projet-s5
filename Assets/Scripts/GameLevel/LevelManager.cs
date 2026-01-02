@@ -10,6 +10,8 @@ public class LevelManager : MonoBehaviour
 
     public State currentState;
     public List<LevelData> datas;
+    public int mapWidth = 100;
+    public int mapHeight = 100;
 
     private Player player;
 

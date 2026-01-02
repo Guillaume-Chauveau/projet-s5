@@ -26,6 +26,8 @@ public class Player : Entity
     public KeyCode fusionKey = KeyCode.F;
     public GameObject ak47Prefab; 
 
+    public bool invincibility = false;
+
 
     void Awake()
     {
@@ -112,8 +114,10 @@ public class Player : Entity
 
     public override void dealDammage(int dammage)
     {
-        base.dealDammage(dammage);
-        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        if (!invincibility){
+            base.dealDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
     }
 
     public override void death()
@@ -328,6 +332,11 @@ public class Player : Entity
             saveData.niveauActuel = 1;
         }
 
+    }
+
+    public void resetPosition()
+    {
+        tr.position = Vector3.zero;
     }
 
 

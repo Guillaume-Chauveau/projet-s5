@@ -1518,10 +1518,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 155932381}
-    - target: {fileID: 6202802608436959660, guid: 95219f38c34bd074d9fc070f42ae91d9, type: 3}
-      propertyPath: deathParticlesPrefab
-      value: 
-      objectReference: {fileID: 2236425591100211102, guid: 7a2da5356f6731e4985c8d0a35f382fc, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

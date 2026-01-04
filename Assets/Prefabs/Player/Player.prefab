@@ -221,6 +221,7 @@ MonoBehaviour:
   niveauActuel: 0
   fusionKey: 102
   ak47Prefab: {fileID: 0}
+  invincibility: 0
 --- !u!50 &4317593723721702533
 Rigidbody2D:
   serializedVersion: 5
@@ -5212,8 +5213,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   maxHealth: 100
   currentHealth: 0
-  player: {fileID: 0}
-  healthBar: {fileID: 0}
+  player: {fileID: 2941748055675796398}
+  healthBar: {fileID: 1607103832797396375}
 --- !u!1 &6606308994755852649
 GameObject:
   m_ObjectHideFlags: 0
@@ -5504,6 +5505,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+--- !u!114 &1607103832797396375 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8173464841450371253, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+  m_PrefabInstance: {fileID: 7431061002088973602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dac4635152072f049927380fa82d728f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &3766780755743035730 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6009532259220247664, guid: 1b617de51993459458f61f9c78674ab7, type: 3}

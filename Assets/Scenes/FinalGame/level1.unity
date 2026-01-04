@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &15932866 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1607103832797396375, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+  m_PrefabInstance: {fileID: 1812699883}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dac4635152072f049927380fa82d728f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &644911087 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3766780755743035730, guid: 98e294b811f762d418afedb83aadb741, type: 3}
@@ -256,6 +267,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+--- !u!1001 &1268513763
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1702471743805231496, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_Name
+      value: Orc_SplitFireBall 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.0229588
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.0716443
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601777067258113109, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8668936056210725623, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8668936056210725623, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 982b5bbe50efd2940a56b57eac60f0b9, type: 3}
 --- !u!1001 &1812699883
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -279,7 +355,7 @@ PrefabInstance:
     - target: {fileID: 3822083591575749162, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: healthBar
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 15932866}
     - target: {fileID: 4870280368312271127, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_Name
       value: Player
@@ -344,3 +420,4 @@ SceneRoots:
   - {fileID: 1208210050}
   - {fileID: 1812699883}
   - {fileID: 819271407}
+  - {fileID: 1268513763}

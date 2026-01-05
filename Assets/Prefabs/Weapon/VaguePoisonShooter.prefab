@@ -53,6 +53,10 @@ MonoBehaviour:
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   bulletSpeed: 2
+  effectOnHitPrefab: {fileID: -8284246200559094495, guid: f2663fff10379f141aba1a0f6b44ab07, type: 3}
+  effectStacks: 1
+  nbRebonds: 0
+  bulletDistance: 0
   mainCamera: {fileID: 0}
   bulletPrefab: {fileID: 3310262250305447598, guid: 747ac57d309aa8841a525b2c4b020580, type: 3}
   defaultAngleAjustment: 0

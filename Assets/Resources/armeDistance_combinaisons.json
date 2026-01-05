@@ -3,6 +3,18 @@
     {
       "inputs": ["Bow", "EclairShooter"],
       "result": "BowEclair"
+    },
+    {
+        "inputs": ["Bow", "FireballShooter"],
+        "result": "BowFire"
+    },
+    {
+        "inputs": ["Bow", "VaguePoisonShooter"],
+        "result": "BowPoison"
+    },
+    {
+        "inputs": ["Bow", "WeaponPivotLivreGlace"],
+        "result": "BowIce"
     }
   ]
 }

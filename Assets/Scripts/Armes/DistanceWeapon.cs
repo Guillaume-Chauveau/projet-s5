@@ -49,6 +49,7 @@ public class DistanceWeapon : Weapon
         updateOrientation();
         if (Time.time >= nextFireTime)
         {
+            gameObject.GetComponentInChildren<Renderer>().enabled = true;
             attack();
             nextFireTime = Time.time + cooldown;
         }
@@ -108,6 +109,7 @@ public class DistanceWeapon : Weapon
         {
             rb.linearVelocity = shootPoint.right * bulletSpeed;
         }
+        gameObject.GetComponentInChildren<Renderer>().enabled = false;
     }
 
     protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)

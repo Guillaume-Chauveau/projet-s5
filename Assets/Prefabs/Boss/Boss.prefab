@@ -401,7 +401,7 @@ MonoBehaviour:
   pv_max: 150
   pc: 0
   pc_max: 0
-  speed: 50
+  speed: 0
   def: 0
   luck: 0
   stamina: 0
@@ -415,7 +415,7 @@ MonoBehaviour:
   player: {fileID: 0}
   separationRadius: 1.5
   separationSpeed: 2
-  timeBetweenAttacks: 3
+  timeBetweenAttacks: 1.5
   timeBetweenAttacksP2: 0.3
   isClone: 0
   damageMultiplier: 1.2
@@ -429,8 +429,8 @@ MonoBehaviour:
   healVFX: {fileID: 0}
   minionPrefab: {fileID: 0}
   minionCount: 4
-  arenaMin: {x: -23.3, y: 8.1}
-  arenaMax: {x: 10.8, y: -7.8}
+  arenaMin: {x: 0, y: 0}
+  arenaMax: {x: 0, y: 0}
 --- !u!114 &6023652676484994660
 MonoBehaviour:
   m_ObjectHideFlags: 0

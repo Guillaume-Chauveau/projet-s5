@@ -28,6 +28,7 @@ public class MiniBossController : Entity {
 
     [Header("Effets Spéciaux")]
     public GameObject deathParticlesPrefab;
+    public float particleOffsetY = 0.5f; 
 
     // Etats internes
     private bool isAttacking = false;
@@ -58,23 +59,31 @@ public class MiniBossController : Entity {
         }
 
         if (rb) {
-            rb.bodyType = RigidbodyType2D.Dynamic; 
+            // CONFIGURATION PHYSIQUE STRICTE
+            rb.bodyType = RigidbodyType2D.Dynamic; // Doit être Dynamic pour cogner les murs
             rb.gravityScale = 0f;                  
             rb.mass = 100f;                        
             rb.constraints = RigidbodyConstraints2D.FreezeRotation; 
+            rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous; // Anti-Passe-Muraille pour le Dash
             rb.linearVelocity = Vector2.zero;
         }
     }
 
+    // On utilise FixedUpdate pour tout mouvement physique continu
     void FixedUpdate() {
         if (isDead || isAttacking || player == null) {
-            if(rb) rb.linearVelocity = Vector2.zero;
+            // Si on n'est pas en train de Dasher (le dash gère sa propre vélocité), on stop.
+            // Mais attention, on ne veut pas couper l'élan du Dash ici.
+            // La variable isAttacking bloquera l'accès à ce bloc, donc c'est ok.
+            if(!isAttacking && rb) rb.linearVelocity = Vector2.zero;
             return;
         }
 
         float distance = Vector2.Distance(rb.position, player.position);
 
+        // Logique de déplacement standard
         if (Time.time < lastAttackTime + attackCooldown) {
+            // En cooldown
             if (distance > stopDistance) {
                 MovePhysicallyTowardsPlayer();
             } else {
@@ -83,6 +92,7 @@ public class MiniBossController : Entity {
             }
         } 
         else {
+             // Prêt à attaquer
              if (distance > stopDistance) {
                 MovePhysicallyTowardsPlayer();
             } else {
@@ -98,11 +108,13 @@ public class MiniBossController : Entity {
         
         if (player == null) return;
 
+        // Gestion Sprite
         bool isPlayerToTheRight = player.position.x > transform.position.x;
         if (spriteFacesRightByDefault) spriteRenderer.flipX = !isPlayerToTheRight;
         else spriteRenderer.flipX = isPlayerToTheRight;
         spriteRenderer.flipY = false;
 
+        // Gestion Décisions (IA)
         float distance = Vector2.Distance(transform.position, player.position);
 
         if (!isAttacking && Time.time >= lastAttackTime + attackCooldown) {
@@ -118,7 +130,10 @@ public class MiniBossController : Entity {
         }
     }
 
+    // --- LE MOUVEMENT QUI RESPECTE LES MURS ---
     void MovePhysicallyTowardsPlayer() {
+        // MovePosition est LA méthode pour déplacer un Rigidbody Kinematic ou Dynamic
+        // vers une position précise tout en glissant contre les colliders.
         Vector2 targetPosition = Vector2.MoveTowards(rb.position, player.position, moveSpeed * Time.fixedDeltaTime);
         rb.MovePosition(targetPosition);
 
@@ -127,11 +142,9 @@ public class MiniBossController : Entity {
 
     private void OnCollisionStay2D(Collision2D collision) {
         if (isDead) return;
-
         if (collision.gameObject.CompareTag("Player")) {
             if (Time.time >= lastContactDamageTime + 0.5f) {
                 lastContactDamageTime = Time.time;
-                Debug.Log("Le boss touche le joueur !");
                 // collision.gameObject.GetComponent<PlayerHealth>()?.TakeDamage(contactDamage);
             }
         }
@@ -144,6 +157,8 @@ public class MiniBossController : Entity {
     IEnumerator PerformSlashAttack() {
         isAttacking = true;
         lastAttackTime = Time.time;
+        // On stop le mouvement pour frapper
+        if(rb) rb.linearVelocity = Vector2.zero; 
         
         yield return PlayAnimRoutine("Attack");
         CheckDamageInFront(2.5f, attackDamage);
@@ -153,28 +168,36 @@ public class MiniBossController : Entity {
     IEnumerator PerformDashAttack() {
         isAttacking = true;
         lastAttackTime = Time.time;
+        
+        if(rb) rb.linearVelocity = Vector2.zero;
         if(animator) animator.Play("Idle"); 
         
+        // Flash Blanc / Rouge
         spriteRenderer.color = Color.white; 
         yield return new WaitForSeconds(0.2f);
         spriteRenderer.color = Color.red;   
         yield return new WaitForSeconds(0.2f);
         spriteRenderer.color = defaultColor;
 
-        Vector2 dashDir = (player.position - transform.position).normalized;
+        // Calcul direction Dash
+        Vector2 direction = (player.position - transform.position).normalized;
         float dashSpeed = 20f; 
         float dashDuration = 0.3f;
         float elapsed = 0f;
 
         if(animator) animator.Play("Dash_Attack");
 
+        // --- DASH PHYSIQUE ---
+        // On utilise la vélocité brute. Le moteur physique gérera les collisions.
+        // Si le boss tape un mur, il glissera ou s'arrêtera, mais ne sortira pas de la map.
         while(elapsed < dashDuration) {
-            rb.linearVelocity = dashDir * dashSpeed;
+            if(rb) rb.linearVelocity = direction * dashSpeed;
             elapsed += Time.deltaTime;
             yield return null;
         }
         
-        rb.linearVelocity = Vector2.zero;
+        if(rb) rb.linearVelocity = Vector2.zero; // Freinage net
+        
         CheckDamageInFront(2.5f, Mathf.RoundToInt(attackDamage * 1.5f));
         yield return new WaitForSeconds(0.3f);
 
@@ -186,12 +209,13 @@ public class MiniBossController : Entity {
         lastAttackTime = Time.time;
         isInvincible = true; 
         
-        rb.linearVelocity = Vector2.zero;
+        if(rb) rb.linearVelocity = Vector2.zero;
         if(animator) animator.Play("Jump");
         
         Vector3 targetPos = player.position;
         yield return new WaitForSeconds(0.3f); 
         
+        // Note: Pour le saut, on désactive volontairement les collisions (il passe au dessus)
         if(col) col.enabled = false;
         
         float flightTime = 0.4f;
@@ -200,6 +224,7 @@ public class MiniBossController : Entity {
 
         while(elapsed < flightTime) {
             transform.position = Vector3.Lerp(startPos, targetPos, elapsed / flightTime);
+            transform.rotation = Quaternion.identity; 
             elapsed += Time.deltaTime;
             yield return null;
         }
@@ -255,27 +280,26 @@ public class MiniBossController : Entity {
         isDead = true;
         isAttacking = false; 
         
-        // 1. ARRÊT TOTAL DES ANIMATIONS
-        // Cela fige le sprite sur la dernière frame visible.
         if (animator) animator.enabled = false;
 
-        // 2. Arrêt physique
+        // Arrêt physique total
         if(rb) {
             rb.linearVelocity = Vector2.zero;
             rb.gravityScale = 0f;
-            rb.simulated = false; 
+            rb.simulated = false; // Plus de collisions, plus de physique
         }
         if(col) col.enabled = false;
 
         Debug.Log("MINI BOSS MORT");
 
-        // 3. Particules
+        // Particules avec Offset
         ParticleSystem ps = null;
         Color particleBaseColor = Color.white; 
 
         if (deathParticlesPrefab) {
             GameObject vfx = Instantiate(deathParticlesPrefab, transform.position, Quaternion.identity);
-            vfx.transform.position = new Vector3(transform.position.x, transform.position.y, 0);
+            vfx.transform.position = new Vector3(transform.position.x, transform.position.y + particleOffsetY, 0);
+            
             ps = vfx.GetComponent<ParticleSystem>();
             if(ps) {
                 particleBaseColor = ps.main.startColor.color; 
@@ -283,11 +307,9 @@ public class MiniBossController : Entity {
             }
         }
 
-        // 4. Fade Out
         float fadeDuration = 3.0f;
         float elapsed = 0f;
         Color startSpriteColor = defaultColor; 
-        
         if(spriteRenderer) spriteRenderer.color = startSpriteColor;
 
         while(elapsed < fadeDuration) {

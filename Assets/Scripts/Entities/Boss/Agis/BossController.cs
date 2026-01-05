@@ -12,17 +12,26 @@ public class BossController : Entity {
     public float separationRadius = 1.5f;
     public float separationSpeed = 2.0f;  
     
-    [Header("Réglages")]
-    // MODIF 1 : Temps par défaut réduit (C'était 2.0f)
-    public float timeBetweenAttacks = 0.8f; 
+    [Header("Réglages Rythme & Difficulté")]
+    public float timeBetweenAttacks = 0.6f; 
+    public float timeBetweenAttacksP2 = 0.3f; // Très rapide en P2
+    
     public bool isClone = false; 
     public float damageMultiplier = 1f;
 
+    [Header("Réglages Téléportation")]
+    public float minTeleportDistance = 7.0f;  // Force le boss à aller loin
+    public float maxTeleportDistance = 15.0f; // Max distance dans l'arène
+
+    [Header("Réglages Projectile (Attaque 4)")]
+    public float projectileSpeed = 12f; 
+    public float burstDelay = 0.25f; // Temps entre les tirs de la rafale
+
     [Header("Prefabs")]
-    public GameObject smallZonePrefab; 
-    public GameObject bigZonePrefab;   
-    public GameObject clonePrefab;     
-    public GameObject healVFX;         
+    public GameObject smallZonePrefab; // Attaque 1
+    public GameObject bigZonePrefab;   // Attaque 4 (Projectile)
+    public GameObject clonePrefab;     // Attaque 3
+    public GameObject healVFX;         // Attaque 2
     public GameObject minionPrefab;    
 
     [Header("Paramètres Arène (Auto si 0)")]
@@ -35,18 +44,28 @@ public class BossController : Entity {
     private bool isInvincible = false;
     private bool isTeleporting = false; 
     private bool isDead = false; 
+    // VERROU CRUCIAL : Empêche l'Idle de couper une attaque en cours
     private bool isActionInProgress = false; 
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
     private Collider2D col;
-
     private Coroutine flashCoroutine;
-    
-    // MODIF 2 : On stocke la couleur de base (Blanc pour Boss, Bleu pour Clone)
-    private Color defaultColor = Color.white; 
+    private Color defaultColor = Color.white;
 
     protected void Start() {
+        // --- SECURITÉ ANTI-BUG JOUEUR ---
+        // Si ce script est attaché par erreur au joueur, il se désactive immédiatement
+        // pour éviter de bloquer les déplacements du joueur.
+        if (gameObject.CompareTag("Player")) {
+            Debug.LogError("ATTENTION ! Le script 'BossController' est attaché au JOUEUR. Veuillez le retirer dans l'inspecteur.");
+            Rigidbody2D r = GetComponent<Rigidbody2D>();
+            if (r) r.bodyType = RigidbodyType2D.Dynamic; // On libère la physique du joueur
+            this.enabled = false; 
+            return;
+        }
+        // --------------------------------
+
         base.Start(); 
 
         if (!animator) animator = GetComponent<Animator>();
@@ -64,19 +83,14 @@ public class BossController : Entity {
             rb.gravityScale = 0f;
         }
 
-        // --- GESTION COULEUR CLONE ---
+        // Configuration visuelle du Clone
         if (isClone) {
-            // Teinte Bleu Sombre pour les clones
-            defaultColor = new Color(0.4f, 0.5f, 1f, 1f); 
-            
-            // Les clones peuvent avoir un rythme légèrement différent si voulu
+            defaultColor = new Color(0.4f, 0.5f, 1f, 1f); // Teinte Bleue
             timeBetweenAttacks = 1.0f; 
         }
-        
-        // On applique la couleur tout de suite
         if (spriteRenderer) spriteRenderer.color = defaultColor;
-        // -----------------------------
 
+        // Configuration automatique de l'arène si non définie
         if (arenaMin == Vector2.zero && arenaMax == Vector2.zero && !isClone)
         {
             float range = 12f; 
@@ -95,16 +109,18 @@ public class BossController : Entity {
     public override void Update() { 
         if (isDead) return;
 
+        // Si une attaque est en cours, on ne joue pas la logique par défaut (Entity)
         if (!isActionInProgress) {
             base.Update();
         }
 
+        // Stabilisation physique (Force l'arrêt du mouvement résiduel)
         if (rb != null) rb.linearVelocity = Vector2.zero;
         HandleSeparation();
     }
 
     // ===================================================================================
-    // GESTION DÉGÂTS
+    // GESTION DÉGÂTS & PHASE 2
     // ===================================================================================
 
     public override void dealDammage(int dammage) {
@@ -117,14 +133,14 @@ public class BossController : Entity {
             flashCoroutine = StartCoroutine(HighContrastFlash());
         }
 
-        // --- PHASE 2 ---
+        // TRIGGER PHASE 2
         if (!isClone && !isPhaseTwo && pv <= (pv_max * 0.5f)) {
             isPhaseTwo = true;
-            Debug.Log("--- PHASE 2 (ENRAGÉ) ---");
-            damageMultiplier = 1.2f; 
+            Debug.Log("--- PHASE 2 : APOCALYPSE ---");
             
-            // MODIF 1 : Vitesse d'attaque extrême en phase 2
-            timeBetweenAttacks = 0.4f; 
+            // Dégâts multipliés par 2.5 (Très punitif !)
+            damageMultiplier = 2.5f; 
+            timeBetweenAttacks = timeBetweenAttacksP2; 
         }
 
         if (pv <= 0) {
@@ -134,100 +150,64 @@ public class BossController : Entity {
     }
 
     IEnumerator HighContrastFlash() {
-        // Stroboscope Jaune/Rouge pour la visibilité
         spriteRenderer.color = Color.yellow; 
         yield return new WaitForSeconds(0.05f);
         spriteRenderer.color = Color.red; 
         yield return new WaitForSeconds(0.05f);
         spriteRenderer.color = Color.yellow; 
         yield return new WaitForSeconds(0.05f);
-        
-        // MODIF 2 : On revient à la "defaultColor" (Bleu si clone, Blanc si Boss)
-        // et non pas à Color.white en dur.
         spriteRenderer.color = defaultColor;
     }
 
     // ===================================================================================
-    // TÉLÉPORTATION
-    // ===================================================================================
-
-    IEnumerator TeleportSequence() {
-        isTeleporting = true;
-        isInvincible = true;
-        if(col) col.enabled = false;
-
-        int teleportCount = isPhaseTwo ? 3 : 1;
-
-        for (int i = 0; i < teleportCount; i++) {
-            yield return PlayAnimRoutine("Agis_Teleport_Out");
-            transform.position = GetSmartSpawnPosition(false);
-            yield return null; 
-            yield return PlayAnimRoutine("Agis_Teleport_In");
-
-            if (i < teleportCount - 1) yield return new WaitForSeconds(0.1f); // TP très rapide
-        }
-        
-        ResetCombatState();
-    }
-
-    // ===================================================================================
-    // ATTAQUES & LOGIQUE
+    // BOUCLE DE COMBAT (IA)
     // ===================================================================================
 
     IEnumerator CombatLoop() {
-        yield return new WaitForSeconds(0.5f); // Démarrage plus rapide
+        yield return new WaitForSeconds(0.5f);
 
         while (!isDead) {
             if (isTeleporting) { yield return null; continue; }
 
-            // MODIF 1 : Utilisation de la variable ajustée
-            yield return new WaitForSeconds(timeBetweenAttacks);
+            float waitTime = isPhaseTwo ? timeBetweenAttacksP2 : timeBetweenAttacks;
+            yield return new WaitForSeconds(waitTime);
 
             if (isTeleporting || isDead) continue;
 
-            float tpChance = isPhaseTwo ? 0.35f : 0.25f;
+            // --- LOGIQUE TÉLÉPORTATION ---
+            float tpChance = 0f;
+            if (isClone) {
+                tpChance = 0.20f; // Les clones se téléportent parfois (20%)
+            } else {
+                tpChance = isPhaseTwo ? 0.35f : 0.25f; // Le boss se téléporte souvent
+            }
 
-            if (!isClone && Random.value < tpChance) {
+            if (Random.value < tpChance) {
                 yield return TeleportSequence();
             }
             else 
             {
+                // Choix de l'attaque
                 int attackChoice = isClone ? Random.Range(0, 3) : Random.Range(0, 4);
+                // Le clone évite le soin (1) et préfère zone(0) ou projectile(2)
                 if (isClone && attackChoice == 1) attackChoice = (Random.value > 0.5f) ? 0 : 2;
 
                 switch (attackChoice) {
-                    case 0: yield return PlayAnimRoutine("Agis_Attack_1"); break;
-                    case 1: yield return PlayAnimRoutine("Agis_Attack_2"); break;
-                    case 2: yield return PlayAnimRoutine("Agis_Attack_4"); break;
-                    case 3: yield return PlayAnimRoutine("Agis_Attack_3"); break;
+                    case 0: yield return PlayAnimRoutine("Agis_Attack_1"); break; // Petites Zones
+                    case 1: yield return PlayAnimRoutine("Agis_Attack_2"); break; // Soin
+                    case 2: yield return PlayAnimRoutine("Agis_Attack_4"); break; // Projectiles
+                    case 3: yield return PlayAnimRoutine("Agis_Attack_3"); break; // Invocation Clones
                 }
             }
         }
     }
 
-    // --- EVENTS ANIMATION ---
+    // ===================================================================================
+    // EVENTS D'ANIMATION (Déclenchés par l'Animator)
+    // ===================================================================================
 
     public void AE_Attack1_Trigger() {
         if(!isDead) StartCoroutine(Logic_SmallZonesSequence());
-    }
-
-    IEnumerator Logic_SmallZonesSequence() {
-        int count = isPhaseTwo ? 8 : 4;
-        float delay = isPhaseTwo ? 0.08f : 0.15f; // Plus rapide
-
-        for (int i = 0; i < count; i++) {
-            if(player == null || isDead) break;
-            Vector2 pos = (Vector2)player.position + Random.insideUnitCircle * 3f;
-            pos.x = Mathf.Clamp(pos.x, arenaMin.x, arenaMax.x);
-            pos.y = Mathf.Clamp(pos.y, arenaMin.y, arenaMax.y);
-
-            if(smallZonePrefab) {
-                GameObject zone = Instantiate(smallZonePrefab, pos, Quaternion.identity);
-                BossZone zoneScript = zone.GetComponent<BossZone>();
-                if(zoneScript) zoneScript.SetDamage(Mathf.RoundToInt(10 * damageMultiplier));
-            }
-            yield return new WaitForSeconds(delay);
-        }
     }
 
     public void AE_Attack2_TriggerHeal() {
@@ -239,72 +219,175 @@ public class BossController : Entity {
 
     public void AE_Attack3_SpawnClone() {
         if(isDead) return;
-        
         int cloneCount = isPhaseTwo ? 2 : 1; 
-        
         for(int i=0; i < cloneCount; i++) {
-            Vector2 spawnPos = GetSmartSpawnPosition(true);
-            if(clonePrefab) {
-                GameObject clone = Instantiate(clonePrefab, spawnPos, Quaternion.identity);
-                BossController cloneAI = clone.GetComponent<BossController>();
-                if (cloneAI) {
-                    cloneAI.isClone = true; 
-                    cloneAI.damageMultiplier = 0.2f; 
-                    cloneAI.pv_max = Mathf.Max(1, this.pv_max / 10); 
-                    cloneAI.pv = cloneAI.pv_max;
-                    cloneAI.player = this.player; 
-                    cloneAI.arenaMin = this.arenaMin;
-                    cloneAI.arenaMax = this.arenaMax;
-                    
-                    cloneAI.animator = clone.GetComponent<Animator>();
-                    if(!cloneAI.animator) cloneAI.animator = clone.GetComponentInChildren<Animator>();
-                    
-                    cloneAI.StartCoroutine(cloneAI.PlayAnimRoutine("Agis_Teleport_In"));
-                }
-            }
+            StartCoroutine(SpawnCloneRoutine());
         }
     }
 
     public void AE_Attack4_SpawnTracking() {
         if(isDead || !bigZonePrefab) return;
-        GameObject zone = Instantiate(bigZonePrefab, transform.position, Quaternion.identity);
-        BossZone zoneScript = zone.GetComponent<BossZone>();
-        if (zoneScript) {
-            float duration = 3.0f;
-            string effect = isPhaseTwo ? "RandomEffect" : "";
-            zoneScript.SetupTracking(player, duration, effect);
-            zoneScript.SetDamage(Mathf.RoundToInt(20 * damageMultiplier));
-        }
+        StartCoroutine(Logic_ShootProjectiles());
     }
 
     // ===================================================================================
-    // OUTILS
+    // LOGIQUES D'ATTAQUES DÉTAILLÉES
+    // ===================================================================================
+
+    // --- CLONES ---
+    IEnumerator SpawnCloneRoutine() {
+        Vector2 spawnPos = GetSmartSpawnPosition(true);
+        if(clonePrefab) {
+            GameObject clone = Instantiate(clonePrefab, spawnPos, Quaternion.identity);
+            BossController cloneAI = clone.GetComponent<BossController>();
+            if (cloneAI) {
+                cloneAI.isClone = true; 
+                cloneAI.damageMultiplier = 0.2f; // Dégâts réduits pour le clone
+                cloneAI.pv_max = Mathf.Max(1, this.pv_max / 10); 
+                cloneAI.pv = cloneAI.pv_max;
+                cloneAI.player = this.player; 
+                cloneAI.arenaMin = this.arenaMin;
+                cloneAI.arenaMax = this.arenaMax;
+                
+                cloneAI.animator = clone.GetComponent<Animator>();
+                if(!cloneAI.animator) cloneAI.animator = clone.GetComponentInChildren<Animator>();
+                
+                cloneAI.StartCoroutine(cloneAI.PlayAnimRoutine("Agis_Teleport_In"));
+            }
+        }
+        yield return null;
+    }
+
+    // --- PROJECTILES (RAFALE 3 COUPS) ---
+    IEnumerator Logic_ShootProjectiles() {
+        // En Phase 2 : Rafale de 3 tirs
+        int shotCount = isPhaseTwo ? 3 : 1;
+
+        for (int i = 0; i < shotCount; i++) {
+            if (isDead) break;
+
+            GameObject proj = Instantiate(bigZonePrefab, transform.position, Quaternion.identity);
+            
+            // Configuration Logique (Dégâts)
+            BossZone zoneScript = proj.GetComponent<BossZone>();
+            if (zoneScript) {
+                float duration = 4.0f;
+                string effect = isPhaseTwo ? "RandomEffect" : "";
+                zoneScript.SetupTracking(player, duration, effect);
+                // Dégâts de base 45 * 2.5 (P2) = ~112 Dégâts
+                zoneScript.SetDamage(Mathf.RoundToInt(45 * damageMultiplier));
+            }
+
+            // Configuration Physique (Mouvement)
+            Rigidbody2D projRb = proj.GetComponent<Rigidbody2D>();
+            if (projRb && player != null) {
+                Vector2 dir = (player.position - transform.position).normalized;
+                projRb.linearVelocity = dir * projectileSpeed;
+                
+                // Rotation vers le joueur
+                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                proj.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            }
+
+            if (i < shotCount - 1) yield return new WaitForSeconds(burstDelay);
+        }
+    }
+
+    // --- ZONES AU SOL (PRÉCISION) ---
+    IEnumerator Logic_SmallZonesSequence() {
+        int count = isPhaseTwo ? 8 : 4;
+        float delay = isPhaseTwo ? 0.08f : 0.15f; 
+
+        for (int i = 0; i < count; i++) {
+            if(player == null || isDead) break;
+
+            // Rayon serré pour obliger à bouger (1.2m en P2)
+            float currentRadius = isPhaseTwo ? 1.2f : 2.0f;
+            
+            // La première zone (i==0) vise PILE sur le joueur
+            Vector2 offset = (i == 0) ? Vector2.zero : (Random.insideUnitCircle * currentRadius);
+            
+            Vector2 pos = (Vector2)player.position + offset;
+            pos.x = Mathf.Clamp(pos.x, arenaMin.x, arenaMax.x);
+            pos.y = Mathf.Clamp(pos.y, arenaMin.y, arenaMax.y);
+
+            if(smallZonePrefab) {
+                GameObject zone = Instantiate(smallZonePrefab, pos, Quaternion.identity);
+                BossZone zoneScript = zone.GetComponent<BossZone>();
+                // Dégâts de base 25 * 2.5 (P2) = ~62 Dégâts
+                if(zoneScript) zoneScript.SetDamage(Mathf.RoundToInt(25 * damageMultiplier));
+            }
+            yield return new WaitForSeconds(delay);
+        }
+    }
+
+    // --- TÉLÉPORTATION ---
+    IEnumerator TeleportSequence() {
+        isTeleporting = true;
+        isInvincible = true;
+        if(col) col.enabled = false;
+
+        // Le boss en P2 se téléporte 3 fois. Le clone ou le boss P1 ne le fait qu'1 fois.
+        int teleportCount = (isPhaseTwo && !isClone) ? 3 : 1;
+
+        for (int i = 0; i < teleportCount; i++) {
+            yield return PlayAnimRoutine("Agis_Teleport_Out");
+            
+            // Calcul nouvelle position (Loin du point précédent)
+            transform.position = GetSmartSpawnPosition(false);
+            
+            yield return null; 
+            yield return PlayAnimRoutine("Agis_Teleport_In");
+
+            if (i < teleportCount - 1) yield return new WaitForSeconds(0.1f);
+        }
+        
+        ResetCombatState();
+    }
+
+    // ===================================================================================
+    // SYSTÈME D'ANIMATION (SÉCURISÉ)
     // ===================================================================================
 
     IEnumerator PlayAnimRoutine(string stateName) {
         if (animator) {
+            // Verrouillage
             isActionInProgress = true;
+            
             animator.Play(stateName, 0, 0f);
-            animator.Update(0f); 
-            yield return new WaitForFixedUpdate(); 
+            yield return new WaitForSeconds(0.1f); 
 
+            // Calcul durée
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-            if (!stateInfo.IsName(stateName) && !stateInfo.IsName("Base Layer." + stateName)) {
-                 float timeout = 0.5f;
-                 while (timeout > 0 && !stateInfo.IsName(stateName) && !stateInfo.IsName("Base Layer." + stateName)) {
-                     timeout -= Time.deltaTime;
-                     stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-                     yield return null;
-                 }
-            }
             float duration = stateInfo.length;
-            if (duration < 0.1f) duration = 1.0f;
+            if (duration < 0.2f) duration = 0.8f; 
+
             yield return new WaitForSeconds(duration);
+            
+            // Déverrouillage
             isActionInProgress = false;
         }
         else {
             yield return new WaitForSeconds(1.0f);
         }
+    }
+
+    // ===================================================================================
+    // OUTILS & CALCULS
+    // ===================================================================================
+
+    Vector2 GetSmartSpawnPosition(bool focusOnPlayer) {
+        Vector2 centerPoint = (focusOnPlayer && player != null) ? (Vector2)player.position : (Vector2)transform.position;
+        if (!focusOnPlayer) centerPoint = new Vector2((arenaMin.x + arenaMax.x)/2, (arenaMin.y + arenaMax.y)/2);
+
+        // Utilisation du Min/Max Distance pour forcer un grand déplacement
+        Vector2 randomOffset = Random.insideUnitCircle.normalized * Random.Range(minTeleportDistance, maxTeleportDistance);
+        
+        Vector2 potentialPos = centerPoint + randomOffset;
+        potentialPos.x = Mathf.Clamp(potentialPos.x, arenaMin.x, arenaMax.x);
+        potentialPos.y = Mathf.Clamp(potentialPos.y, arenaMin.y, arenaMax.y);
+
+        return potentialPos;
     }
 
     IEnumerator BossIntroSequence() {
@@ -327,8 +410,6 @@ public class BossController : Entity {
         if(col) col.enabled = true;
         if(rb) rb.simulated = true;
     }
-
-    public void death() { }
 
     IEnumerator DeathSequence() {
         isDead = true;
@@ -362,19 +443,6 @@ public class BossController : Entity {
             }
         }
         return 2f; 
-    }
-
-    Vector2 GetSmartSpawnPosition(bool focusOnPlayer) {
-        Vector2 centerPoint = (focusOnPlayer && player != null) ? (Vector2)player.position : (Vector2)transform.position;
-        if (!focusOnPlayer) centerPoint = new Vector2((arenaMin.x + arenaMax.x)/2, (arenaMin.y + arenaMax.y)/2);
-
-        Vector2 randomOffset = Random.insideUnitCircle.normalized * Random.Range(3f, 9f);
-        Vector2 potentialPos = centerPoint + randomOffset;
-
-        potentialPos.x = Mathf.Clamp(potentialPos.x, arenaMin.x, arenaMax.x);
-        potentialPos.y = Mathf.Clamp(potentialPos.y, arenaMin.y, arenaMax.y);
-
-        return potentialPos;
     }
 
     void HandleSeparation() {

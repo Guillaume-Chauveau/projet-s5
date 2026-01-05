@@ -100,7 +100,7 @@ public class Ennemi : Entity
         if (animator == null) return;
 
         // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
-        string animationName = nom + "_" + etat;
+        string animationName = etat;
         Debug.Log(animationName);
 
         animator.Play(animationName,0);
@@ -111,8 +111,8 @@ public class Ennemi : Entity
         if (animator == null) return;
 
         // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
-        string animationName = nom + "_" + etat;
-        string oldAnimationName = nom + "_" + old_etat;
+        string animationName = etat;
+        string oldAnimationName = old_etat;
 
 
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);

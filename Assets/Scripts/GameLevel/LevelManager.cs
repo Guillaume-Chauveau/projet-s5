@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using System;
+using System.Collections.Generic;
+
+
+public class LevelManager : MonoBehaviour
+{
+    public float waveDuration = 120;
+
+    public State currentState;
+    public List<LevelData> datas;
+    public int mapWidth = 100;
+    public int mapHeight = 100;
+
+    private Player player;
+
+    public static LevelManager Instance;
+
+    void Awake()
+    {
+
+        // Empêche les duplicatas au changement de scène
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        if (balise == null)
+        {
+            Destroy(gameObject);
+        }
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        if (Instance == null)
+        {
+            player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }    
+
+
+    public void Start()
+    {
+        WavePhase s = new WavePhase(datas[0]);
+        s.waveDuration = waveDuration;
+        currentState = s;
+        currentState.Enter();
+    }
+
+    public void ChangeState(State newState)
+    {
+        if (currentState != null)
+            currentState.Exit();
+
+        currentState = newState;
+
+        if (currentState != null)
+            currentState.Enter();
+    }
+
+    public void Update()
+    {
+        if (currentState != null)
+            currentState.Update();
+    }
+
+}

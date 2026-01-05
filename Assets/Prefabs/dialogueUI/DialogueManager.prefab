@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4245772844720260797
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2644909500828466805}
+  - component: {fileID: 2433634452378239944}
+  m_Layer: 0
+  m_Name: DialogueManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2644909500828466805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4245772844720260797}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.90537, y: 0.04259, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2433634452378239944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4245772844720260797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddb6f3ac7078c774b9f295974beed4c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  nameShop: {fileID: 0}
+  salemanText: {fileID: 0}
+  nameNPC: {fileID: 0}
+  NPCText: {fileID: 0}
+  sellButtonPrefab: {fileID: 1097024424585663682, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
+  sellButtonParent: {fileID: 0}
+  fuseButtonPrefab: {fileID: 0}
+  fuseButtonParent: {fileID: 0}
+  animatorShop: {fileID: 0}
+  animatorDialogue: {fileID: 0}
+  animatorForgue: {fileID: 0}

@@ -3,15 +3,19 @@ using UnityEngine;
 public class Player : Entity
 {
 
+    public static Player Instance;
+
     public Transform tr;
     public Rigidbody2D rb;
     public ParticleSystem ps;
     public Animator animator;
     public SpriteRenderer sprite;
+    public StaminaBar staminaBar;
 
     public float lastDash = 0;
     public float dashCoolDown = 0.25f;
 
+    public PlayerSaveData saveData;
 
     [Header("Expérience")]
     public int expActuel;
@@ -22,10 +26,44 @@ public class Player : Entity
     public KeyCode fusionKey = KeyCode.F;
     public GameObject ak47Prefab; 
 
+    public bool invincibility = false;
+
+
+    void Awake()
+    {
+
+        // Empêche les duplicatas au changement de scène
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseStart");
+        GameObject balise3 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null && balise3 == null)
+        {
+            Instance = null;
+            Destroy(gameObject);
+        }
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        if (balise2 != null)
+        {
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        
+    }    
 
     public void Start()
     {
         base.Start();
+
+        loadSave();
+
         tr = transform;
         rb = GetComponent<Rigidbody2D>();
         ps = GetComponent<ParticleSystem>();
@@ -34,21 +72,57 @@ public class Player : Entity
 
         stateMachine = new PlayerStateMachine(this);
 
-        expActuel = 0;
-        expMax = 60;
-        niveauActuel = 1;
 
-        GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        PlayerHealth ph = GetComponent<PlayerHealth>();
+        if (ph != null)
+        {
+            ph.healthBar.SetMaxHealth(pv_max);
+        }
+        if (staminaBar != null)
+        {
+            staminaBar.SetMaxStamina(stamina_max);
+        }
+
+        // Weapon Selection Logic
+        if (GameSession.Instance != null)
+        {
+            if (GameSession.Instance.selectedWeapon != null)
+            {
+                Debug.Log($"[Player] Spawning weapon: {GameSession.Instance.selectedWeapon.weaponName}");
+                GameObject weaponPrefab = GameSession.Instance.selectedWeapon.weaponPrefab;
+                if (weaponPrefab != null)
+                {
+                    GameObject weaponInstance = Instantiate(weaponPrefab, transform);
+                    weaponInstance.transform.localPosition = Vector3.zero;
+                    weaponInstance.transform.localScale = GameSession.Instance.selectedWeapon.spawnScale;
+                }
+                else
+                {
+                    Debug.LogError("[Player] Selected weapon prefab is NULL!");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("[Player] No weapon selected in GameSession.");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("[Player] GameSession Instance is NULL.");
+        }
     }
 
     public override void dealDammage(int dammage)
     {
-        base.dealDammage(dammage);
-        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        if (!invincibility){
+            base.dealDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
     }
 
     public override void death()
     {
+
         // retire les effet a la mort
         if (effetManager != null)
         {
@@ -56,12 +130,29 @@ public class Player : Entity
         }
 
         GameOverManager.instance.OnPlayerDeath();
+        loadSave();
+        
     }
 
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseStart");
+        GameObject balise3 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null && balise3 == null)
+        {
+            Instance = null;
+            Destroy(gameObject);
+        }
+
+
         base.Update();
+
+        if (staminaBar != null)
+        {
+            staminaBar.SetStamina(stamina);
+        }
         // Vérifie si le joueur appuie sur la touche de fusion
         if (Input.GetKeyDown(fusionKey))
         {
@@ -120,6 +211,7 @@ public class Player : Entity
         }
         
     }
+
     private void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {
             niveauActuel += 1;
@@ -131,20 +223,28 @@ public class Player : Entity
     }
 
     private void OnTriggerEnter2D(Collider2D collider) {
-        if (collider.GetComponent<ExpPetit>() != null) {
-            recupExp(10);
-            Destroy(collider.gameObject);
-        }
+        if (collider.GetComponent<LootItem>() != null){
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
+                recupExp(10);
+                Destroy(collider.gameObject);
+            }   
 
-        if (collider.GetComponent<ExpMoyen>() != null) {
-            recupExp(20);
-            Destroy(collider.gameObject);
-        }
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
+                recupExp(20);
+                Destroy(collider.gameObject);
+            }
 
-        if (collider.GetComponent<ExpGros>() != null) {
-            recupExp(30);
-            Destroy(collider.gameObject);
+            if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
+                recupExp(30);
+                Destroy(collider.gameObject);
+            }
+
+            if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
+                Destroy(collider.gameObject);
+            }
+
         }
+        
 
         if (collider.GetComponent<Pickable>() != null) {
             
@@ -163,4 +263,81 @@ public class Player : Entity
             Destroy(collider.gameObject);
         }
     }
+
+    private void OnDestroy()
+    {
+        save();
+        return;
+    }
+
+    public void save()
+    {
+        if(saveData != null)
+        {
+            saveData.pv = pv;
+            saveData.pv_max = pv_max;
+            saveData.pc = pc;
+            saveData.pc_max = pc_max;
+            saveData.speed = speed;
+            saveData.def = def;
+            saveData.luck = luck;
+            saveData.stamina = stamina;
+            saveData.stamina_max = stamina_max; 
+
+            saveData.expActuel = expActuel;
+            saveData.expMax = expMax;
+            saveData.niveauActuel = niveauActuel;
+        }
+
+    }
+
+    public void loadSave()
+    {
+        if(saveData != null)
+        {
+            pv = saveData.pv;
+            pv_max = saveData.pv_max;
+            pc = saveData.pc;
+            pc_max = saveData.pc_max;
+            speed = saveData.speed;
+            def = saveData.def;
+            luck = saveData.luck;
+            stamina = saveData.stamina;
+            stamina_max = saveData.stamina_max;
+
+            expActuel = saveData.expActuel;
+            expMax = saveData.expMax;
+            niveauActuel = saveData.niveauActuel;
+
+        }
+
+    }
+
+    public void resetSave()
+    {
+        if(saveData != null)
+        {
+            saveData.pv = data.pv_max;
+            saveData.pv_max = data.pv_max;
+            saveData.pc = data.pc_max;
+            saveData.pc_max = data.pc_max;
+            saveData.speed = data.speed;
+            saveData.def = data.def;
+            saveData.luck = data.luck;
+            saveData.stamina = data.stamina_max;
+            saveData.stamina_max = data.stamina_max; 
+
+            saveData.expActuel = 0;
+            saveData.expMax = 60;
+            saveData.niveauActuel = 1;
+        }
+
+    }
+
+    public void resetPosition()
+    {
+        tr.position = Vector3.zero;
+    }
+
+
 }

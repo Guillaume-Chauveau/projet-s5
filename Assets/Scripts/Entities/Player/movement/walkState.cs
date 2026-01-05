@@ -12,7 +12,7 @@ public class walkState : PlayerState
     public walkState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
-        Debug.Log("Le joueur entre dans l'état walk.");
+        //Debug.Log("Le joueur entre dans l'état walk.");
         player.animator.Play("Player_walk_right_down");
     }
    
@@ -46,7 +46,7 @@ public class walkState : PlayerState
 
     public override void Exit()
     {
-        Debug.Log("Le joueur quitte l'état walk.");
+        //Debug.Log("Le joueur quitte l'état walk.");
     }
 
     public void animate_dirrection()

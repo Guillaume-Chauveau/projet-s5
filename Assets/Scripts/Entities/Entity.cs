@@ -81,6 +81,7 @@ public abstract class Entity : MonoBehaviour
         {
             effetManager.RemoveAllEffects();
         }
+        Destroy(gameObject);
     }
 
     public void stamRegen(float quantity)

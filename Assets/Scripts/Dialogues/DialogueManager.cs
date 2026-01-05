@@ -73,7 +73,7 @@ public class DialogueManager : MonoBehaviour
             nameShop.text = dialogue.name; 
             UpdateItemsToSell(itemsToSell);
         }
-        if (isABS){
+        else if (isABS){
             animatorForgue.SetBool("isOpen", true);
             UpdateWeaponToFuse(weaponToFuse);
         }

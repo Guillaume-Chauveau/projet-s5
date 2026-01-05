@@ -15,6 +15,54 @@
     {
         "inputs": ["Bow", "WeaponPivotLivreGlace"],
         "result": "BowIce"
+    },
+    {
+      "inputs": ["BowFire", "FireballShooter"],
+      "result": "BowFirePoison"
+    },
+    {
+      "inputs": ["BowPoison", "VaguePoisonShooter"],
+      "result": "BowFirePoison"
+    },
+    {
+        "inputs": ["Bow", "FireballShooter"],
+        "result": "BowFirePoisonIce"
+    },
+    {
+        "inputs": ["Bow", "VaguePoisonShooter"],
+        "result": "BowPoisonIce"
+    },
+    {
+        "inputs": ["Bow", "WeaponPivotLivreGlace"],
+        "result": "BowPoisonFireEclair"
+    },
+    {
+      "inputs": ["Bow", "EclairShooter"],
+      "result": "BowIceFireEclair"
+    },
+    {
+        "inputs": ["Bow", "FireballShooter"],
+        "result": "BowIceFirePoisonEclair"
+    },
+    {
+        "inputs": ["Bow", "VaguePoisonShooter"],
+        "result": "BowPoisonIceEclair"
+    },
+    {
+        "inputs": ["Bow", "WeaponPivotLivreGlace"],
+        "result": "BowPoisonEclair"
+    },
+    {
+      "inputs": ["Bow", "EclairShooter"],
+      "result": "BowFireIce"
+    },
+    {
+        "inputs": ["Bow", "FireballShooter"],
+        "result": "BowFireEclair"
+    },
+    {
+        "inputs": ["Bow", "VaguePoisonShooter"],
+        "result": "BowEclairIce"
     }
   ]
 }

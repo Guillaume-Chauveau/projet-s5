@@ -8,6 +8,7 @@ public class DistanceWeapon : Weapon
     public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
     public int effectStacks = 1;
     public int nbRebonds;
+    public Boolean useBulletDistance;
     public int bulletDistance;
 
 
@@ -99,7 +100,9 @@ public class DistanceWeapon : Weapon
                 bulletScript.effectStacks = effectStacks;
             }
             bulletScript.rebondsRestants = nbRebonds;
+            bulletScript.useBulletDistance = useBulletDistance;
             bulletScript.bulletDistance = bulletDistance;
+            
         }
         else
         {

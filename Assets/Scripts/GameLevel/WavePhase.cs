@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class WavePhase : State
+public class WavePhase : Phase
 {
-    public string nScene = "marchant";
+    public string nScene = "level";
 
     public float startingTimeWave = 0;
     public float waveDuration = 0;
@@ -16,13 +16,23 @@ public class WavePhase : State
     
     private LevelData data;
 
+    private LevelManager manger;
 
 
-    public WavePhase(LevelData data){
+
+    public WavePhase(LevelData data, LevelManager manger){
         this.data = data;
+        this.manger = manger;
     }
 
     public override void Enter() { 
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null)
+        {
+            Player joueur = playerGO.GetComponent<Player>();
+            joueur.resetPosition();
+        }
+        SceneManager.LoadScene(nScene);
         startingTimeWave = Time.time;
     }
    
@@ -42,13 +52,8 @@ public class WavePhase : State
         }
         if(startingTimeWave + waveDuration < Time.time)
         {
-            GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
-            if (playerGO != null)
-            {
-                Player joueur = playerGO.GetComponent<Player>();
-                joueur.resetPosition();
-            }
-            SceneManager.LoadScene(nScene);
+            ShopPhase nPhase = new ShopPhase(manger);
+            manger.ChangeState(nPhase);
         }
     }
 

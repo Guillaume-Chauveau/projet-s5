@@ -50,6 +50,8 @@ public class WavePhase : Phase
             }
     
         }
+
+        
         if(startingTimeWave + waveDuration < Time.time)
         {
             ShopPhase nPhase = new ShopPhase(manger);

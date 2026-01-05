@@ -8,7 +8,7 @@ public class LevelManager : MonoBehaviour
 {
     public float waveDuration = 120;
 
-    private Phase currentState;
+    public Phase currentState;
     public List<LevelData> datas;
     public int mapWidth = 100;
     public int mapHeight = 100;
@@ -70,7 +70,28 @@ public class LevelManager : MonoBehaviour
         if (currentState != null)
             currentState.Update();
         else
-            Debug.Log("currentState");
+            Debug.Log("pas de Phase");
+    }
+
+    public void StartWave()
+    {
+        if (numPhase >= datas.Count)
+        {
+            Debug.Log("Plus de phases.");
+            Debug.Log(datas.Count);
+            Debug.Log(numPhase);
+            return;
+        }
+
+        WavePhase wave = new WavePhase(datas[numPhase], this);
+        wave.waveDuration = waveDuration;
+        ChangeState(wave);
+    }
+
+    public void GoToNextWave()
+    {
+        numPhase++;
+        StartWave();
     }
 
 }

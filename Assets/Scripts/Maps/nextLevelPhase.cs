@@ -9,13 +9,12 @@ public class nextPhase : MonoBehaviour
 
     public void Start()
     {
-        phase = new WavePhase(manger.datas[manger.numPhase-1] ,manger);
-        phase.waveDuration = 120;
+        manger = LevelManager.Instance;
     }
 
     void OnTriggerEnter2D(Collider2D collision){
         if(collision.CompareTag("Player")){
-            manger.ChangeState(phase);
+            manger.GoToNextWave();
         }
     }
 

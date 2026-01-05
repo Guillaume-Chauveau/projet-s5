@@ -1010,13 +1010,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 907942206745455630, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: pv
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: speed
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 155932381}
     - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: pv_max
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: arenaMax.x
+      value: 11.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: arenaMax.y
+      value: 8.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: arenaMin.x
+      value: -24.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
+      propertyPath: arenaMin.y
+      value: -7.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 3858600562359744984, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
       propertyPath: timeBetweenAttacks
-      value: 2.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5717362536602640970, guid: f81b51b97995cd44e95f0e9b8762dcac, type: 3}
       propertyPath: m_Name

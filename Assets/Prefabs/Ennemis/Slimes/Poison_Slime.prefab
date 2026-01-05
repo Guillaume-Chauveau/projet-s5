@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8244787369559268838}
   - component: {fileID: 2593376891003693053}
   - component: {fileID: 7839580727719113584}
+  - component: {fileID: 4647560984796341271}
   m_Layer: 0
   m_Name: Poison_Slime
   m_TagString: Untagged
@@ -198,3 +199,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &4647560984796341271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4021066663647836475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
+  effectPrefab: {fileID: -8284246200559094495, guid: f2663fff10379f141aba1a0f6b44ab07, type: 3}
+  stacks: 1

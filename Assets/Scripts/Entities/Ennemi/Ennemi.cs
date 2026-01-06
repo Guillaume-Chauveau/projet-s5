@@ -50,10 +50,17 @@ public class Ennemi : Entity
 
         RefreshRuntimeStats();
 
-     
-        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
-        if (joueur == null)
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null)
+        {
+            joueur = playerGO.GetComponent<Player>();
+            if (joueur == null)
+                Debug.LogError("Le GameObject Player existe mais n'a pas de composant Player !");
+        }
+        else
+        {
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
+        }
         agent = GetComponent<AIAgent>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
@@ -68,6 +75,7 @@ public class Ennemi : Entity
 
     public void Update()
     {
+        //joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (etatActuel != null)
             etatActuel.Update();
     }

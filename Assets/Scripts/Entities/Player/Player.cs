@@ -3,6 +3,8 @@ using UnityEngine;
 public class Player : Entity
 {
 
+    public static Player Instance;
+
     public Transform tr;
     public Rigidbody2D rb;
     public ParticleSystem ps;
@@ -19,11 +21,44 @@ public class Player : Entity
     public int expActuel;
     public int expMax;
     public int niveauActuel;
+    
+    private PlayerExperience playerExperience;
 
     [Header("Fusion d'armes")]
     public KeyCode fusionKey = KeyCode.F;
     public GameObject ak47Prefab; 
 
+    public bool invincibility = false;
+
+
+    void Awake()
+    {
+
+        // Empêche les duplicatas au changement de scène
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseStart");
+        GameObject balise3 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null && balise3 == null)
+        {
+            Instance = null;
+            Destroy(gameObject);
+        }
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        if (balise2 != null)
+        {
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        
+    }    
 
     public void Start()
     {
@@ -37,10 +72,16 @@ public class Player : Entity
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
 
+        playerExperience = GetComponent<PlayerExperience>();
+
         stateMachine = new PlayerStateMachine(this);
 
 
-        GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        PlayerHealth ph = GetComponent<PlayerHealth>();
+        if (ph != null)
+        {
+            ph.healthBar.SetMaxHealth(pv_max);
+        }
         if (staminaBar != null)
         {
             staminaBar.SetMaxStamina(stamina_max);
@@ -77,8 +118,10 @@ public class Player : Entity
 
     public override void dealDammage(int dammage)
     {
-        base.dealDammage(dammage);
-        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        if (!invincibility){
+            base.dealDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
     }
 
     public override void death()
@@ -92,11 +135,20 @@ public class Player : Entity
 
         GameOverManager.instance.OnPlayerDeath();
         loadSave();
+        
     }
 
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseStart");
+        GameObject balise3 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null && balise3 == null)
+        {
+            Instance = null;
+            Destroy(gameObject);
+        }
 
 
         base.Update();
@@ -177,17 +229,20 @@ public class Player : Entity
     private void OnTriggerEnter2D(Collider2D collider) {
         if (collider.GetComponent<LootItem>() != null){
             if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
-                recupExp(10);
+                if (playerExperience != null) playerExperience.GainExperience(10);
+                else recupExp(10);
                 Destroy(collider.gameObject);
             }   
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
-                recupExp(20);
+                if (playerExperience != null) playerExperience.GainExperience(20);
+                else recupExp(20);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
-                recupExp(30);
+                if (playerExperience != null) playerExperience.GainExperience(30);
+                else recupExp(30);
                 Destroy(collider.gameObject);
             }
 
@@ -284,6 +339,11 @@ public class Player : Entity
             saveData.niveauActuel = 1;
         }
 
+    }
+
+    public void resetPosition()
+    {
+        tr.position = Vector3.zero;
     }
 
 

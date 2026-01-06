@@ -21,6 +21,7 @@ public class perlin : MonoBehaviour{
     public Tilemap tileMapObstacles;
     public Tilemap tileMapWater;
     public Tilemap tileMapDecorativeWater;
+    public Tilemap tileMapInvisibleWalls;
 
     public int mapWidth =100;
     public int mapHeight = 100;
@@ -159,7 +160,7 @@ public class perlin : MonoBehaviour{
     
     void GenerateWallsandDecorativeWater(){
 
-        int nb_couche_eau =10;
+        int nb_couche_eau =20;
 
         for(int i=0; i < mapWidth+(nb_couche_eau*2)-2; i++){
             for(int j = 0; j < mapHeight+(nb_couche_eau*2)-2;j++){
@@ -167,11 +168,6 @@ public class perlin : MonoBehaviour{
             }
         }
         for (int i=0;i<nb_couche_eau;i++){ //Nombre de couche d'eau sur les cotés et au dessus de la map
-           // for(int x = 0; x < mapWidth+(nb_couche_eau*2); x++){ //Ajout d'une couche d'eau en haut et en bas de la map
-            //    tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,mapCenterHeight+i-1,0),water);
-            //    tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,-mapCenterHeight-i,0),water);
-
-            //}
             for(int x = 0; x < mapWidth+(nb_couche_eau*2)-2; x++){ //Ajout d'une couche d'eau en haut et en bas de la map
                 tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau+1,mapCenterHeight+i-1,0),water);
                 tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau+1,-mapCenterHeight-i,0),water);
@@ -184,6 +180,26 @@ public class perlin : MonoBehaviour{
                 tileMapWater.SetTile(new Vector3Int(-mapCenterWidth-i,y-mapCenterHeight-1,0),water);
             }
         }
+        for(int x = 0; x < mapWidth+(nb_couche_eau*2); x++){ //Ajout de murs invisibles
+                tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,mapCenterHeight+nb_couche_eau-1,0),grass);
+                tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,-mapCenterHeight-nb_couche_eau,0),grass);
+            }
+        for(int y = 0; y < mapHeight+(nb_couche_eau*2); y++){ //Ajout de murs invisibles
+                tileMapInvisibleWalls.SetTile(new Vector3Int(mapCenterWidth+nb_couche_eau-1,y-mapCenterHeight-nb_couche_eau,0),grass);
+                tileMapInvisibleWalls.SetTile(new Vector3Int(-mapCenterWidth-nb_couche_eau,y-mapCenterHeight-nb_couche_eau,0),grass);
+            }
+
+        /*
+        for(int x = 0; x < mapWidth+(nb_couche_eau)*2-4; x++){ //Ajout d'une couche d'eau en haut et en bas de la map
+            tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth+nb_couche_eau+1,mapCenterHeight,0),grass); //en haut, y au bon endroit
+            tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth+nb_couche_eau+1,-mapCenterHeight-nb_couche_eau-2,0),grass); //en bas, y au bon endroit
+
+        }
+        for(int y = 0; y < mapHeight+nb_couche_eau+2; y++){ //Ajout d'une couche d'eau sur les cotés de la map
+            tileMapInvisibleWalls.SetTile(new Vector3Int(mapCenterWidth+nb_couche_eau+nb_couche_eau+1,y-mapCenterHeight-nb_couche_eau-1,0),grass);// à droite, x au bon endroit
+            tileMapInvisibleWalls.SetTile(new Vector3Int(-mapCenterWidth+nb_couche_eau,y-mapCenterHeight-nb_couche_eau-1,0),grass);//à gauche, x au bon endroit
+        }
+        */
 
     }
 

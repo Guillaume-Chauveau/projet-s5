@@ -71,10 +71,8 @@ public class WeaponFusion : MonoBehaviour
         foreach (var c in data.combinations)
         {
             if (c.inputs == null || c.inputs.Count < 2 || string.IsNullOrEmpty(c.result)) continue;
-            
-            // Charge le prefab depuis Assets/Prefabs/Weapon/
-            string prefabPath = "Prefabs/Weapon/WeaponFusionne/" + c.result;
-            GameObject prefab = Resources.Load<GameObject>(prefabPath);
+            // Tente de charger le prefab depuis plusieurs emplacements possibles dans Resources
+            GameObject prefab = LoadPrefabFromResources(c.result);
 
             var combo = new ArmeCombination
             {
@@ -86,9 +84,31 @@ public class WeaponFusion : MonoBehaviour
             Debug.Log($"[WeaponFusion] Combinaison enregistrée: {c.inputs[0]} + {c.inputs[1]} -> {c.result} (prefab {(prefab!=null?"chargé":"MANQUANT")})");
             if (prefab == null)
             {
-                Debug.LogWarning($"[WeaponFusion] Prefab '{c.result}' non trouvé dans Resources/Prefabs/Weapon/. La combinaison sera quand même enregistrée, mais l'arme ne pourra pas être instanciée tant que le prefab est absent.");
+                Debug.LogWarning($"[WeaponFusion] Prefab '{c.result}' introuvable dans Resources (vérifiez les chemins attendus). La combinaison est enregistrée mais l'arme ne pourra pas être instanciée tant que le prefab est absent dans un dossier Resources.");
             }
         }
+    }
+
+    private GameObject LoadPrefabFromResources(string result)
+    {
+        string[] candidates = new string[] {
+            "Prefabs/Weapon/" + result,
+            "Prefabs/Weapon/WeaponFusionne/" + result,
+            "Weapon/WeaponFusionne/" + result,
+            "Weapon/" + result,
+            result
+        };
+        foreach (var p in candidates)
+        {
+            if (string.IsNullOrEmpty(p)) continue;
+            GameObject pf = Resources.Load<GameObject>(p);
+            if (pf != null)
+            {
+                Debug.Log($"[WeaponFusion] Prefab '{result}' chargé depuis Resources/{p}");
+                return pf;
+            }
+        }
+        return null;
     }
 
     private void Update()
@@ -143,11 +163,10 @@ public class WeaponFusion : MonoBehaviour
                         GameObject prefabToUse = combo.prefab;
                         if (prefabToUse == null)
                         {
-                            string resPath = "Prefabs/Weapon/WeaponFusionne/" + combo.result;
-                            prefabToUse = Resources.Load<GameObject>(resPath);
+                            prefabToUse = LoadPrefabFromResources(combo.result);
                             if (prefabToUse == null)
                             {
-                                Debug.LogError($"[WeaponFusion] Impossible d'instancier '{combo.result}': prefab introuvable à Resources/{resPath}. Abandon de la fusion.");
+                                Debug.LogError($"[WeaponFusion] Impossible d'instancier '{combo.result}': prefab introuvable dans Resources (chemins testés). Abandon de la fusion.");
                                 return;
                             }
                         }

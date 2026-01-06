@@ -143,55 +143,57 @@ public class WeaponFusion : MonoBehaviour
                 string nameA = NormalizeName(childWeapons[i].name);
                 string nameB = NormalizeName(childWeapons[j].name);
                 Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
+                Merge(nameA, nameB);
                 
-                // Cherche dans les combinaisons si nameA et nameB correspondent aux inputs
-                foreach (var combo in combinations)
+                // Détruire les deux objets
+                GameObject objA = childWeapons[i];
+                GameObject objB = childWeapons[j];           
+                Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
+                Destroy(objA);
+                Destroy(objB);
+                Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
+            }
+        }
+    }
+
+    private void Merge(string nameA, string nameB)
+    {
+        string nameA = NormalizeName(nameA);
+        string nameB = NormalizeName(nameB);
+        Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
+        
+        // Cherche dans les combinaisons si nameA et nameB correspondent aux inputs
+        foreach (var combo in combinations)
+        {
+            if (combo.inputs.Count >= 2 &&
+                ((combo.inputs[0] == nameA && combo.inputs[1] == nameB) ||
+                    (combo.inputs[0] == nameB && combo.inputs[1] == nameA)))
+            {
+                // Combinaison trouvée
+                Debug.Log($"[WeaponFusion] Combinaison trouvée: {nameA} + {nameB} -> {combo.result}");
+
+                // Mémorise positions/parent si nécessaire
+                Vector3 spawnPos = Vector3.zero;
+                Transform parent = weaponsRoot;
+
+                // Prépare le prefab à instancier : utilise le prefab préchargé si présent,
+                GameObject prefabToUse = combo.prefab;
+                if (prefabToUse == null)
                 {
-                    if (combo.inputs.Count >= 2 &&
-                        ((combo.inputs[0] == nameA && combo.inputs[1] == nameB) ||
-                         (combo.inputs[0] == nameB && combo.inputs[1] == nameA)))
+                    prefabToUse = LoadPrefabFromResources(combo.result);
+                    if (prefabToUse == null)
                     {
-                        // Combinaison trouvée
-                        Debug.Log($"[WeaponFusion] Combinaison trouvée: {nameA} + {nameB} -> {combo.result}");
-
-                        // Mémorise positions/parent si nécessaire
-                        Vector3 spawnPos = Vector3.zero;
-                        Transform parent = weaponsRoot;
-
-                        // Prépare le prefab à instancier : utilise le prefab préchargé si présent,
-                        // sinon tente de le charger maintenant depuis Resources/Prefabs/Weapon/
-                        GameObject prefabToUse = combo.prefab;
-                        if (prefabToUse == null)
-                        {
-                            prefabToUse = LoadPrefabFromResources(combo.result);
-                            if (prefabToUse == null)
-                            {
-                                Debug.LogError($"[WeaponFusion] Impossible d'instancier '{combo.result}': prefab introuvable dans Resources (chemins testés). Abandon de la fusion.");
-                                return;
-                            }
-                        }
-
-                        // Récupère les références aux objets avant destruction
-                        GameObject objA = childWeapons[i];
-                        GameObject objB = childWeapons[j];
-
-                        // Détruire les deux objets
-                        Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
-                        Destroy(objA);
-                        Destroy(objB);
-                        Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
-
-                        Debug.Log($"[WeaponFusion] Instanciation de '{combo.result}' en cours...");
-                        GameObject newWeapon = Instantiate(prefabToUse, parent);
-                        newWeapon.transform.localPosition = spawnPos;
-                        Debug.Log($"[WeaponFusion] ✓ Nouvelle arme '{combo.result}' créée et équipée sous {parent.name}.");
+                        Debug.LogError($"[WeaponFusion] Impossible d'instancier '{combo.result}': prefab introuvable dans Resources (chemins testés). Abandon de la fusion.");
                         return;
                     }
                 }
+                Debug.Log($"[WeaponFusion] Instanciation de '{combo.result}' en cours...");
+                GameObject newWeapon = Instantiate(prefabToUse, parent);
+                newWeapon.transform.localPosition = spawnPos;
+                Debug.Log($"[WeaponFusion] ✓ Nouvelle arme '{combo.result}' créée et équipée sous {parent.name}.");
+                return;
             }
         }
-
-        Debug.Log("[WeaponFusion] Aucune combinaison valide trouvée avec les armes équipées.");
     }
 
     private string NormalizeName(string raw)

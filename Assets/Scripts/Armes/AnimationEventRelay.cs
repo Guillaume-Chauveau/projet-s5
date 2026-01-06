@@ -17,11 +17,16 @@ public class AnimationEventRelay : MonoBehaviour
         }
     }
 
+    public void MakeItVisible()
+    {
+        // Quand le cooldown de l'arme est termineé il apparaît.
+        gameObject.GetComponentInChildren<Renderer>().enabled = true;
+    }
+
     // Fonction appelée par l'Animation Event pour déclencher DoDamage()
     // Le nom de cette fonction sera utilisé dans l'Animation Window.
     public void RelayDoDamage()
     {
-        gameObject.GetComponentInChildren<Renderer>().enabled = true;
         if (meleeWeaponScript != null)
         {
             meleeWeaponScript.DoDamage();
@@ -36,6 +41,12 @@ public class AnimationEventRelay : MonoBehaviour
         {
             meleeWeaponScript.EndDamage();
         }
+        
+    }
+
+    public void MakeItInvisible()
+    {
+        // Quand l'arme a fini d'attaquer, il passe en cooldown est devient invisible.
         gameObject.GetComponentInChildren<Renderer>().enabled = false;
     }
 

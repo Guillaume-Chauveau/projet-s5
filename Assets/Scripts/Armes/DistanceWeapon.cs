@@ -8,7 +8,7 @@ public class DistanceWeapon : Weapon
     public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
     public int effectStacks = 1;
     public int nbRebonds;
-    public Boolean useBulletDistance;
+    public bool useBulletDistance;
     public int bulletDistance;
 
 

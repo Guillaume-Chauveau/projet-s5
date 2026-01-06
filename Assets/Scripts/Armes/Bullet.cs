@@ -11,7 +11,7 @@ public class Bullet : MonoBehaviour
     public int effectStacks = 1;
     public int rebondsRestants;
     public int bulletDistance;
-    public Boolean useBulletDistance;
+    public bool useBulletDistance;
     public GameObject nextCible;
     public GameObject actualCible;
     protected Vector3 startPosition;

@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 184212828383838512}
   - component: {fileID: 8367646678181224038}
   - component: {fileID: 4399627387016502203}
+  - component: {fileID: 414054567337619435}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -72,6 +73,7 @@ MonoBehaviour:
   ps: {fileID: 0}
   animator: {fileID: 0}
   sprite: {fileID: 0}
+  staminaBar: {fileID: 0}
   lastDash: 0
   dashCoolDown: 0.25
   saveData: {fileID: 11400000, guid: cefc60c36de31dd429c4c29cb5315d4f, type: 2}
@@ -5059,6 +5061,20 @@ MonoBehaviour:
   poisonParticles: {fileID: 8810446622070771179}
   freezeParticles: {fileID: 3092877175100013164}
   paralysisParticles: {fileID: 6521700670210671673}
+  uiManager: {fileID: 0}
+--- !u!114 &414054567337619435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870280368312271127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3b4d69f827c0954f9afbc95b35cf412, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponFusion
+  weaponsRoot: {fileID: 0}
 --- !u!1 &6606308994755852649
 GameObject:
   m_ObjectHideFlags: 0

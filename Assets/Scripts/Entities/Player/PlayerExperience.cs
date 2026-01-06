@@ -5,7 +5,7 @@ using TMPro;
 
 public class PlayerExperience : MonoBehaviour
 {
-    public int level;
+    public int level = 1;
     public Slider ExpSlider;
     public int currentExp;
     public int expToLevel = 20;
@@ -19,11 +19,12 @@ public class PlayerExperience : MonoBehaviour
     }
     private void Update()
     {
+        UpdateUI();
+
         if (Input.GetKeyDown(KeyCode.F1))
         {
             GainExperience(5);
         }
-        UpdateUI();
     }
 
     
@@ -43,8 +44,15 @@ public class PlayerExperience : MonoBehaviour
     }
     public void UpdateUI()
     {
-        ExpSlider.maxValue = expToLevel;
-        ExpSlider.value = currentExp;
-        currentLevelTxt.text = "Level: " + level;
+        if (ExpSlider != null)
+        {
+            ExpSlider.maxValue = expToLevel;
+            ExpSlider.value = currentExp;
+        }
+
+        if (currentLevelTxt != null)
+        {
+            currentLevelTxt.text = "Level: " + level;
+        }
     }
 }

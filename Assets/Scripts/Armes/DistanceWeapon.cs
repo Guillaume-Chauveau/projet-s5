@@ -8,6 +8,7 @@ public class DistanceWeapon : Weapon
     public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
     public int effectStacks = 1;
     public int nbRebonds;
+    public bool useBulletDistance;
     public int bulletDistance;
 
 
@@ -49,6 +50,7 @@ public class DistanceWeapon : Weapon
         updateOrientation();
         if (Time.time >= nextFireTime)
         {
+            gameObject.GetComponentInChildren<Renderer>().enabled = true;
             attack();
             nextFireTime = Time.time + cooldown;
         }
@@ -98,7 +100,9 @@ public class DistanceWeapon : Weapon
                 bulletScript.effectStacks = effectStacks;
             }
             bulletScript.rebondsRestants = nbRebonds;
+            bulletScript.useBulletDistance = useBulletDistance;
             bulletScript.bulletDistance = bulletDistance;
+            
         }
         else
         {
@@ -108,6 +112,7 @@ public class DistanceWeapon : Weapon
         {
             rb.linearVelocity = shootPoint.right * bulletSpeed;
         }
+        gameObject.GetComponentInChildren<Renderer>().enabled = false;
     }
 
     protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)

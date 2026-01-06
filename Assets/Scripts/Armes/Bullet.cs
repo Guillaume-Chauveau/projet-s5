@@ -11,6 +11,7 @@ public class Bullet : MonoBehaviour
     public int effectStacks = 1;
     public int rebondsRestants;
     public int bulletDistance;
+    public bool useBulletDistance;
     public GameObject nextCible;
     public GameObject actualCible;
     protected Vector3 startPosition;
@@ -40,7 +41,7 @@ public class Bullet : MonoBehaviour
             float angle = Mathf.Atan2(directionToCible.y, directionToCible.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         }
-        if (bulletDistance > 0 && Vector2.Distance(transform.position, startPosition) >= bulletDistance)
+        if (useBulletDistance && Vector2.Distance(transform.position, startPosition) >= bulletDistance)
         {
             Debug.Log("[BULLET] Distance maximale atteinte - projectile détruit");
             Destroy(gameObject);
@@ -154,6 +155,19 @@ public class Bullet : MonoBehaviour
     private void rebond()
     {
         // TO DO chercher l'ennemi le plus proche et envoyer l'eclair vers lui
+        if(useBulletDistance)
+        {
+            if (bulletDistance > 0)
+            {
+                bulletDistance -= (int)Vector2.Distance(startPosition, actualCible.transform.position);
+                startPosition = actualCible.transform.position;
+            }
+            if (bulletDistance <= 0)
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
         nextCible = EnnemisPlusProche();
         if (nextCible == null)
         {

@@ -13,13 +13,7 @@ MonoBehaviour:
   m_Name: LootWeaponData
   m_EditorClassIdentifier: Assembly-CSharp::LootWeaponData
   poolSpawn:
-  - entity: {fileID: 2295734410344623462, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
+  - WeaponSO: {fileID: 11400000, guid: e1008fd2895240c469cb41873f5c78b0, type: 2}
     coef: 1
-  - entity: {fileID: 1098185638465966183, guid: fbab7e6a8b31f3c4f922b97434a806e4, type: 3}
-    coef: 1
-  - entity: {fileID: 6424697926739426126, guid: 132334c81761f0a458eeb74e752975c1, type: 3}
-    coef: 1
-  - entity: {fileID: 3403194767123274179, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-    coef: 1
-  - entity: {fileID: 1665161597445399376, guid: 600d11c1ba3d9fb40b85cc6eb03ce60d, type: 3}
+  - WeaponSO: {fileID: 11400000, guid: 0b02750d58830da47969c64b4c67f1e1, type: 2}
     coef: 1

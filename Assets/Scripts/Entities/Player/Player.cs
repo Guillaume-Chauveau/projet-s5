@@ -228,7 +228,7 @@ public class Player : Entity
             expMax += expMax / 2;
 
             //temp loot systeme
-            LootWeapon();
+            //LootWeapon();
 
         } else {
             expActuel += expRecup;
@@ -352,6 +352,7 @@ public class Player : Entity
         transform.position = Vector3.zero;
     }
 
+    /*
     public void LootWeapon()
     {
         int totalWeight = 0;
@@ -375,6 +376,7 @@ public class Player : Entity
             }
         }
     }
+    */
 
     public void GiveLoot(GameObject loot)
     {

@@ -11,6 +11,6 @@ public class LootWeaponData : ScriptableObject
 [Serializable]
 public class PoolEntryWeapon
 {
-    public GameObject entity;
+    public WeaponDataSO WeaponSO;
     public int coef;
 }

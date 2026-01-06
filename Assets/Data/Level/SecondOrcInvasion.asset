@@ -10,12 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75299f2721c297d4ca7820b960845551, type: 3}
-  m_Name: LevelData
+  m_Name: SecondOrcInvasion
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   spawn_rate: 2
   poolSpawn:
-  - entity: {fileID: 1702471743805231496, guid: 2eca2dd93d574a344b9f4244730c502b, type: 3}
-    proba_spawn: 1
   - entity: {fileID: 1702471743805231496, guid: 7b3fcb56dc327f444bc82e07f847e6f6, type: 3}
     proba_spawn: 0.5
   - entity: {fileID: 1702471743805231496, guid: dd05ba07f44e1d94f97285cd1b904219, type: 3}
@@ -25,4 +23,6 @@ MonoBehaviour:
   - entity: {fileID: 1702471743805231496, guid: cea9873ebe35a3c459a6fcda53a8381b, type: 3}
     proba_spawn: 0.1
   - entity: {fileID: 1702471743805231496, guid: c224a2dd868a37247802c226454cca9d, type: 3}
+    proba_spawn: 0.1
+  - entity: {fileID: 1702471743805231496, guid: 274840d86eeadd047ae9edbf97e39f9b, type: 3}
     proba_spawn: 0.1

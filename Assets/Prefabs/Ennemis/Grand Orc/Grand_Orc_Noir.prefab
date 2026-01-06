@@ -15,11 +15,11 @@ GameObject:
   - component: {fileID: -4529529132352436466}
   - component: {fileID: 851773686120559278}
   - component: {fileID: 8923140763002849245}
-  - component: {fileID: 761065062308609775}
   - component: {fileID: 168907441247937407}
-  - component: {fileID: 7802043571576385502}
+  - component: {fileID: -2623801325117948531}
+  - component: {fileID: 8544597033490357788}
   m_Layer: 0
-  m_Name: Grand_Orc 1
+  m_Name: Grand_Orc_Noir
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87,12 +87,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -8161338336648986499, guid: 7460d83c049fb86408768dc50ffa05ed, type: 3}
+  m_Sprite: {fileID: -2887954982335115268, guid: 28e3833657899b04bbb120b929128022, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.38, y: 0.36}
+  m_Size: {x: 0.4, y: 0.41}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -108,7 +108,7 @@ Animator:
   m_GameObject: {fileID: 3870176433642345376}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 1f6aae575429add4f826675597a5588f, type: 2}
+  m_Controller: {fileID: 9100000, guid: 3ad69f4fc9155934f816c0404b1d8988, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -170,7 +170,7 @@ MonoBehaviour:
   stamina_max: 0
   statsDefinition: {fileID: 0}
   applyStatsOnStart: 0
-  data: {fileID: 11400000, guid: 7910e811e3908024bbeeba7c2f1dd926, type: 2}
+  data: {fileID: 11400000, guid: 9ee80effb6bbf384e8a50ccc0d3d13ef, type: 2}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
   degats_base: 0
@@ -223,49 +223,6 @@ MonoBehaviour:
   moveSpeed: 3
   target: {fileID: 0}
   stopDistanceThreshold: 1
---- !u!114 &761065062308609775
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3870176433642345376}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ddea7b5230073948a3b1f2dc86acc64, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ennemi
-  pv: 0
-  pv_max: 0
-  pc: 0
-  pc_max: 0
-  speed: 5
-  def: 0
-  luck: 0
-  stamina: 0
-  stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
-  data: {fileID: 11400000, guid: 7910e811e3908024bbeeba7c2f1dd926, type: 2}
-  direction: {x: 0, y: 0}
-  effetManager: {fileID: 0}
-  degats_base: 0
-  porteeAttaque_base: 0
-  porteeFuite_base: 0
-  delaiAttaque_base: 0
-  degats: 0
-  porteeAttaque: 0
-  porteeFuite: 0
-  delaiAttaque: 0
-  distanceDetection: 0
-  nom: 
-  bulletPrefab: {fileID: 0}
-  enemyStatsDefinition: {fileID: 0}
-  applyEnemyStatsOnStart: 0
-  joueur: {fileID: 0}
-  tempsDerniereAttaque: 0
-  agent: {fileID: 0}
-  healthBar: {fileID: 2164600794818292909, guid: ee0b1df7f01696545b323afa659a982b, type: 3}
 --- !u!114 &168907441247937407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,8 +251,50 @@ MonoBehaviour:
   tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   graphMask:
     value: -1
---- !u!70 &7802043571576385502
-CapsuleCollider2D:
+--- !u!114 &-2623801325117948531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870176433642345376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6eb1402c17e84a9282a7f0f62eb584f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AstarPathfindingProject::Pathfinding.AIPath
+  version: 5
+  radius: 0.5
+  height: 2
+  canMove: 1
+  maxSpeed: 1
+  gravity: {x: 0, y: 0, z: 0}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  centerOffsetCompatibility: NaN
+  repathRateCompatibility: NaN
+  canSearchCompability: 0
+  orientation: 1
+  enableRotation: 0
+  autoRepath:
+    mode: 2
+    interval: 0.5
+    sensitivity: 10
+    maximumInterval: 2
+    visualizeSensitivity: 0
+  targetCompatibility: {fileID: 0}
+  maxAcceleration: -2.5
+  rotationSpeed: 360
+  slowdownDistance: 0.6
+  pickNextWaypointDist: 2
+  endReachedDistance: 0.2
+  alwaysDrawGizmos: 0
+  slowWhenNotFacingTarget: 1
+  whenCloseToDestination: 0
+  constrainInsideGraph: 1
+--- !u!60 &8544597033490357788
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -324,10 +323,32 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.038695954, y: 0}
-  m_Size: {x: 0.26260817, y: 0.34000003}
-  m_Direction: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.4, y: 0.41}
+    newSize: {x: 0.4, y: 0.41}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.06, y: 0.17999999}
+      - {x: 0, y: 0.17999999}
+      - {x: -0.08, y: 0.14}
+      - {x: -0.099999994, y: 0.08}
+      - {x: -0.11, y: 0}
+      - {x: -0.19, y: -0.099999994}
+      - {x: -0.19, y: -0.14}
+      - {x: -0.17999999, y: -0.14999999}
+      - {x: 0.13, y: -0.14999999}
+      - {x: 0.19, y: -0.07}
+      - {x: 0.19, y: 0.06}
+      - {x: 0.17, y: 0.12}
+  m_UseDelaunayMesh: 0

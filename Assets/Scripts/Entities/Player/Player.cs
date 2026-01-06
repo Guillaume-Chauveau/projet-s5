@@ -349,7 +349,7 @@ public class Player : Entity
 
     public void resetPosition()
     {
-        tr.position = Vector3.zero;
+        transform.position = Vector3.zero;
     }
 
     public void LootWeapon()

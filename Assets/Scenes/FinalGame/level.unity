@@ -155,12 +155,28 @@ PrefabInstance:
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 5999158803787406726, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999158803787406726, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999158803787406726, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999158803787406726, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5999158803787406726, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -114
       objectReference: {fileID: 0}
     - target: {fileID: 5999158803787406726, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -42
       objectReference: {fileID: 0}
     - target: {fileID: 6708094771821746501, guid: 799052a51a07e50458e9a0c63b28ebf3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -412,6 +428,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+--- !u!1 &1664813590
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1664813591}
+  m_Layer: 0
+  m_Name: Balise
+  m_TagString: BaliseLevel
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1664813591
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664813590}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.31929, y: 7.79148, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1812699883
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -501,3 +548,4 @@ SceneRoots:
   - {fileID: 1812699883}
   - {fileID: 819271407}
   - {fileID: 328052969}
+  - {fileID: 1664813591}

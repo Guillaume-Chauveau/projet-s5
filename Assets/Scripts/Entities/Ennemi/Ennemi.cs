@@ -160,7 +160,7 @@ public class Ennemi : Entity
 
     public void death()
     {
-        Debug.Log("mort");
+        Debug.Log("death");
         GetComponent<LootBag>().InstantiateLoot(transform.position);
         Destroy(gameObject);
     }

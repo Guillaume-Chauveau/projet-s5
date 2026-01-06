@@ -71,6 +71,13 @@ public class LevelManager : MonoBehaviour
             currentState.Update();
         else
             Debug.Log("pas de Phase");
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null)
+        {
+            Destroy(gameObject);
+        }
     }
 
     public void StartWave()

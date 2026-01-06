@@ -22,6 +22,7 @@ public class DistanceWeapon : Weapon
     protected float angle;
     protected Vector2 direction;
     protected float nextFireTime;
+    protected Renderer renderer;
 
     void Start()
     {
@@ -33,6 +34,11 @@ public class DistanceWeapon : Weapon
         mainCamera = Camera.main;
         nextFireTime = 0;
         animator = GetComponent<Animator>();
+        renderer = GetComponentInChildren<Renderer>();
+        if (renderer != null)
+        {
+            renderer.enabled = false;
+        }
     }
 
     /*public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
@@ -50,7 +56,10 @@ public class DistanceWeapon : Weapon
         updateOrientation();
         if (Time.time >= nextFireTime)
         {
-            gameObject.GetComponentInChildren<Renderer>().enabled = true;
+            if (renderer != null)
+            {
+                renderer.enabled = true;
+            }
             attack();
             nextFireTime = Time.time + cooldown;
         }
@@ -112,7 +121,10 @@ public class DistanceWeapon : Weapon
         {
             rb.linearVelocity = shootPoint.right * bulletSpeed;
         }
-        gameObject.GetComponentInChildren<Renderer>().enabled = false;
+        if (renderer != null)
+        {
+            renderer.enabled = false;
+        }
     }
 
     protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)

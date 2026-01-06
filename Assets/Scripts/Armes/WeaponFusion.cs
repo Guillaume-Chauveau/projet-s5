@@ -4,6 +4,15 @@ using UnityEngine;
 
 // Utilise la définition `ArmeCombinationData` déjà présente dans le projet
 
+// Structure pour stocker une combinaison d'armes avec ses inputs et son résultat
+[System.Serializable]
+public class ArmeCombination
+{
+    public List<string> inputs;
+    public string result;
+    public GameObject prefab;
+}
+
 // Gestion simple de la fusion d'armes :
 // - Charge les JSON `armeDistance_combinaisons.json` et `armeMelee_combinaisons.json` depuis Resources
 // - Sur appui de la touche K, cherche si les deux armes d'une combinaison sont présentes
@@ -13,10 +22,8 @@ public class WeaponFusion : MonoBehaviour
     // Racine sous laquelle se trouvent les armes du joueur (par défaut l'objet courant)
     public Transform weaponsRoot;
 
-    // Dictionnaire clé = paire d'armes triées concaténées, valeur = prefab résultant (chargé à l'Awake)
-    private Dictionary<string, GameObject> comboMap = new Dictionary<string, GameObject>();
-    // Cache les noms des combinaisons pour les logs
-    private Dictionary<string, string> comboNames = new Dictionary<string, string>();
+    // Liste des combinaisons chargées depuis les JSON
+    public List<ArmeCombination> combinations = new List<ArmeCombination>();
 
     private void Awake()
     {
@@ -64,31 +71,24 @@ public class WeaponFusion : MonoBehaviour
         foreach (var c in data.combinations)
         {
             if (c.inputs == null || c.inputs.Count < 2 || string.IsNullOrEmpty(c.result)) continue;
-            string key = KeyForPair(c.inputs[0], c.inputs[1]);
-            if (!comboMap.ContainsKey(key))
+            
+            // Charge le prefab depuis Assets/Prefabs/Weapon/
+            string prefabPath = "Prefabs/Weapon/WeaponFusionne/" + c.result;
+            GameObject prefab = Resources.Load<GameObject>(prefabPath);
+
+            var combo = new ArmeCombination
             {
-                // Charge le prefab depuis Assets/Prefabs/Weapon/
-                string prefabPath = "Prefabs/Weapon/" + c.result;
-                GameObject prefab = Resources.Load<GameObject>(prefabPath);
-                if (prefab != null)
-                {
-                    comboMap.Add(key, prefab);
-                    comboNames.Add(key, c.result);
-                    Debug.Log($"[WeaponFusion] Combinaison chargée: {c.inputs[0]} + {c.inputs[1]} -> {c.result}");
-                }
-                else
-                {
-                    Debug.LogWarning($"[WeaponFusion] Prefab '{c.result}' non trouvé dans Resources/Prefabs/Weapon/. Vérifiez que le prefab existe dans Assets/Resources/Prefabs/Weapon/");
-                }
+                inputs = new List<string>(c.inputs),
+                result = c.result,
+                prefab = prefab
+            };
+            combinations.Add(combo);
+            Debug.Log($"[WeaponFusion] Combinaison enregistrée: {c.inputs[0]} + {c.inputs[1]} -> {c.result} (prefab {(prefab!=null?"chargé":"MANQUANT")})");
+            if (prefab == null)
+            {
+                Debug.LogWarning($"[WeaponFusion] Prefab '{c.result}' non trouvé dans Resources/Prefabs/Weapon/. La combinaison sera quand même enregistrée, mais l'arme ne pourra pas être instanciée tant que le prefab est absent.");
             }
         }
-    }
-
-    private string KeyForPair(string a, string b)
-    {
-        // clé indépendante de l'ordre
-        if (string.CompareOrdinal(a, b) <= 0) return a + "|" + b;
-        return b + "|" + a;
     }
 
     private void Update()
@@ -110,9 +110,11 @@ public class WeaponFusion : MonoBehaviour
             if (child.activeInHierarchy)
                 childWeapons.Add(child);
         }
-
+        for (int i=0; i<childWeapons.Count;i++){
+            Debug.Log($"[WeaponFusion] {childWeapons[i].name}.");
+        }
         Debug.Log($"[WeaponFusion] {childWeapons.Count} arme(s) équipée(s) détectée(s).");
-
+        Debug.Log($"[WeaponFusion] {combinations.Count} combinaison(s) chargée(s).");
         // Pour chaque paire d'armes équipées, vérifie si une combinaison existe
         for (int i = 0; i < childWeapons.Count; i++)
         {
@@ -120,28 +122,52 @@ public class WeaponFusion : MonoBehaviour
             {
                 string nameA = NormalizeName(childWeapons[i].name);
                 string nameB = NormalizeName(childWeapons[j].name);
-                string key = KeyForPair(nameA, nameB);
-                if (comboMap.TryGetValue(key, out GameObject resultPrefab))
+                Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
+                
+                // Cherche dans les combinaisons si nameA et nameB correspondent aux inputs
+                foreach (var combo in combinations)
                 {
-                    // On a une combinaison trouvée
-                    string resultName = comboNames[key];
-                    Debug.Log($"[WeaponFusion] Combinaison trouvée: {nameA} + {nameB} -> {resultName}");
+                    if (combo.inputs.Count >= 2 &&
+                        ((combo.inputs[0] == nameA && combo.inputs[1] == nameB) ||
+                         (combo.inputs[0] == nameB && combo.inputs[1] == nameA)))
+                    {
+                        // Combinaison trouvée
+                        Debug.Log($"[WeaponFusion] Combinaison trouvée: {nameA} + {nameB} -> {combo.result}");
 
-                    // Mémorise positions/parent si nécessaire
-                    Vector3 spawnPos = Vector3.zero;
-                    Transform parent = weaponsRoot;
+                        // Mémorise positions/parent si nécessaire
+                        Vector3 spawnPos = Vector3.zero;
+                        Transform parent = weaponsRoot;
 
-                    // Détruire les deux objets
-                    Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
-                    Destroy(childWeapons[i]);
-                    Destroy(childWeapons[j]);
-                    Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
+                        // Prépare le prefab à instancier : utilise le prefab préchargé si présent,
+                        // sinon tente de le charger maintenant depuis Resources/Prefabs/Weapon/
+                        GameObject prefabToUse = combo.prefab;
+                        if (prefabToUse == null)
+                        {
+                            string resPath = "Prefabs/Weapon/WeaponFusionne/" + combo.result;
+                            prefabToUse = Resources.Load<GameObject>(resPath);
+                            if (prefabToUse == null)
+                            {
+                                Debug.LogError($"[WeaponFusion] Impossible d'instancier '{combo.result}': prefab introuvable à Resources/{resPath}. Abandon de la fusion.");
+                                return;
+                            }
+                        }
 
-                    Debug.Log($"[WeaponFusion] Instanciation de '{resultName}' en cours...");
-                    GameObject newWeapon = Instantiate(resultPrefab, parent);
-                    newWeapon.transform.localPosition = spawnPos;
-                    Debug.Log($"[WeaponFusion] ✓ Nouvelle arme '{resultName}' créée et équipée sous {parent.name}.");
-                    return;
+                        // Récupère les références aux objets avant destruction
+                        GameObject objA = childWeapons[i];
+                        GameObject objB = childWeapons[j];
+
+                        // Détruire les deux objets
+                        Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
+                        Destroy(objA);
+                        Destroy(objB);
+                        Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
+
+                        Debug.Log($"[WeaponFusion] Instanciation de '{combo.result}' en cours...");
+                        GameObject newWeapon = Instantiate(prefabToUse, parent);
+                        newWeapon.transform.localPosition = spawnPos;
+                        Debug.Log($"[WeaponFusion] ✓ Nouvelle arme '{combo.result}' créée et équipée sous {parent.name}.");
+                        return;
+                    }
                 }
             }
         }

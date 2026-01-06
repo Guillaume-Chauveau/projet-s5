@@ -165,6 +165,7 @@ public class Ennemi : Entity
         Destroy(gameObject);
     }
 
+
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
     {
         base.ApplyExtendedCharacterStats(stats, overwriteExisting);
@@ -281,4 +282,6 @@ public class Ennemi : Entity
         }
     }
 #endif
+
+
 }

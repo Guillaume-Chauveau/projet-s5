@@ -82,32 +82,28 @@ public class Eclair : Bullet
     {
         // Renvoie un tableau contenant tous les objets actifs avec le tag "Enemy"
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-
-        if(enemies.Length == 0)
+        if (enemies == null || enemies.Length == 0)
         {
-            Debug.Log("Aucun ennemi trouv�.");
+            Debug.Log("Aucun ennemi trouvé.");
             return null;
         }
 
         if(enemies.Length == 0)
         {
-            return null;
+            if (enemies[0] == actualCible) return null;
+            return enemies[0];
         }
-        if(enemies[0] == actualCible && enemies.Length == 1)
-        {
-            return null;
-        }else if(enemies[0] == actualCible)
-        {
-            enemies[0] = enemies[1];
-        }
-        GameObject closestEnemy = enemies[0];
 
-        for (int i = 1; i < enemies.Length; i++)
+        GameObject closestEnemy = null;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < enemies.Length; i++)
         {
-            float currentDistance = Vector3.Distance(transform.position, closestEnemy.transform.position);
-            float newDistance = Vector3.Distance(transform.position, enemies[i].transform.position);
-            if (newDistance < currentDistance & enemies[i] != actualCible)
+            if (enemies[i] == actualCible) continue;
+            if (enemies[i] == null) continue;
+            float d = Vector3.Distance(transform.position, enemies[i].transform.position);
+            if (d < bestDistance)
             {
+                bestDistance = d;
                 closestEnemy = enemies[i];
             }
         }

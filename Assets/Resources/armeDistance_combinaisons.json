@@ -3,6 +3,10 @@
     {
       "inputs": ["Bow", "EclairShooter"],
       "result": "BowEclair"
+    },
+    {
+      "inputs": ["Bow", "FireballShooter"],
+      "result": "AK47"
     }
   ]
 }

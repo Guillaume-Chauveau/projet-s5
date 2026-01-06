@@ -43,6 +43,11 @@ public class LevelManager : MonoBehaviour
 
     public void Start()
     {
+        if (datas == null || datas.Count == 0)
+        {
+            Debug.LogWarning("LevelManager: 'datas' est vide ou null — impossible d'initialiser la WavePhase.");
+            return;
+        }
         currentState = new WavePhase(datas[0]);
     }
 

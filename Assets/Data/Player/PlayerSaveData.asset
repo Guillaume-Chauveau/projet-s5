@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4946ea570cff1834f95d393b5597a24d, type: 3}
   m_Name: PlayerSaveData
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSaveData
-  pv_max: 0
-  pc_max: 0
-  speed: 0
+  pv_max: 150
+  pc_max: 150
+  speed: 10
   def: 0
   luck: 0
-  stamina_max: 0
+  stamina_max: 100
   pv: 0
   pc: 0
   stamina: 0

@@ -119,49 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &381165194 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 519819614771853414, guid: eb82bd5f36e5fb942badc60cb08df621, type: 3}
-  m_PrefabInstance: {fileID: 819271407}
+--- !u!114 &15932866 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1607103832797396375, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+  m_PrefabInstance: {fileID: 1812699883}
   m_PrefabAsset: {fileID: 0}
---- !u!19719996 &381165198
-TilemapCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 381165194}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_MaximumTileChangeCount: 1000
-  m_ExtrusionFactor: 0
-  m_UseDelaunayMesh: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dac4635152072f049927380fa82d728f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &644911087 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3766780755743035730, guid: 98e294b811f762d418afedb83aadb741, type: 3}
@@ -265,10 +233,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelManager
       objectReference: {fileID: 0}
+    - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: numPhase
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: waveDuration
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: 'datas.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 094cbad51bfd478419747800a137e608, type: 2}
+    - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: 'datas.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 52227ef9273c5694a9a189430ef03765, type: 2}
     - target: {fileID: 7183130879441025587, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: waveDuration
       value: 60
       objectReference: {fileID: 0}
+    - target: {fileID: 7183130879441025587, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: 'datas.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 52227ef9273c5694a9a189430ef03765, type: 2}
+    - target: {fileID: 7183130879441025587, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: 'datas.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 094cbad51bfd478419747800a137e608, type: 2}
     - target: {fileID: 8733210000874522050, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.18741
@@ -337,7 +329,7 @@ PrefabInstance:
     - target: {fileID: 3822083591575749162, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: healthBar
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 15932866}
     - target: {fileID: 4870280368312271127, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_Name
       value: Player

@@ -12,7 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75299f2721c297d4ca7820b960845551, type: 3}
   m_Name: LevelData 1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  spawn_rate: 0
+  spawn_rate: 6
   poolSpawn:
-  - entity: {fileID: 0}
-    proba_each_tick: 0
+  - entity: {fileID: 1702471743805231496, guid: 7b3fcb56dc327f444bc82e07f847e6f6, type: 3}
+    proba_spawn: 1
+  - entity: {fileID: 1702471743805231496, guid: dd05ba07f44e1d94f97285cd1b904219, type: 3}
+    proba_spawn: 0.3
+  - entity: {fileID: 8416406790256896384, guid: 51d3948065caf4e49a8848674d988342, type: 3}
+    proba_spawn: 0.3

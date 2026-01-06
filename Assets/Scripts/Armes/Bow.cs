@@ -19,8 +19,10 @@ public class Bow : DistanceWeapon
     void Update()
     {
         updateOrientation();
+        
         if (Time.time >= nextFireTime)
         {
+            gameObject.GetComponentInChildren<Renderer>().enabled = true;
             nextFireTime = Time.time + cooldown;
             animator.SetTrigger("shoot");
             

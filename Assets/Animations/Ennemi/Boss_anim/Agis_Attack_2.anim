@@ -59,7 +59,7 @@ AnimationClip:
     - time: 1.5
       value: {fileID: -696076824, guid: dc3c5111c8f78ed4f915752bd809fdee, type: 3}
     - time: 1.5833334
-      value: {fileID: -1787985661, guid: 56c62ae7e6c36084a9d38ea6fe6867bf, type: 3}
+      value: {fileID: 110548280, guid: 9b7fd804b3d151741aa22b77b34d30a1, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -101,7 +101,7 @@ AnimationClip:
     - {fileID: -676265597479277157, guid: c1f1a1cc7d55f72439b17da26628695e, type: 3}
     - {fileID: -1357829274, guid: 4bfe41b792151a948a171ebe2e2cb968, type: 3}
     - {fileID: -696076824, guid: dc3c5111c8f78ed4f915752bd809fdee, type: 3}
-    - {fileID: -1787985661, guid: 56c62ae7e6c36084a9d38ea6fe6867bf, type: 3}
+    - {fileID: 110548280, guid: 9b7fd804b3d151741aa22b77b34d30a1, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -127,7 +127,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 1.5
+  - time: 1.4166666
     functionName: AE_Attack2_TriggerHeal
     data: 
     objectReferenceParameter: {fileID: 0}

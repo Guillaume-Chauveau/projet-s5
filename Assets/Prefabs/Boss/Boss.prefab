@@ -397,11 +397,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e9da51e7557754ca815fb027ff4aee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
-  pv: 1000
-  pv_max: 1000
+  pv: 500
+  pv_max: 500
   pc: 0
   pc_max: 0
-  speed: 0
+  speed: 1
   def: 0
   luck: 0
   stamina: 0
@@ -416,12 +416,20 @@ MonoBehaviour:
   separationRadius: 1.5
   separationSpeed: 2
   timeBetweenAttacks: 2
-  timeBetweenAttacksP2: 0.3
+  timeBetweenAttacksP2: 0.6
   isClone: 0
   damageMultiplier: 1.2
-  minTeleportDistance: 3
+  phase2CloneCount: 5
+  attackAnimSpeedP2: 1.8
+  minTeleportDistance: 5
   maxTeleportDistance: 15
+  teleportAnimSpeedP2: 2
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  spawnCheckRadius: 1
   projectileSpeed: 12
+  projectileSpeedP2: 30
   burstDelay: 0.25
   smallZonePrefab: {fileID: 3483239061359860200, guid: 470f49ffc7bfaaa428341a9c58b40120, type: 3}
   bigZonePrefab: {fileID: 2719037469274377496, guid: 6013bcdd4e5bb7b4495d604e4bfded27, type: 3}
@@ -431,6 +439,7 @@ MonoBehaviour:
   minionCount: 4
   arenaMin: {x: -24.1, y: -7.81}
   arenaMax: {x: 11.5, y: 8.08}
+  isDead: 0
 --- !u!114 &6023652676484994660
 MonoBehaviour:
   m_ObjectHideFlags: 0

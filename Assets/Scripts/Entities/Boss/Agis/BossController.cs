@@ -19,8 +19,9 @@ public class BossController : Entity {
     public bool isClone = false; 
     public float damageMultiplier = 1f;
 
-    [Header("Phase 2 : Transition")]
+    [Header("Phase 2 : Dynamisme")]
     public int phase2CloneCount = 3; 
+    public float attackAnimSpeedP2 = 1.3f; // Vitesse augmentée en P2
 
     [Header("Réglages Téléportation")]
     public float minTeleportDistance = 7.0f;  
@@ -33,6 +34,7 @@ public class BossController : Entity {
 
     [Header("Réglages Projectile (Attaque 4)")]
     public float projectileSpeed = 12f; 
+    public float projectileSpeedP2 = 22f; 
     public float burstDelay = 0.25f; 
 
     [Header("Prefabs")]
@@ -51,9 +53,12 @@ public class BossController : Entity {
     private bool isPhaseTwo = false; 
     private bool isInvincible = false;
     private bool isTeleporting = false; 
-    public bool isDead = false; // Public pour être lu par la transition P2
+    public bool isDead = false; 
     private bool isActionInProgress = false; 
     private bool isHidden = false; 
+
+    // Variable pour traquer le VFX de soin
+    private GameObject activeHealVFX;
 
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
@@ -121,7 +126,19 @@ public class BossController : Entity {
     }
 
     // ===================================================================================
-    // GESTION DÉGÂTS
+    // OUTIL DE NETTOYAGE VFX (NOUVEAU)
+    // ===================================================================================
+    
+    // Cette fonction est appelée partout pour être sûr que le VFX ne reste jamais
+    void ForceClearVFX() {
+        if (activeHealVFX != null) {
+            Destroy(activeHealVFX);
+            activeHealVFX = null;
+        }
+    }
+
+    // ===================================================================================
+    // GESTION DÉGÂTS & PHASE 2
     // ===================================================================================
 
     public override void dealDammage(int dammage) {
@@ -135,6 +152,7 @@ public class BossController : Entity {
         }
 
         if (!isClone && !isPhaseTwo && pv <= (pv_max * 0.5f)) {
+            ForceClearVFX(); // Nettoyage d'urgence avant transition
             StartCoroutine(EnterPhaseTwoSequence());
         }
 
@@ -148,6 +166,7 @@ public class BossController : Entity {
         isPhaseTwo = true;
         isInvincible = true; 
         isActionInProgress = true; 
+        ForceClearVFX();
 
         Debug.Log("--- PHASE 2 START : DISPARITION ---");
 
@@ -168,7 +187,6 @@ public class BossController : Entity {
         col.enabled = false;
         rb.simulated = false;
 
-        // On attend que les clones soient morts (0 PV) ou détruits
         while (activeClonesScripts.Count > 0) {
             activeClonesScripts.RemoveAll(clone => clone == null || clone.isDead);
             yield return new WaitForSeconds(0.2f); 
@@ -245,6 +263,7 @@ public class BossController : Entity {
             else tpChance = isPhaseTwo ? 0.35f : 0.25f; 
 
             if (Random.value < tpChance) {
+                ForceClearVFX(); // Sécurité avant TP
                 yield return TeleportSequence();
             }
             else 
@@ -252,11 +271,26 @@ public class BossController : Entity {
                 int attackChoice = isClone ? Random.Range(0, 3) : Random.Range(0, 4);
                 if (isClone && attackChoice == 1) attackChoice = (Random.value > 0.5f) ? 0 : 2;
 
+                float currentAnimSpeed = (isPhaseTwo && !isClone) ? attackAnimSpeedP2 : 1.0f;
+
                 switch (attackChoice) {
-                    case 0: yield return PlayAnimRoutine("Agis_Attack_1"); break;
-                    case 1: yield return PlayAnimRoutine("Agis_Attack_2"); break; 
-                    case 2: yield return PlayAnimRoutine("Agis_Attack_4"); break;
-                    case 3: yield return PlayAnimRoutine("Agis_Attack_3"); break;
+                    case 0: 
+                        yield return PlayAnimRoutine("Agis_Attack_1", currentAnimSpeed); 
+                        break;
+                    
+                    case 1: 
+                        // --- CAS DU SOIN ---
+                        ForceClearVFX(); // On nettoie d'anciens vfx potentiels
+                        yield return PlayAnimRoutine("Agis_Attack_2", currentAnimSpeed);
+                        ForceClearVFX(); // On détruit IMMÉDIATEMENT après l'anim
+                        break; 
+                    
+                    case 2: 
+                        yield return PlayAnimRoutine("Agis_Attack_4", currentAnimSpeed); 
+                        break;
+                    case 3: 
+                        yield return PlayAnimRoutine("Agis_Attack_3", currentAnimSpeed); 
+                        break;
                 }
             }
         }
@@ -274,12 +308,14 @@ public class BossController : Entity {
         if(isDead || isHidden) return;
         
         if (healVFX) {
-            GameObject vfx = Instantiate(healVFX, transform.position, Quaternion.identity, transform);
-            vfx.transform.localScale = new Vector3(3f, 3f, 1f); 
-            vfx.transform.localPosition = new Vector3(0, 0, -5f);
+            // SECURITE : Si un VFX existe déjà, on le vire avant d'en créer un autre
+            ForceClearVFX(); 
 
-            // FORCE LE RENDU PAR DESSUS LE BOSS
-            Renderer[] allVfxRenderers = vfx.GetComponentsInChildren<Renderer>(true);
+            activeHealVFX = Instantiate(healVFX, transform.position, Quaternion.identity, transform);
+            activeHealVFX.transform.localScale = new Vector3(3f, 3f, 1f); 
+            activeHealVFX.transform.localPosition = new Vector3(0, 0, -5f);
+
+            Renderer[] allVfxRenderers = activeHealVFX.GetComponentsInChildren<Renderer>(true);
             int bossLayerID = spriteRenderer.sortingLayerID;
             foreach (Renderer r in allVfxRenderers) {
                 r.sortingLayerID = bossLayerID;
@@ -305,7 +341,7 @@ public class BossController : Entity {
     }
 
     // ===================================================================================
-    // LOGIQUES D'ATTAQUES
+    // LOGIQUES
     // ===================================================================================
 
     IEnumerator Logic_ShootProjectiles() {
@@ -325,7 +361,8 @@ public class BossController : Entity {
             Rigidbody2D projRb = proj.GetComponent<Rigidbody2D>();
             if (projRb && player != null) {
                 Vector2 dir = (player.position - transform.position).normalized;
-                projRb.linearVelocity = dir * projectileSpeed;
+                float currentSpeed = isPhaseTwo ? projectileSpeedP2 : projectileSpeed;
+                projRb.linearVelocity = dir * currentSpeed;
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                 proj.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
             }
@@ -355,6 +392,8 @@ public class BossController : Entity {
     }
 
     IEnumerator TeleportSequence() {
+        ForceClearVFX(); // Sécurité
+
         isTeleporting = true;
         isInvincible = true;
         if(col) col.enabled = false;
@@ -388,7 +427,7 @@ public class BossController : Entity {
 
             yield return new WaitForSeconds(adjustedDuration);
             
-            animator.speed = 1.0f;
+            animator.speed = 1.0f; 
             isActionInProgress = false;
         }
         else {
@@ -437,11 +476,11 @@ public class BossController : Entity {
     }
 
     IEnumerator DeathSequence() {
-        // IMPORTANT : Pas de StopAllCoroutines ici !
         isDead = true;
         isInvincible = true;
         isActionInProgress = true;
-        
+        ForceClearVFX(); // Nettoyage final
+
         if (col) col.enabled = false;
         if (rb) rb.simulated = false;
 
@@ -450,12 +489,23 @@ public class BossController : Entity {
         if(animator) {
             animator.speed = 1.0f; 
             animator.Play("Agis_Death");
-            float deathDuration = GetClipDuration("Agis_Death");
-            yield return new WaitForSeconds(deathDuration);
-            animator.enabled = false; 
+
+            // 1. Attente démarrage
+            yield return new WaitForSeconds(0.1f);
+
+            // 2. Durée réelle
+            AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
+            float realDuration = info.length;
+            if(realDuration < 0.1f) realDuration = 1.0f;
+
+            // 3. Attente fin
+            yield return new WaitForSeconds(realDuration);
+
+            // 4. Gel sur dernière frame
+            animator.speed = 0f; 
         }
 
-        // Fade Out correct (boucle qui s'exécute car la coroutine n'est plus tuée)
+        // 5. Fade Out
         float fadeTime = 1.0f;
         float elapsed = 0f;
         float startAlpha = (spriteRenderer != null) ? spriteRenderer.color.a : 1f;
@@ -471,7 +521,7 @@ public class BossController : Entity {
             GetComponent<LootBag>().InstantiateLoot(transform.position);
         }
         
-        Destroy(gameObject); // Retire le clone de la liste activeClones
+        Destroy(gameObject); 
     }
 
     float GetClipDuration(string clipName) {

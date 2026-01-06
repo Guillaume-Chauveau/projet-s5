@@ -20,6 +20,11 @@ public class PlayerExperience : MonoBehaviour
     private void Update()
     {
         UpdateUI();
+
+        if (Input.GetKeyDown(KeyCode.F1))
+        {
+            GainExperience(5);
+        }
     }
 
     

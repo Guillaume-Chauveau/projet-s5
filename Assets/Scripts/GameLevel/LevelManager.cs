@@ -18,6 +18,7 @@ public class LevelManager : MonoBehaviour
     public static LevelManager Instance;
 
     public int numPhase = 0;
+    public int numBoss = 0;
 
     void Awake()
     {
@@ -93,6 +94,30 @@ public class LevelManager : MonoBehaviour
         WavePhase wave = new WavePhase(datas[numPhase], this);
         wave.waveDuration = waveDuration;
         ChangeState(wave);
+    }
+
+
+    public void GoTOBossWave()
+    {
+        numBoss += 1;
+        switch (numBoss)
+        {
+            case 1:
+                // Instructions
+                BossPhase boss = new BossPhase("Boss1", this);
+                ChangeState(boss);
+                break;
+
+            case 2:
+                // Instructions
+                BossPhase boss2 = new BossPhase("Boss2", this);
+                ChangeState(boss2);
+                break;
+
+            default:
+                // Instructions si aucune valeur ne correspond
+                break;
+        }
     }
 
     public void GoToNextWave()

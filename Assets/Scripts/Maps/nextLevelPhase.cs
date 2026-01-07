@@ -14,7 +14,7 @@ public class nextPhase : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision){
         if(collision.CompareTag("Player")){
-            manger.GoToNextWave();
+            manger.GoTOBossWave();
         }
     }
 

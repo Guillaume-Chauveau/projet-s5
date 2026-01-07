@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b508c45f48b8b48892dcafd381571f, type: 3}
+  m_Name: FireBallData
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
+  weaponName: FireBall
+  description: 
+  icon: {fileID: -2855884281790096233, guid: a6902e01e5c257b449f51d209721fe7c, type: 3}
+  weaponPrefab: {fileID: 3403194767123274179, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
+  spawnScale: {x: 1, y: 1, z: 1}

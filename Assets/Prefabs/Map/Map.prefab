@@ -59,6 +59,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 79623220153558925}
     - target: {fileID: 6876543534023332888, guid: 055e2ff83f483d54796454ee515cd9d3, type: 3}
+      propertyPath: tileMapInvisibleWalls
+      value: 
+      objectReference: {fileID: 1007366215202842199}
+    - target: {fileID: 6876543534023332888, guid: 055e2ff83f483d54796454ee515cd9d3, type: 3}
       propertyPath: tileMapDecorativeWater
       value: 
       objectReference: {fileID: 4361339936477443078}
@@ -222,6 +226,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2837414349927952894, guid: 8591de982e5619243a0d8a947de2e18b, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8214213445231803688, guid: 8591de982e5619243a0d8a947de2e18b, type: 3}
       propertyPath: m_Name
       value: Grid
@@ -234,6 +242,11 @@ PrefabInstance:
 --- !u!1839735485 &79623220153558925 stripped
 Tilemap:
   m_CorrespondingSourceObject: {fileID: 9160481464579040437, guid: 8591de982e5619243a0d8a947de2e18b, type: 3}
+  m_PrefabInstance: {fileID: 9095707458468873016}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1839735485 &1007366215202842199 stripped
+Tilemap:
+  m_CorrespondingSourceObject: {fileID: 8340828697737930095, guid: 8591de982e5619243a0d8a947de2e18b, type: 3}
   m_PrefabInstance: {fileID: 9095707458468873016}
   m_PrefabAsset: {fileID: 0}
 --- !u!1839735485 &4361339936477443078 stripped

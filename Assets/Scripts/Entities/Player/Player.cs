@@ -21,6 +21,8 @@ public class Player : Entity
     public int expActuel;
     public int expMax;
     public int niveauActuel;
+    
+    private PlayerExperience playerExperience;
 
     /*
     [Header("Fusion d'armes")]
@@ -30,7 +32,7 @@ public class Player : Entity
 
     public bool invincibility = false;
 
-    public LootWeaponData lootWeapon;
+    public LevelUpGestionnaireScript UILevelUp;
 
 
     void Awake()
@@ -73,6 +75,8 @@ public class Player : Entity
         ps = GetComponent<ParticleSystem>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
+
+        playerExperience = GetComponent<PlayerExperience>();
 
         stateMachine = new PlayerStateMachine(this);
 
@@ -228,7 +232,8 @@ public class Player : Entity
             expMax += expMax / 2;
 
             //temp loot systeme
-            LootWeapon();
+            //LootWeapon();
+            UILevelUp.Activate();
 
         } else {
             expActuel += expRecup;
@@ -238,17 +243,20 @@ public class Player : Entity
     private void OnTriggerEnter2D(Collider2D collider) {
         if (collider.GetComponent<LootItem>() != null){
             if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
-                recupExp(10);
+                if (playerExperience != null) playerExperience.GainExperience(10);
+                else recupExp(10);
                 Destroy(collider.gameObject);
             }   
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
-                recupExp(20);
+                if (playerExperience != null) playerExperience.GainExperience(20);
+                else recupExp(20);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
-                recupExp(30);
+                if (playerExperience != null) playerExperience.GainExperience(30);
+                else recupExp(30);
                 Destroy(collider.gameObject);
             }
 
@@ -352,6 +360,7 @@ public class Player : Entity
         transform.position = Vector3.zero;
     }
 
+    /*
     public void LootWeapon()
     {
         int totalWeight = 0;
@@ -375,6 +384,7 @@ public class Player : Entity
             }
         }
     }
+    */
 
     public void GiveLoot(GameObject loot)
     {

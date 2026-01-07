@@ -4878,6 +4878,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: weaponPivotGourdinGlaceFeuPoison
       objectReference: {fileID: 0}
+    - target: {fileID: 4805000084025583442, guid: 9fa68ed90c1f2404c94c33d543e772e9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6161516072221030348, guid: 9fa68ed90c1f2404c94c33d543e772e9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

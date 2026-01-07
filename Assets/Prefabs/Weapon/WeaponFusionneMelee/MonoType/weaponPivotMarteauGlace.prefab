@@ -69,7 +69,6 @@ GameObject:
   - component: {fileID: 8376515404871660485}
   - component: {fileID: 6027252962691277940}
   - component: {fileID: 5400085151891967509}
-  - component: {fileID: 5254190936492928636}
   - component: {fileID: 5919971827182701109}
   - component: {fileID: 8244473809023639040}
   - component: {fileID: 7435433906641703756}
@@ -206,42 +205,6 @@ PolygonCollider2D:
       - {x: 0.58778536, y: -0.80901694}
       - {x: 0.9510565, y: 0.30901712}
   m_UseDelaunayMesh: 0
---- !u!58 &5254190936492928636
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7520504037401609430}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 5.3426175, y: 5.281031}
-  m_Radius: 10.154615
 --- !u!114 &5919971827182701109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,7 +233,7 @@ MonoBehaviour:
   damageRadius: 4
   ennemyLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
 --- !u!114 &7435433906641703756
 MonoBehaviour:
   m_ObjectHideFlags: 0

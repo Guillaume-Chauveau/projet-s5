@@ -146,7 +146,8 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 496776380425139948, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -171,11 +172,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee7e822c326aa44d8569c04c71bbe2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HammerImpact
+  damageValue: 0
   damageRadius: 3
   ennemyLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
-  damageValue: 0
+    m_Bits: 4096
 --- !u!4 &1461096831051257343 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1138252380419731305, guid: e964dd74f55c1014e83bf347221fc208, type: 3}

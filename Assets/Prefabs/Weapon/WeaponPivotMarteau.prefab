@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5946436929986456740}
   - component: {fileID: 8463311053862174730}
   m_Layer: 0
-  m_Name: WeaponPivotMarteau
+  m_Name: weaponPivotMarteau
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

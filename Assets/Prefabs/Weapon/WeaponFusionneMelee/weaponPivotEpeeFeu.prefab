@@ -344,7 +344,7 @@ GameObject:
   - component: {fileID: 753489636617184248}
   - component: {fileID: 2822530837599509032}
   m_Layer: 0
-  m_Name: WeaponPivotEpeeFeu
+  m_Name: weaponPivotEpeeFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

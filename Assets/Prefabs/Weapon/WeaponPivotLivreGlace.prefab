@@ -5013,7 +5013,7 @@ GameObject:
   - component: {fileID: 5198681361542170979}
   - component: {fileID: 689196524610542216}
   m_Layer: 0
-  m_Name: WeaponPivotLivreGlace
+  m_Name: weaponPivotLivreGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

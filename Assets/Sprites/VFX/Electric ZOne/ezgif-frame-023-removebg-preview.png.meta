@@ -1,0 +1,855 @@
+fileFormatVersion: 2
+guid: 34270792cc4aaf8479766451195c140e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9177507724106004148
+    second: ezgif-frame-023-removebg-preview_0
+  - first:
+      213: -6497835472805308446
+    second: ezgif-frame-023-removebg-preview_1
+  - first:
+      213: -7259795001008123912
+    second: ezgif-frame-023-removebg-preview_2
+  - first:
+      213: -7901537118457953658
+    second: ezgif-frame-023-removebg-preview_3
+  - first:
+      213: 641869353728572830
+    second: ezgif-frame-023-removebg-preview_4
+  - first:
+      213: -6885359762744361744
+    second: ezgif-frame-023-removebg-preview_5
+  - first:
+      213: 4986700288498522491
+    second: ezgif-frame-023-removebg-preview_6
+  - first:
+      213: -1080723082426881178
+    second: ezgif-frame-023-removebg-preview_7
+  - first:
+      213: 4190113668178989658
+    second: ezgif-frame-023-removebg-preview_8
+  - first:
+      213: 9080946926574966957
+    second: ezgif-frame-023-removebg-preview_9
+  - first:
+      213: -1347110546649192251
+    second: ezgif-frame-023-removebg-preview_10
+  - first:
+      213: 2860065934817752500
+    second: ezgif-frame-023-removebg-preview_11
+  - first:
+      213: -7868668972007681633
+    second: ezgif-frame-023-removebg-preview_12
+  - first:
+      213: 8962573761533463493
+    second: ezgif-frame-023-removebg-preview_13
+  - first:
+      213: 1509338418967143966
+    second: ezgif-frame-023-removebg-preview_14
+  - first:
+      213: 6429413731916221489
+    second: ezgif-frame-023-removebg-preview_15
+  - first:
+      213: 501222398313655866
+    second: ezgif-frame-023-removebg-preview_16
+  - first:
+      213: -6296329166311016685
+    second: ezgif-frame-023-removebg-preview_17
+  - first:
+      213: 9019640338150940565
+    second: ezgif-frame-023-removebg-preview_18
+  - first:
+      213: 179404149649632365
+    second: ezgif-frame-023-removebg-preview_19
+  - first:
+      213: 6292929556933333495
+    second: ezgif-frame-023-removebg-preview_20
+  - first:
+      213: -8322683827201409152
+    second: ezgif-frame-023-removebg-preview_21
+  - first:
+      213: 2100884960110029390
+    second: ezgif-frame-023-removebg-preview_22
+  - first:
+      213: 1017445660437718346
+    second: ezgif-frame-023-removebg-preview_23
+  - first:
+      213: -8103623963245539099
+    second: ezgif-frame-023-removebg-preview_24
+  - first:
+      213: 1179542279793439962
+    second: ezgif-frame-023-removebg-preview_25
+  - first:
+      213: 1321906938969943128
+    second: ezgif-frame-023-removebg-preview_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_0
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 137
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4902457951f2a080800000000000000
+      internalID: -9177507724106004148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_1
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 80
+        width: 82
+        height: 281
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7d182801d03d5a0800000000000000
+      internalID: -6497835472805308446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_2
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 178
+        width: 51
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff01ce19e6004b90800000000000000
+      internalID: -7259795001008123912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_3
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 177
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68200cadad9185290800000000000000
+      internalID: -7901537118457953658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_4
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 171
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9d7335c6c068e800800000000000000
+      internalID: 641869353728572830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_5
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 134
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fcbad6a6c94270a0800000000000000
+      internalID: -6885359762744361744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_6
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 154
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79da41ed71543540800000000000000
+      internalID: 4986700288498522491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_7
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 142
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b616b15108001f0800000000000000
+      internalID: -1080723082426881178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_8
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 123
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5251585e26462a30800000000000000
+      internalID: 4190113668178989658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_9
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 141
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da81da6ed11060e70800000000000000
+      internalID: 9080946926574966957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_10
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 98
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8eac9581a1e4de0800000000000000
+      internalID: -1347110546649192251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_11
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 111
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5f10f70def0b720800000000000000
+      internalID: 2860065934817752500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_12
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 103
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f91185c824fdcc290800000000000000
+      internalID: -7868668972007681633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_13
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 117
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb4071b955716c70800000000000000
+      internalID: 8962573761533463493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_14
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 80
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16e2649b4f32f410800000000000000
+      internalID: 1509338418967143966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_15
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 92
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c82e489bdd93950800000000000000
+      internalID: 6429413731916221489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_16
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 87
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e64fc9d13b4f600800000000000000
+      internalID: 501222398313655866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_17
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 75
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317b91d8bf1fe98a0800000000000000
+      internalID: -6296329166311016685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_18
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 51
+        width: 42
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f554579133c2d70800000000000000
+      internalID: 9019640338150940565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_19
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 64
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ce813af1f5d7200800000000000000
+      internalID: 179404149649632365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_20
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 47
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f15195371af45750800000000000000
+      internalID: 6292929556933333495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_21
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 58
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f75c59723ef7c80800000000000000
+      internalID: -8322683827201409152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_22
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 50
+        width: 39
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4aa1518db7d72d10800000000000000
+      internalID: 2100884960110029390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_23
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 37
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4527a00071be1e00800000000000000
+      internalID: 1017445660437718346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_24
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 47
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e01865b0f42a8f80800000000000000
+      internalID: -8103623963245539099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_25
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 43
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad474a834739e5010800000000000000
+      internalID: 1179542279793439962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_26
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 43
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c6d637b5b585210800000000000000
+      internalID: 1321906938969943128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ezgif-frame-023-removebg-preview_27
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 37
+        width: 252
+        height: 324
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a130605e65ed0004eb04f7be8763e982
+      internalID: -181916806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4ef44bdf09b48e74e81d55579e417b33
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ezgif-frame-023-removebg-preview_0: -9177507724106004148
+      ezgif-frame-023-removebg-preview_1: -6497835472805308446
+      ezgif-frame-023-removebg-preview_10: -1347110546649192251
+      ezgif-frame-023-removebg-preview_11: 2860065934817752500
+      ezgif-frame-023-removebg-preview_12: -7868668972007681633
+      ezgif-frame-023-removebg-preview_13: 8962573761533463493
+      ezgif-frame-023-removebg-preview_14: 1509338418967143966
+      ezgif-frame-023-removebg-preview_15: 6429413731916221489
+      ezgif-frame-023-removebg-preview_16: 501222398313655866
+      ezgif-frame-023-removebg-preview_17: -6296329166311016685
+      ezgif-frame-023-removebg-preview_18: 9019640338150940565
+      ezgif-frame-023-removebg-preview_19: 179404149649632365
+      ezgif-frame-023-removebg-preview_2: -7259795001008123912
+      ezgif-frame-023-removebg-preview_20: 6292929556933333495
+      ezgif-frame-023-removebg-preview_21: -8322683827201409152
+      ezgif-frame-023-removebg-preview_22: 2100884960110029390
+      ezgif-frame-023-removebg-preview_23: 1017445660437718346
+      ezgif-frame-023-removebg-preview_24: -8103623963245539099
+      ezgif-frame-023-removebg-preview_25: 1179542279793439962
+      ezgif-frame-023-removebg-preview_26: 1321906938969943128
+      ezgif-frame-023-removebg-preview_27: -181916806
+      ezgif-frame-023-removebg-preview_3: -7901537118457953658
+      ezgif-frame-023-removebg-preview_4: 641869353728572830
+      ezgif-frame-023-removebg-preview_5: -6885359762744361744
+      ezgif-frame-023-removebg-preview_6: 4986700288498522491
+      ezgif-frame-023-removebg-preview_7: -1080723082426881178
+      ezgif-frame-023-removebg-preview_8: 4190113668178989658
+      ezgif-frame-023-removebg-preview_9: 9080946926574966957
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

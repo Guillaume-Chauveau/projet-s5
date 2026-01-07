@@ -81,6 +81,12 @@ public class Player : Entity
         GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
     }
 
+    public override void heal(int healAmount)
+    {
+        base.heal(healAmount);
+        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+    }
+
     public override void death()
     {
 

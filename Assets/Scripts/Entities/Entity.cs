@@ -74,6 +74,11 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
+    public virtual void heal(int healAmount)
+    {
+        pv = Mathf.Min(pv + healAmount, pv_max);
+    }
+
     public virtual void death()
     {
         // retire les effet a la mort

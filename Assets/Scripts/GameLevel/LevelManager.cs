@@ -83,15 +83,16 @@ public class LevelManager : MonoBehaviour
 
     public void StartWave()
     {
-        if (numPhase >= datas.Count)
+        int i = numPhase - numBoss;
+        if (i >= datas.Count)
         {
             Debug.Log("Plus de phases.");
             Debug.Log(datas.Count);
-            Debug.Log(numPhase);
+            Debug.Log(i);
             return;
         }
 
-        WavePhase wave = new WavePhase(datas[numPhase], this);
+        WavePhase wave = new WavePhase(datas[i], this);
         wave.waveDuration = waveDuration;
         ChangeState(wave);
     }
@@ -123,7 +124,15 @@ public class LevelManager : MonoBehaviour
     public void GoToNextWave()
     {
         numPhase++;
-        StartWave();
+
+        if (numPhase % 2 == 0 && numPhase != 0){
+            GoTOBossWave();
+        }
+        else
+        {
+            StartWave();
+        }
+        
     }
 
 }

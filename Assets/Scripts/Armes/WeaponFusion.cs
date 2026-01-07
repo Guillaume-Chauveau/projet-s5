@@ -73,7 +73,7 @@ public class WeaponFusion : MonoBehaviour
             if (c.inputs == null || c.inputs.Count < 2 || string.IsNullOrEmpty(c.result)) continue;
             // Tente de charger le prefab depuis plusieurs emplacements possibles dans Resources
             GameObject prefab = LoadPrefabFromResources(c.result);
-
+            
             var combo = new ArmeCombination
             {
                 inputs = new List<string>(c.inputs),
@@ -158,8 +158,8 @@ public class WeaponFusion : MonoBehaviour
 
     private void Merge(string nameA, string nameB)
     {
-        string nameA = NormalizeName(nameA);
-        string nameB = NormalizeName(nameB);
+        nameA = NormalizeName(nameA);
+        nameB = NormalizeName(nameB);
         Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
         
         // Cherche dans les combinaisons si nameA et nameB correspondent aux inputs

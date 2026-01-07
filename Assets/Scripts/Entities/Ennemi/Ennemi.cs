@@ -14,6 +14,9 @@ public class Ennemi : Entity
     public float distanceDetection = 500000;
     public string nom = "";
     
+    public AudioSource monAudioSource;
+    public AudioClip sonDeMort;
+
     public GameObject bulletPrefab; 
 
     [Header("Centralized Stats")]
@@ -160,8 +163,20 @@ public class Ennemi : Entity
 
     public void death()
     {
-        GetComponent<LootBag>().InstantiateLoot(transform.position);
-        Destroy(gameObject);
+    GetComponent<LootBag>().InstantiateLoot(transform.position);
+
+    if (monAudioSource != null && sonDeMort != null)
+    {
+        monAudioSource.PlayOneShot(sonDeMort);
+    }
+
+    if (sprite != null) sprite.enabled = false;
+    if (GetComponent<Collider2D>() != null) GetComponent<Collider2D>().enabled = false;
+    
+    if (healthBar != null) healthBar.gameObject.SetActive(false);
+
+    float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
+    Destroy(gameObject, delaiDestruction);
     }
 
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)

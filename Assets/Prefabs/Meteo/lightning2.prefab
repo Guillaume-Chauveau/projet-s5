@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 50
   m_Sprite: {fileID: 1826647100403922585, guid: c4394823a87e6214998a4db1348bd535, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -164,4 +164,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bcbe51dbd8e87042b2e3ec8675cccf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightningBolt
-  damage: 6
+  damage: 10
+  effectOnHitPrefab: {fileID: 5382207030721749186, guid: 806054fb6e36b3e4b9c135f2fd836bad, type: 3}
+  effectStacks: 1

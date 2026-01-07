@@ -5,6 +5,9 @@ public class LightningBolt : MonoBehaviour
 {
     [Header("Combat")]
     public int damage = 6;
+
+    public Ieffet effectOnHitPrefab;
+    public int effectStacks = 1;
     
     // On garde la variable privée car on va la remplir automatiquement
     private CapsuleCollider2D myCollider;
@@ -49,6 +52,16 @@ public class LightningBolt : MonoBehaviour
             {
                 // On applique les dégâts
                 ennemi.dealDammage(damage);
+
+                if (effectOnHitPrefab != null)
+                {
+                    var manager = ennemi.gameObject.GetComponent<effetManager>();
+                    if (manager != null)
+                    {
+                        manager.AddEffect(effectOnHitPrefab, effectStacks);
+                        Debug.Log($"[BULLET] {ennemi.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
+                    }
+                }
                 
                 // On l'ajoute à la liste "Déjà touché"
                 damagedEntities.Add(ennemi);
@@ -62,6 +75,16 @@ public class LightningBolt : MonoBehaviour
                 // On applique les dégâts
                 player.dealDammage(damage);
                 
+                if (effectOnHitPrefab != null)
+                {
+                    var manager = player.gameObject.GetComponent<effetManager>();
+                    if (manager != null)
+                    {
+                        manager.AddEffect(effectOnHitPrefab, effectStacks);
+                        Debug.Log($"[BULLET] {player.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
+                    }
+                }
+
                 // On l'ajoute à la liste "Déjà touché"
                 damagedPlayers.Add(player);
             }

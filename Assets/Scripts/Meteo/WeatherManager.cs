@@ -22,6 +22,7 @@ public class WeatherManager : MonoBehaviour
     void Start()
     {
         // On initialise le cycle
+        stormController = GetComponent<StormController>();
         ChangeWeather(WeatherType.Clear);
     }
 

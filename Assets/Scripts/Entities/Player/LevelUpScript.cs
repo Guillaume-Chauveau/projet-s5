@@ -4,15 +4,17 @@ using UnityEngine.SceneManagement;
 
 public class LevelUpScript : MonoBehaviour
 {
+
+    public LevelUpGestionnaireScript UI;
+
     [Header("UI Elements")]
     public Button weapon1Button;
     public Button weapon2Button;
     public Button validButton;
     
     // Optional: UI to show details of selected weapon
-    public Image selectedWeaponIcon;
-    public TMPro.TextMeshProUGUI selectedWeaponName;
-    public TMPro.TextMeshProUGUI selectedWeaponDescription;
+    public Text weapon1name;
+    public Text weapon2name;
 
     [Header("Data")]
 
@@ -23,6 +25,8 @@ public class LevelUpScript : MonoBehaviour
     public string gameSceneName = "GameScene"; // Replace with your actual game scene name
 
     private WeaponDataSO currentSelection;
+
+
 
     private void Start()
     {
@@ -42,21 +46,23 @@ public class LevelUpScript : MonoBehaviour
         weapon1Data = GenerateWeapon();
         weapon2Data = GenerateWeapon();
         if(weapon1Data != null && weapon1Button.GetComponent<Image>() != null)
+        {
             weapon1Button.GetComponent<Image>().sprite = weapon1Data.icon;
+            weapon1name.text = weapon1Data.weaponName;
+        }
             
         if(weapon2Data != null && weapon2Button.GetComponent<Image>() != null)
+        { 
             weapon2Button.GetComponent<Image>().sprite = weapon2Data.icon;
+            weapon2name.text = weapon2Data.weaponName;
+        }
+
     }
 
     private void SelectWeapon(WeaponDataSO weapon)
     {
         currentSelection = weapon;
         validButton.interactable = true;
-
-        // Update UI feedback
-        if (selectedWeaponIcon != null) selectedWeaponIcon.sprite = weapon.icon;
-        if (selectedWeaponName != null) selectedWeaponName.text = weapon.weaponName;
-        if (selectedWeaponDescription != null) selectedWeaponDescription.text = weapon.description;
         
         Debug.Log($"Selected: {weapon.weaponName}");
     }
@@ -74,10 +80,14 @@ public class LevelUpScript : MonoBehaviour
                     Debug.LogError("Le GameObject Player existe mais n'a pas de composant Player !");
                 else
                     joueur.GiveLoot(currentSelection.weaponPrefab);
+                    ReRoll();
+                    UI.UnActivate();
             }
             else
             {
                 Debug.LogError("Something went wrong !");
+                ReRoll();
+                UI.UnActivate();         
             }
         }
     }
@@ -89,6 +99,8 @@ public class LevelUpScript : MonoBehaviour
         {
             totalWeight += loot.coef;
         }
+
+        Debug.Log(totalWeight);
 
         float randomValue = Random.Range(0, totalWeight);
         float cumulative = 0f;
@@ -106,5 +118,4 @@ public class LevelUpScript : MonoBehaviour
         return null;
     }
 
-    
 }

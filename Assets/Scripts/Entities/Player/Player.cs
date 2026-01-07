@@ -30,7 +30,7 @@ public class Player : Entity
 
     public bool invincibility = false;
 
-    public LootWeaponData lootWeapon;
+    public LevelUpGestionnaireScript UILevelUp;
 
 
     void Awake()
@@ -229,6 +229,7 @@ public class Player : Entity
 
             //temp loot systeme
             //LootWeapon();
+            UILevelUp.Activate();
 
         } else {
             expActuel += expRecup;

@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5611522508030080738}
+  - component: {fileID: 1477045221862372035}
   m_Layer: 0
   m_Name: SelectWeapon
   m_TagString: Untagged
@@ -29,10 +30,22 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6984026219790552655}
   - {fileID: 7333212778410777539}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1477045221862372035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034715755838580177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59935bac08a00d4a849c3a17769ba9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelUpGestionnaireScript
+  UI: {fileID: 2867762766437607591}
 --- !u!1 &2484309793131812935
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,7 +197,8 @@ Transform:
   m_LocalPosition: {x: 519.16394, y: 194.01448, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6984026219790552655}
   m_Father: {fileID: 5611522508030080738}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8806489174912794383
@@ -199,12 +213,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 325153d54410f5341a4d8769e2f5021e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelUpScript
-  weapon1Button: {fileID: 6621172458915276085}
-  weapon2Button: {fileID: 453599570184597139}
+  UI: {fileID: 1477045221862372035}
+  weapon1Button: {fileID: 453599570184597139}
+  weapon2Button: {fileID: 6621172458915276085}
   validButton: {fileID: 441730400974419555}
-  selectedWeaponIcon: {fileID: 0}
-  selectedWeaponName: {fileID: 0}
-  selectedWeaponDescription: {fileID: 0}
+  weapon1name: {fileID: 3611026874054926764}
+  weapon2name: {fileID: 6449393446149344087}
   lootWeapon: {fileID: 11400000, guid: d0e6b6c8ecff18c47bdbfdc99e0d1394, type: 2}
   weapon1Data: {fileID: 0}
   weapon2Data: {fileID: 0}
@@ -767,13 +781,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 0.5
-  m_Text: 'Stats :
-
-    Damage : 10
-
-    Cooldown : 3
-
-    Range : 1'
+  m_Text: 
 --- !u!1 &6947645469290355086
 GameObject:
   m_ObjectHideFlags: 0
@@ -852,13 +860,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 0.5
-  m_Text: 'Stats :
-
-    Damage : 10
-
-    Cooldown : 3
-
-    Range : 1'
+  m_Text: 
 --- !u!1 &7355679925551260736
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,7 +1165,7 @@ RectTransform:
   - {fileID: 9029114788078687907}
   - {fileID: 1659367712004554411}
   - {fileID: 6299154202204525206}
-  m_Father: {fileID: 5611522508030080738}
+  m_Father: {fileID: 7333212778410777539}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}

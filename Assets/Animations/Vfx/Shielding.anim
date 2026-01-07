@@ -22,7 +22,7 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 702960637779423685, guid: 142c673ac2f13284a9455175a1452549, type: 3}
-    - time: 0.06666667
+    - time: 0.083333336
       value: {fileID: -6604367941106536049, guid: 142c673ac2f13284a9455175a1452549, type: 3}
     - time: 0.16666667
       value: {fileID: -3376210210771738644, guid: 142c673ac2f13284a9455175a1452549, type: 3}
@@ -54,7 +54,7 @@ AnimationClip:
       value: {fileID: 4582301361501191525, guid: 142c673ac2f13284a9455175a1452549, type: 3}
     - time: 1.3333334
       value: {fileID: -8161789032771111340, guid: 142c673ac2f13284a9455175a1452549, type: 3}
-    - time: 1.4333333
+    - time: 1.4166666
       value: {fileID: -2621486651602583462, guid: 142c673ac2f13284a9455175a1452549, type: 3}
     - time: 1.5
       value: {fileID: 7449269694087205302, guid: 142c673ac2f13284a9455175a1452549, type: 3}

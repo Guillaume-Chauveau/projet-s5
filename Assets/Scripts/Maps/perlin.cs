@@ -33,6 +33,9 @@ public class perlin : MonoBehaviour{
     int seedObstacle;
     float magnification;
 
+    public int biomeID;
+    public static List<string> Biomes = new List<string>{"Summer", "Spring", "Fall", "Winter"};
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -51,7 +54,7 @@ public class perlin : MonoBehaviour{
     }
 
     void ChooseBiome(){
-        int biomeID = UnityEngine.Random.Range(0,4);
+        biomeID = UnityEngine.Random.Range(0,4);
         water = waterBiomeList[biomeID];
         grass = grassBiomeList[biomeID];
         obstacle1 = obstacle1BiomeList[biomeID];

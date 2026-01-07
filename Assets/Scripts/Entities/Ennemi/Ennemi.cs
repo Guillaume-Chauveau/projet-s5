@@ -103,7 +103,7 @@ public class Ennemi : Entity
         if (animator == null) return;
 
         // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
-        string animationName = nom + "_" + etat;
+        string animationName = etat;
         Debug.Log(animationName);
 
         animator.Play(animationName,0);
@@ -114,8 +114,8 @@ public class Ennemi : Entity
         if (animator == null) return;
 
         // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
-        string animationName = nom + "_" + etat;
-        string oldAnimationName = nom + "_" + old_etat;
+        string animationName = etat;
+        string oldAnimationName = old_etat;
 
 
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
@@ -131,7 +131,7 @@ public class Ennemi : Entity
 
     public void dealDammage(int dammage)
     {
-        if(dammage >= pv)
+        if(dammage >= pv|| pv<=0)
         {
             this.death();
         }
@@ -178,6 +178,7 @@ public class Ennemi : Entity
     float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
     Destroy(gameObject, delaiDestruction);
     }
+
 
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
     {
@@ -295,4 +296,6 @@ public class Ennemi : Entity
         }
     }
 #endif
+
+
 }

@@ -24,11 +24,15 @@ public class Player : Entity
     
     private PlayerExperience playerExperience;
 
+    /*
     [Header("Fusion d'armes")]
     public KeyCode fusionKey = KeyCode.F;
     public GameObject ak47Prefab; 
+    */
 
     public bool invincibility = false;
+
+    public LevelUpGestionnaireScript UILevelUp;
 
 
     void Awake()
@@ -157,32 +161,36 @@ public class Player : Entity
         {
             staminaBar.SetStamina(stamina);
         }
+
+        /*
         // Vérifie si le joueur appuie sur la touche de fusion
         if (Input.GetKeyDown(fusionKey))
         {
             Debug.Log("CheckAndFuseWeapons");
             CheckAndFuseWeapons();
         }
+        */
     }
 
+    /*
     private void CheckAndFuseWeapons()
     {
-    // Cherche les armes (inclut les enfants inactifs) et vérifie qu'elles sont actives
-    Bow bow = GetComponentInChildren<Bow>(true);
-    // Le FireballShooter prefab n'a pas de classe FireballShooter; il dérive de DistanceWeapon.
-    // Récupère le premier DistanceWeapon qui n'est pas le Bow (s'il existe)
-    DistanceWeapon fireballWeapon = null;
-    DistanceWeapon[] distWeapons = GetComponentsInChildren<DistanceWeapon>(true);
-    foreach (var w in distWeapons)
-    {
-        if (w != null && w.GetComponent<Bow>() == null)
+        // Cherche les armes (inclut les enfants inactifs) et vérifie qu'elles sont actives
+        Bow bow = GetComponentInChildren<Bow>(true);
+        // Le FireballShooter prefab n'a pas de classe FireballShooter; il dérive de DistanceWeapon.
+        // Récupère le premier DistanceWeapon qui n'est pas le Bow (s'il existe)
+        DistanceWeapon fireballWeapon = null;
+        DistanceWeapon[] distWeapons = GetComponentsInChildren<DistanceWeapon>(true);
+        foreach (var w in distWeapons)
         {
-            fireballWeapon = w;
-            break;
+            if (w != null && w.GetComponent<Bow>() == null)
+            {
+                fireballWeapon = w;
+                break;
+            }
         }
-    }
 
-    if (bow != null && bow.gameObject.activeInHierarchy && fireballWeapon != null && fireballWeapon.gameObject.activeInHierarchy)
+        if (bow != null && bow.gameObject.activeInHierarchy && fireballWeapon != null && fireballWeapon.gameObject.activeInHierarchy)
         {
             // Mémorise la position de l'une des armes pour placer l'AK47
             Vector3 weaponPosition = bow.transform.position;
@@ -215,12 +223,18 @@ public class Player : Entity
         }
         
     }
+    */
 
     private void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {
             niveauActuel += 1;
             expActuel = (expActuel + expRecup) - expMax;
             expMax += expMax / 2;
+
+            //temp loot systeme
+            //LootWeapon();
+            UILevelUp.Activate();
+
         } else {
             expActuel += expRecup;
         }
@@ -343,8 +357,46 @@ public class Player : Entity
 
     public void resetPosition()
     {
-        tr.position = Vector3.zero;
+        transform.position = Vector3.zero;
     }
 
+    /*
+    public void LootWeapon()
+    {
+        int totalWeight = 0;
+
+        foreach (var loot in lootWeapon.poolSpawn)
+        {
+            totalWeight += loot.coef;
+        }
+
+        float randomValue = Random.Range(0, totalWeight);
+        float cumulative = 0f;
+
+        foreach (var loot in lootWeapon.poolSpawn)
+        {
+            cumulative += loot.coef;
+
+            if (randomValue <= cumulative)
+            {
+                GiveLoot(loot.entity);
+                return;
+            }
+        }
+    }
+    */
+
+    public void GiveLoot(GameObject loot)
+    {
+        GameObject nouvelEnfant = Instantiate(loot);
+
+        // Définir le parent du nouvel objet
+        nouvelEnfant.transform.SetParent(tr);
+
+        // Optionnel : réinitialiser la position locale
+        nouvelEnfant.transform.position = tr.position;
+        nouvelEnfant.transform.rotation = tr.rotation;
+
+    }
 
 }

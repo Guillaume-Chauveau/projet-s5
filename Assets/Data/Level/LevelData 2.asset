@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75299f2721c297d4ca7820b960845551, type: 3}
+  m_Name: LevelData 2
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  spawn_rate: 10
+  poolSpawn:
+  - entity: {fileID: 1824257767798355438, guid: e9ce44f8206a4884fa928645f5ac933e, type: 3}
+    proba_spawn: 1
+  - entity: {fileID: 1702471743805231496, guid: 12084e44458eca148b5dbf855bbcbef5, type: 3}
+    proba_spawn: 1

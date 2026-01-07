@@ -9,6 +9,7 @@ TagManager:
   - BaliseShop
   - BaliseStart
   - playerHealthBarUI
+  - weaponsList
   layers:
   - Default
   - TransparentFX

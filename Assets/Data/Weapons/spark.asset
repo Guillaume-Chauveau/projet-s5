@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b508c45f48b8b48892dcafd381571f, type: 3}
+  m_Name: spark
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
+  weaponName: Spark
+  description: Epee
+  icon: {fileID: -400130723843321065, guid: 6d5a8706b03ad1249b70adcca79c2a24, type: 3}
+  weaponPrefab: {fileID: 4837986364564049478, guid: 4438cea6fd68bc941b0f9492f76702ea, type: 3}
+  spawnScale: {x: 1, y: 1, z: 1}

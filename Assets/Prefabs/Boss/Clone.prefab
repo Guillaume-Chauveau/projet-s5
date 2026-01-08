@@ -88,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 2340988923651444758, guid: 03036df8572bf4845a0b0361f7ace3bf, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 1, b: 0.94966173, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -407,10 +407,15 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 0}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   animator: {fileID: 5012063469405137732}
   player: {fileID: 0}
+  separationRadius: 1.5
+  separationSpeed: 2
   timeBetweenAttacks: 3
   isClone: 1
   damageMultiplier: 1
@@ -482,7 +487,7 @@ MonoBehaviour:
   height: 2
   canMove: 1
   maxSpeed: 1
-  gravity: {x: NaN, y: NaN, z: NaN}
+  gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295

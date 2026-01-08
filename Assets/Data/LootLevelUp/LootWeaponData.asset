@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0aa1de95d62ba949a7f320c94abf89a, type: 3}
+  m_Name: LootWeaponData
+  m_EditorClassIdentifier: Assembly-CSharp::LootWeaponData
+  poolSpawn:
+  - WeaponSO: {fileID: 11400000, guid: e1008fd2895240c469cb41873f5c78b0, type: 2}
+    coef: 2
+  - WeaponSO: {fileID: 11400000, guid: 0b02750d58830da47969c64b4c67f1e1, type: 2}
+    coef: 2
+  - WeaponSO: {fileID: 11400000, guid: 8b5adbef2465ea34a9842f0aea03c937, type: 2}
+    coef: 1
+  - WeaponSO: {fileID: 11400000, guid: 70783fb2834908344a566508ffc8c741, type: 2}
+    coef: 2
+  - WeaponSO: {fileID: 11400000, guid: 8b5adbef2465ea34a9842f0aea03c937, type: 2}
+    coef: 1
+  - WeaponSO: {fileID: 11400000, guid: 3285b2b6e46707f48a129f3b0c87846d, type: 2}
+    coef: 1
+  - WeaponSO: {fileID: 11400000, guid: 5a3e44b5721349549af6a8507f6343c3, type: 2}
+    coef: 1

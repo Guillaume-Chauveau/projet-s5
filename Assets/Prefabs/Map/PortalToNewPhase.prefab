@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4344661470627332965}
   - component: {fileID: 5806564512031515993}
   - component: {fileID: 2854758837048742196}
-  - component: {fileID: 2731425963301420011}
+  - component: {fileID: 1857329394672335764}
   m_Layer: 0
   m_Name: PortalToNewPhase
   m_TagString: Untagged
@@ -138,7 +138,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2731425963301420011
+--- !u!114 &1857329394672335764
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,7 +147,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6288616521826378688}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b52f755e6265d14399879f89930ff19, type: 3}
+  m_Script: {fileID: 11500000, guid: e7a1e02e2b31be04ab6ef3fde1833de5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::nextPhase
   manger: {fileID: 0}

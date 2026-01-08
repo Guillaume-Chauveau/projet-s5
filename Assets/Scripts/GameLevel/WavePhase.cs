@@ -48,6 +48,8 @@ public class WavePhase : Phase
                     Spawn(entry.entity);
                 }   
             }
+
+            
     
         }
 

@@ -13,7 +13,7 @@ public class walkState : PlayerState
 
     public override void Enter() { 
         //Debug.Log("Le joueur entre dans l'état walk.");
-        player.animator.Play("Player_walk_right_down");
+        //player.animator.Play("Player_walk_right_down");
     }
    
     public override void Update() { 

@@ -46,8 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   waveDuration: 60
   datas:
-  - {fileID: 11400000, guid: 52227ef9273c5694a9a189430ef03765, type: 2}
   - {fileID: 11400000, guid: 094cbad51bfd478419747800a137e608, type: 2}
+  - {fileID: 11400000, guid: 7543a0ad92f1d534a88b720468f056de, type: 2}
+  - {fileID: 11400000, guid: d36daf4f2a2427747ab837b66cd31db2, type: 2}
+  - {fileID: 11400000, guid: 576e94c1291038249a83428952bfbac3, type: 2}
   mapWidth: 100
   mapHeight: 100
   numPhase: 1

@@ -4,12 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class ShopPhase : Phase
 {
-    public string nScene = "marchant";
+    public string nScene = "village";
 
-    private LevelManager manger;
+    private LevelManager manager;
 
-    public ShopPhase(LevelManager manger){
-        this.manger = manger;
+    public ShopPhase(LevelManager manager){
+        this.manager = manager;
     }
 
     public override void Enter() { 
@@ -19,9 +19,24 @@ public class ShopPhase : Phase
             Player joueur = playerGO.GetComponent<Player>();
             joueur.resetPosition();
         }
+        chooseVillage();
         SceneManager.LoadScene(nScene);
     }
-   
+    public void chooseVillage(){
+        int numShop = manager.numShop;
+        if(numShop==1){
+            nScene= "village1";
+        }
+        else{
+            int rand = UnityEngine.Random.Range(0,50);
+            if(numShop < rand){
+                nScene="village1";
+            }
+            else{
+                nScene="village2";
+            }
+        }
+    }
     public override void Update() { 
    
     }

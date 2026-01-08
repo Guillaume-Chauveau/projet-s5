@@ -6,10 +6,10 @@ public class ShopPhase : Phase
 {
     public string nScene = "marchant";
 
-    private LevelManager manger;
+    private LevelManager manager;
 
-    public ShopPhase(LevelManager manger){
-        this.manger = manger;
+    public ShopPhase(LevelManager manager){
+        this.manager = manager;
     }
 
     public override void Enter() { 

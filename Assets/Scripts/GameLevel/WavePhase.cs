@@ -16,13 +16,13 @@ public class WavePhase : Phase
     
     private LevelData data;
 
-    private LevelManager manger;
+    private LevelManager manager;
 
 
 
-    public WavePhase(LevelData data, LevelManager manger){
+    public WavePhase(LevelData data, LevelManager manager){
         this.data = data;
-        this.manger = manger;
+        this.manager = manager;
     }
 
     public override void Enter() { 
@@ -56,9 +56,16 @@ public class WavePhase : Phase
         
         if(startingTimeWave + waveDuration < Time.time)
         {
-            ShopPhase nPhase = new ShopPhase(manger);
-            manger.ChangeState(nPhase);
+            GoToNextShop();
         }
+    }
+
+    public void GoToNextShop()
+    {
+        manager.numShop += 1;
+        ShopPhase nPhase = new ShopPhase(manager);
+        manager.ChangeState(nPhase);
+        
     }
 
     public override void Exit()

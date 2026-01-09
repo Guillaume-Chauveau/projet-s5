@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 783760431330982218}
   - component: {fileID: 2022189402122760207}
   - component: {fileID: 2247521516346298732}
+  - component: {fileID: 6713090647437764707}
   m_Layer: 0
   m_Name: MeteoManager
   m_TagString: Untagged
@@ -49,6 +50,7 @@ MonoBehaviour:
   minDuration: 10
   maxDuration: 30
   stormController: {fileID: 0}
+  meteorController: {fileID: 0}
 --- !u!114 &2247521516346298732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,3 +70,23 @@ MonoBehaviour:
   minSpawnRate: 0.5
   maxSpawnRate: 2
   edgePadding: 1
+--- !u!114 &6713090647437764707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdec338d1c8d6574d963c28040c5c5b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeteorShowerController
+  meteorPrefabs:
+  - {fileID: 3544407521487427617, guid: 4a9567e401b718e46926246915e269f7, type: 3}
+  cam: {fileID: 0}
+  minMeteors: 5
+  maxMeteors: 10
+  spawnInterval: 0.3
+  edgePadding: 1
+  spawnDistance: 15

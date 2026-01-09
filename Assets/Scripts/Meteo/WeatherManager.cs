@@ -1,64 +1,63 @@
 using UnityEngine;
 
-// Liste des météos possibles
 public enum WeatherType
 {
-    Clear,  // Beau temps
-    Storm   // Orage
+    Clear,
+    Storm,
+    MeteorShower // NOUVEAU
 }
 
 public class WeatherManager : MonoBehaviour
 {
-    [Header("Configuration du Cycle")]
-    public WeatherType currentWeather = WeatherType.Clear;
-    public float minDuration = 10f; // Durée minimale d'une météo
-    public float maxDuration = 30f; // Durée maximale
+    public WeatherType currentWeather;
+    public float minDuration = 10f;
+    public float maxDuration = 30f;
 
-    [Header("Références")]
-    public StormController stormController; // Lien vers le script de l'orage
+    [Header("Contrôleurs")]
+    public StormController stormController;
+    public MeteorShowerController meteorController; // Référence au nouveau script
 
     private float timer;
 
     void Start()
     {
-        // On initialise le cycle
         stormController = GetComponent<StormController>();
-        ChangeWeather(WeatherType.Clear);
+        meteorController = GetComponent<MeteorShowerController>();
+        ChangeWeather(WeatherType.MeteorShower);
     }
 
     void Update()
     {
         timer -= Time.deltaTime;
-
-        if (timer <= 0)
-        {
-            PickNextWeather();
-        }
+        if (timer <= 0) PickNextWeather();
     }
 
     void PickNextWeather()
     {
-        // Alterne simplement entre Beau temps et Orage pour l'instant
-        if (currentWeather == WeatherType.Clear)
-        {
-            ChangeWeather(WeatherType.Storm);
-        }
-        else
-        {
-            ChangeWeather(WeatherType.Clear);
-        }
+        // Exemple de logique aléatoire pondérée simple
+        // 0 = Clear, 1 = Storm, 2 = MeteorShower
+        int randomPick = Random.Range(0, 3);
+        ChangeWeather(WeatherType.MeteorShower);
+        //ChangeWeather((WeatherType)randomPick);
     }
 
     void ChangeWeather(WeatherType newWeather)
     {
         currentWeather = newWeather;
         timer = Random.Range(minDuration, maxDuration);
-        Debug.Log($"Changement de météo : {newWeather} (Prochain changement dans {timer:F1}s)");
+        Debug.Log("Météo : " + newWeather);
 
-        // Active ou désactive le contrôleur d'orage
+        // 1. GESTION ORAGE (ON / OFF)
         if (stormController != null)
         {
             stormController.SetStormActive(newWeather == WeatherType.Storm);
+        }
+
+        // 2. GESTION MÉTÉORES (ONESHOT)
+        // On ne l'active que si on entre dans l'état MeteorShower
+        if (newWeather == WeatherType.MeteorShower && meteorController != null)
+        {
+            meteorController.TriggerMeteorShower();
         }
     }
 }

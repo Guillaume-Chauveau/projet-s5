@@ -57,13 +57,14 @@ public class dashState : PlayerState
         Vector2 dir = dashMove.normalized;
         Vector2 origin = (Vector2)player.tr.position + dir;
         
-        float maxDist = 0.2f;
+        float maxDist = 0.3f;
 
         //Debug.DrawLine(origin, origin + dir * maxDist); // visualiser dans la Scene view
 
-        RaycastHit2D hit2D = Physics2D.Raycast(origin, dir, maxDist);
-        if (hit2D.collider != null)
-        {
+        LayerMask mask = LayerMask.GetMask("Obstacles", "Eau");
+
+        RaycastHit2D hit2D = Physics2D.Raycast(origin, dir, maxDist, mask);
+        if (hit2D.collider != null){
             stateMachine.ChangeState(new idleState(stateMachine,player));
         }
         

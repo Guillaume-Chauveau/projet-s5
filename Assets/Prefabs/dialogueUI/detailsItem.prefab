@@ -142,7 +142,6 @@ MonoBehaviour:
   itemSprite: {fileID: 654685210400414367}
   indexInventaire: 0
   item: {fileID: 0}
-  animatorDetails: {fileID: 7652973866161772398, guid: 9db0e5a858beab24288c2bf0574b721b, type: 3}
   manag: {fileID: 0}
 --- !u!1 &4371707918047530187
 GameObject:
@@ -180,8 +179,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 25.213696, y: -101.78869}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: 88, y: -263}
+  m_SizeDelta: {x: 321.11, y: 62.4082}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2088864008368664575
 CanvasRenderer:
@@ -447,8 +446,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 59.333115, y: 89.92599}
-  m_SizeDelta: {x: 141.4389, y: 80.7717}
+  m_AnchoredPosition: {x: 130, y: 211.61}
+  m_SizeDelta: {x: 282.3226, y: 102.9479}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7291929481528333935
 CanvasRenderer:
@@ -480,7 +479,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 20
+    m_FontSize: 40
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 2
@@ -526,8 +525,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1.6809063, y: -28.22969}
-  m_SizeDelta: {x: 248.83, y: 90.479}
+  m_AnchoredPosition: {x: 106.07, y: 30.0719}
+  m_SizeDelta: {x: 284.97, y: 260.1326}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2183966198025767391
 CanvasRenderer:
@@ -559,7 +558,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 20
+    m_FontSize: 25
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 2
@@ -605,8 +604,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -61.386368, y: 74.81131}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -178, y: 157}
+  m_SizeDelta: {x: 242.1884, y: 238.2749}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3938127436378916099
 CanvasRenderer:

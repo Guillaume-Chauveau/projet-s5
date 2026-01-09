@@ -57,10 +57,7 @@ public class Player : Entity
             return;
         }
         
-        if (balise2 != null)
-        {
-            return;
-        }
+        
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
@@ -311,6 +308,7 @@ public class Player : Entity
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
+                Inventory.instance.UpdateMoney(1);
                 Destroy(collider.gameObject);
             }
 

@@ -126,6 +126,11 @@ public class DialogueManager : MonoBehaviour
         shopSentence.text = "Désolé mon stokt est écoulé";
     }
 
+    public void notEnoughMoney()
+    {
+        shopSentence.text = "Vous n'avez pas assez d'argent désolé";
+    }
+
     void UpdateWeaponToFuse(Items[] item)
     {
         // a finir 

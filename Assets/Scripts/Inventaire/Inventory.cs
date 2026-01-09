@@ -66,11 +66,11 @@ public class Inventory : MonoBehaviour
     {
         CloseInventoryDetails();
         animatorStats.SetBool("isOpen", true);
-        hp.text = Player.instance.pv.ToString();
-        vitesse.text = Player.instance.speed.ToString();
-        defense.text = Player.instance.def.ToString();
-        chance.text = Player.instance.luck.ToString();
-        stamina.text = Player.instance.stamina.ToString();
+        hp.text = Player.Instance.pv.ToString();
+        vitesse.text = Player.Instance.speed.ToString();
+        defense.text = Player.Instance.def.ToString();
+        chance.text = Player.Instance.luck.ToString();
+        stamina.text = Player.Instance.stamina.ToString();
     }
 
 

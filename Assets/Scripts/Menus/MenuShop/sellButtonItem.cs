@@ -35,5 +35,6 @@ public class sellButtonItem : MonoBehaviour
             shop.nbItermsForThisLevel[indexNbItem] -= 1;
             shop.itemSold(items);
         }
+        else { shop.notEnoughMoney(); }
     }
 }

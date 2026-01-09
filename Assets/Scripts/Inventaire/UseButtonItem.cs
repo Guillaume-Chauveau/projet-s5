@@ -43,14 +43,16 @@ public class UseButtonItem : MonoBehaviour
         Inventory inventory = Inventory.instance;
         Items currentItem = inventory.content[indexInventaire];
 
+        Debug.LogWarning(currentItem);
+        Debug.LogWarning(Player.Instance);
         
 
-        Player.instance.healDammage(currentItem.hpRecovered);
-        Player.instance.dealDammageMalus(currentItem.damageMalus);
-        Player.instance.replenishStamina(currentItem.staminaBonus);
-        Player.instance.addDef(currentItem.defBonus);
-        Player.instance.addSpeed(currentItem.speedBonus);
-        Player.instance.addLuck(currentItem.luckBonus);
+        Player.Instance.healDammage(currentItem.hpRecovered);
+        Player.Instance.dealDammageMalus(currentItem.damageMalus);
+        Player.Instance.replenishStamina(currentItem.staminaBonus);
+        Player.Instance.addDef(currentItem.defBonus);
+        Player.Instance.addSpeed(currentItem.speedBonus);
+        Player.Instance.addLuck(currentItem.luckBonus);
 
         inventory.content.Remove(currentItem);
         inventory.CloseInventoryDetails();

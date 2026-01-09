@@ -88,6 +88,19 @@ public class WeaponFusion : MonoBehaviour
             }
         }
     }
+    public List<GameObject> WeaponToFuse()
+    {
+        // Récupère toutes les armes enfants actives
+        List<GameObject> childWeapons = new List<GameObject>();
+        for (int i = 0; i < weaponsRoot.childCount; i++)
+        {
+            var child = weaponsRoot.GetChild(i).gameObject;
+            if (child.activeInHierarchy)
+                childWeapons.Add(child);
+        }
+        return childWeapons;
+    }
+
 
     private GameObject LoadPrefabFromResources(string result)
     {

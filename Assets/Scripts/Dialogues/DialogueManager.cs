@@ -18,7 +18,7 @@ public class DialogueManager : MonoBehaviour
     public Transform sellButtonParent;
 
     public GameObject fuseButtonPrefab;
-    public GameObject fuseButtonParent;
+    public Transform fuseButtonParent;
 
     public Animator animatorShop;
     public Animator animatorDialogue;
@@ -133,7 +133,69 @@ public class DialogueManager : MonoBehaviour
 
     void UpdateWeaponToFuse(Items[] item)
     {
-        // a finir 
+        if (fuseButtonParent != null)
+        {
+            for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(fuseButtonParent.GetChild(i).gameObject);
+            }
+        }
+        // 2. Trouver le script WeaponFusion
+        WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
+        if (weaponFusion == null)
+        {
+            Debug.LogError("Atelier: WeaponFusion introuvable dans la scène !");
+            shopSentence.text = "Atelier introuvable";
+            return;
+        }
+
+        // 3. Récupérer la liste des armes
+        List<GameObject> weapons = weaponFusion.WeaponToFuse();
+
+        if (weapons == null || weapons.Count == 0)
+        {
+            shopSentence.text = "Aucune arme à fusionner";
+            return;
+        }
+
+        // 4. Pour chaque arme, créer un bouton et afficher son nom
+        foreach (GameObject weaponObj in weapons)
+        {
+            // Instancier le prefab (ArmeButtonPrefab assigné dans fuseButtonPrefab)
+            GameObject newButton = Instantiate(fuseButtonPrefab, fuseButtonParent);
+
+            // Récupérer le composant Text du bouton (ou de ses enfants)
+            Text buttonText = newButton.GetComponentInChildren<Text>();
+
+            if (buttonText != null)
+            {
+                // Récupérer le nom de l'objet arme
+                string weaponName = weaponObj.name;
+
+                // Optionnel : Retirer le "(Clone)" si l'objet a été instancié
+                if (weaponName.Contains("(Clone)"))
+                {
+                    weaponName = weaponName.Replace("(Clone)", "").Trim();
+                }
+
+                // Assigner le texte
+                buttonText.text = weaponName;
+            }
+            else
+            {
+                Debug.LogWarning("Attention : Le prefab 'fuseButtonPrefab' n'a pas de composant Text !");
+            }
+
+            // Optionnel : Si tu veux aussi afficher l'image de l'arme
+            Image buttonImage = newButton.GetComponentInChildren<Image>();
+            SpriteRenderer weaponSprite = weaponObj.GetComponentInChildren<SpriteRenderer>();
+            
+            // On vérifie que le bouton a une Image et que l'arme a un SpriteRenderer
+            if (buttonImage != null && weaponSprite != null)
+            {
+                buttonImage.sprite = weaponSprite.sprite;
+            }
+        }
     }
 
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)

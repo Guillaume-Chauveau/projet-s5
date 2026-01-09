@@ -16,7 +16,7 @@ public class DialogueManager : MonoBehaviour
     public Transform sellButtonParent;
 
     public GameObject fuseButtonPrefab;
-    public GameObject fuseButtonParent;
+    public Transform fuseButtonParent;
 
     public Animator animatorShop;
     public Animator animatorDialogue;
@@ -36,10 +36,8 @@ public class DialogueManager : MonoBehaviour
             return;
         }
         instance = this;
-
         sentences = new Queue<string>();
     }
-
     void UpdateItemsToSell(Items[] item)
     {
         for(int i = 0; i<sellButtonParent.childCount; i++)
@@ -63,7 +61,94 @@ public class DialogueManager : MonoBehaviour
 
     void UpdateWeaponToFuse(Items[] item)
     {
-        // a finir 
+        for(int i = 0; i<fuseButtonParent.childCount; i++)
+        {
+            Destroy(fuseButtonParent.GetChild(i).gameObject);
+        }
+        // Récupère la référence au WeaponFusion
+        WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
+        if (weaponFusion == null)
+        {
+            Debug.LogWarning("WeaponFusion non trouvé dans la scène");
+            return;
+        }
+
+        // Vérifie que fuseButtonParent existe
+        if (fuseButtonParent == null)
+        {
+            Debug.LogError("UpdateWeaponToFuse: fuseButtonParent n'est pas assigné");
+            return;
+        }
+
+        // Vérifie que le prefab de bouton est assigné
+        if (fuseButtonPrefab != null)
+        {
+            // Tente de charger un prefab depuis Resources (nom probable : "forgeButtonPrefab")
+            string[] candidates = new string[] {
+                "forgeButtonPrefab",
+                "ForgeButtonPrefab",
+                "Prefabs/forgeButtonPrefab",
+                "Prefabs/ForgeButtonPrefab",
+                "UI/forgeButtonPrefab",
+                "Buttons/forgeButtonPrefab"
+            };
+            foreach (var c in candidates)
+            {
+                GameObject loaded = Resources.Load<GameObject>(c);
+                if (loaded != null)
+                {
+                    fuseButtonPrefab = loaded;
+                    Debug.Log("UpdateWeaponToFuse: fuseButtonPrefab chargé depuis Resources/" + c);
+                    break;
+                }
+            }
+
+            // Si toujours null, tenter de trouver un objet existant dans la scène portant ce nom
+            if (fuseButtonPrefab == null)
+            {
+                GameObject sceneObj = GameObject.Find("forgeButtonPrefab") ?? GameObject.Find("ForgeButtonPrefab");
+                if (sceneObj != null)
+                {
+                    fuseButtonPrefab = sceneObj;
+                    Debug.Log("UpdateWeaponToFuse: fuseButtonPrefab assigné depuis un objet de scène nommé 'forgeButtonPrefab'.");
+                }
+            }
+
+            if (fuseButtonPrefab == null)
+            {
+                Debug.LogError("UpdateWeaponToFuse: fuseButtonPrefab n'est pas assigné et n'a pas été trouvé automatiquement. Placez le prefab dans un dossier Resources ou nommez-le 'forgeButtonPrefab' dans la scène.");
+                return;
+            }
+        }
+
+        // Récupère les armes équipées
+        List<GameObject> weapons = weaponFusion.WeaponToFuse();
+
+        // Détruit les boutons précédents
+        Transform parent = fuseButtonParent.transform;
+        // Crée les boutons pour chaque arme
+        for (int i = 0; i < weapons.Count; i++)
+        {
+            GameObject button = Instantiate(fuseButtonPrefab, parent);
+            ForgeButtonPrefab buttonScript = button.GetComponent<ForgeButtonPrefab>();
+            if (buttonScript == null)
+            {
+                buttonScript = button.AddComponent<ForgeButtonPrefab>();
+            }
+
+            Text textComponent = button.GetComponentInChildren<Text>();
+            if (textComponent != null)
+            {
+                buttonScript.itemName = textComponent;
+                textComponent.text = weapons[i].name;
+            }
+
+            buttonScript.SetWeapon(weapons[i]);
+
+            Button btn = button.GetComponent<Button>();
+            if (btn != null)
+                btn.onClick.AddListener(delegate { buttonScript.FuseWeapon(); });
+        }
     }
 
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)

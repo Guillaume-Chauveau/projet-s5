@@ -119,6 +119,18 @@ public class WeaponFusion : MonoBehaviour
             TryFuse();
         }
     }
+    public List<GameObject> WeaponToFuse()
+    {
+        // Récupère toutes les armes enfants actives
+        List<GameObject> childWeapons = new List<GameObject>();
+        for (int i = 0; i < weaponsRoot.childCount; i++)
+        {
+            var child = weaponsRoot.GetChild(i).gameObject;
+            if (child.activeInHierarchy)
+                childWeapons.Add(child);
+        }
+        return childWeapons;
+    }
 
     private void TryFuse()
     {
@@ -156,7 +168,7 @@ public class WeaponFusion : MonoBehaviour
         }
     }
 
-    private void Merge(string nameA, string nameB)
+    public void Merge(string nameA, string nameB)
     {
         nameA = NormalizeName(nameA);
         nameB = NormalizeName(nameB);

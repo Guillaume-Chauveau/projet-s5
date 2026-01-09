@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 184212828383838512}
   - component: {fileID: 8367646678181224038}
   - component: {fileID: 4399627387016502203}
+  - component: {fileID: 3186648141571955604}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5057,6 +5058,35 @@ MonoBehaviour:
   poisonParticles: {fileID: 8810446622070771179}
   freezeParticles: {fileID: 3092877175100013164}
   paralysisParticles: {fileID: 6521700670210671673}
+--- !u!114 &3186648141571955604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870280368312271127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 640ab8f61ae08974aae012a3607d6e48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  money: 0
+  moneyText: {fileID: 0}
+  hp: {fileID: 0}
+  vitesse: {fileID: 0}
+  stamina: {fileID: 0}
+  defense: {fileID: 0}
+  chance: {fileID: 0}
+  inventoryButtonPrefab: {fileID: 0}
+  inventoryButtonParent: {fileID: 0}
+  itemDPrefab: {fileID: 0}
+  itemDParent: {fileID: 0}
+  animatorInventory: {fileID: 0}
+  animatorItemDetails: {fileID: 0}
+  animatorInventoryButton: {fileID: 0}
+  animatorStats: {fileID: 0}
+  useItemButton: {fileID: 0}
+  content: []
 --- !u!1 &6606308994755852649
 GameObject:
   m_ObjectHideFlags: 0

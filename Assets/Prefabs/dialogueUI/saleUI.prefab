@@ -384,7 +384,7 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 375, y: 75}
+  m_CellSize: {x: 370, y: 75}
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
@@ -897,8 +897,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 229.36487, y: -1.4833984}
-  m_SizeDelta: {x: -487.7204, y: -29.034}
+  m_AnchoredPosition: {x: 232.65503, y: -1.4833984}
+  m_SizeDelta: {x: -481.1401, y: -29.034}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8656203903607977207
 CanvasRenderer:

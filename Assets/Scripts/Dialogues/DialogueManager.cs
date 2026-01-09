@@ -12,6 +12,8 @@ public class DialogueManager : MonoBehaviour
     public Text nameNPC;
     public Text NPCText;
 
+    public Text shopSentence;
+
     public GameObject sellButtonPrefab;
     public Transform sellButtonParent;
 
@@ -21,12 +23,19 @@ public class DialogueManager : MonoBehaviour
     public Animator animatorShop;
     public Animator animatorDialogue;
     public Animator animatorForgue;
+    public Animator animatorInventoryButton;
 
-    
+
+    private const int maxNbItems = 5;
 
     private Queue<string> sentences;
 
+    public bool isShopInitialize;
+
     public static DialogueManager instance;
+
+    public List<Items> itemsForThisLevel;
+    public List<int> nbItermsForThisLevel;
 
     private void Awake()
     {
@@ -38,6 +47,37 @@ public class DialogueManager : MonoBehaviour
         instance = this;
 
         sentences = new Queue<string>();
+        
+    }
+
+    List<Items> initializeItemsToSell(Items[] item)
+    {
+        List<Items> allItems = new List<Items>();
+        for (int i = 0; i < item.Length; i++)
+        {
+            for (int j = 0; j < item[i].value; j++)
+            {
+                allItems.Add(item[i]);
+            }
+        }
+
+        List<Items> alreadyHaveItems = new List<Items>();
+        for (int i = 0; i < 4; i++)
+        {
+            int rand = Random.Range(0, allItems.Count);
+            Items currentItem = allItems[rand];
+            while (alreadyHaveItems.Contains(currentItem))
+            {
+                rand = Random.Range(0, allItems.Count);
+                currentItem = allItems[rand];
+
+            }
+            alreadyHaveItems.Add(currentItem);
+            nbItermsForThisLevel.Add(Random.Range(1, maxNbItems));
+        }
+        itemsForThisLevel = alreadyHaveItems;
+        isShopInitialize = true;
+        return alreadyHaveItems;
     }
 
     void UpdateItemsToSell(Items[] item)
@@ -46,19 +86,44 @@ public class DialogueManager : MonoBehaviour
         {
             Destroy(sellButtonParent.GetChild(i).gameObject);
         }
-        for (int i = 0; i<item.Length; i++)
+
+        List<Items> items;
+        if (isShopInitialize != true)
         {
+            items= initializeItemsToSell(item);
+        }
+        else
+        {
+            items = itemsForThisLevel;
+        }
+        
+        for (int i = 0; i<4; i++)
+        {
+            Items currentItem = items[i];
+
+
             GameObject button = Instantiate(sellButtonPrefab, sellButtonParent);
             sellButtonItem buttonScript = button.GetComponent<sellButtonItem>();
-            buttonScript.itemName.text = item[i].name;
-            buttonScript.itemDescription.text = item[i].description;
-            buttonScript.itemSprite.sprite = item[i].image;
-            buttonScript.itemPrice.text = item[i].prix.ToString();
-
-            buttonScript.item = item[i];
-
-            button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.BuyItem(); });
+            buttonScript.itemName.text = currentItem.name;
+            buttonScript.itemDescription.text = currentItem.description;
+            buttonScript.itemSprite.sprite = currentItem.image;
+            buttonScript.itemPrice.text = currentItem.prix.ToString();
+            buttonScript.nbItem.text = nbItermsForThisLevel[i].ToString() ;
+            buttonScript.indexNbItem = i;
+            buttonScript.item = currentItem;
+            button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.BuyItem(item); });
         }
+    }
+
+    public void itemSold(Items[] item)
+    {
+        shopSentence.text = "Merci pour votre achat";
+        UpdateItemsToSell(item);
+    }
+
+    public void itemSoldOut()
+    {
+        shopSentence.text = "Désolé mon stokt est écoulé";
     }
 
     void UpdateWeaponToFuse(Items[] item)
@@ -69,15 +134,18 @@ public class DialogueManager : MonoBehaviour
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {
         if (isAShop){
+            animatorInventoryButton.SetBool("isHere", false);
             animatorShop.SetBool("isOpen", true);
             nameShop.text = dialogue.name; 
             UpdateItemsToSell(itemsToSell);
         }
-        if (isABS){
+        else if (isABS){
+            animatorInventoryButton.SetBool("isHere", false);
             animatorForgue.SetBool("isOpen", true);
             UpdateWeaponToFuse(weaponToFuse);
         }
         else {
+            animatorInventoryButton.SetBool("isHere", false);
             animatorDialogue.SetBool("isOpen", true);
             nameNPC.text = dialogue.name;
         }
@@ -118,6 +186,7 @@ public class DialogueManager : MonoBehaviour
 
     public void EndDialogue()
     {
+        animatorInventoryButton.SetBool("isHere", true);
         animatorShop.SetBool("isOpen", false);
         animatorDialogue.SetBool("isOpen", false);
     }

@@ -20,8 +20,20 @@ public class Player : Entity
 
     [Header("Fusion d'armes")]
     public KeyCode fusionKey = KeyCode.F;
-    public GameObject ak47Prefab; 
+    public GameObject ak47Prefab;
 
+    public static Player instance;
+
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Debug.LogWarning("Il y a plus d'une instance du joueur dans la scène");
+            return;
+        }
+
+        instance = this;
+    }
 
     public void Start()
     {
@@ -38,13 +50,57 @@ public class Player : Entity
         expMax = 60;
         niveauActuel = 1;
 
-        GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        if (GetComponent<PlayerHealth>() != null)
+        {
+            GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        }
     }
 
     public override void dealDammage(int dammage)
     {
         base.dealDammage(dammage);
+        if (GetComponent<PlayerHealth>() != null)
+        {
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+
+    }
+
+    public override void healDammage(int heal)
+    {
+        base.healDammage(heal);
+        if (GetComponent<PlayerHealth>() != null) { 
         GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+
+    }
+
+    public override void dealDammageMalus(int damage)
+    {
+        base.dealDammageMalus(damage);
+        if (GetComponent<PlayerHealth>() != null)
+        {
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+    }
+    public override void addDef(int bonusDef)
+    {
+        base.addDef(bonusDef);
+    }
+
+    public override void addSpeed(float bonusSpeed)
+    {
+        base.addSpeed(bonusSpeed);
+    }
+
+    public override void replenishStamina(float bonusStamina)
+    {
+        base.replenishStamina(bonusStamina);
+    }
+
+    public override void addLuck(int bonusLuck)
+    {
+        base.addLuck(bonusLuck);
     }
 
     public override void death()

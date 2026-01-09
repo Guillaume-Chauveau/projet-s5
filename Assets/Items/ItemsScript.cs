@@ -9,7 +9,11 @@ public class Items : ScriptableObject
     public string description;
     public Sprite image;
     public int hpRecovered;
-    public int attackBonus;
     public int prix;
-    public int speedBonus;
+    public float speedBonus;
+    public int damageMalus;
+    public float staminaBonus;
+    public int defBonus;
+    public int luckBonus;
+    public int value;
 }

@@ -144,6 +144,14 @@ public class Player : Entity
         }
     }
 
+    public override void dealPoisonDammage(int dammage)
+    {
+        if (!invincibility){
+            base.dealPoisonDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+    }
+
     public override void death()
     {
 

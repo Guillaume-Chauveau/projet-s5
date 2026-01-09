@@ -13,6 +13,8 @@ public abstract class Entity : MonoBehaviour
     public float stamina;
     public float stamina_max;
 
+    public int poisonReduction = 1;
+
     
     [Header("Centralized Stats")]
     [SerializeField]
@@ -72,6 +74,17 @@ public abstract class Entity : MonoBehaviour
     {
         // Calculate damage after defense
         int damageTaken = Mathf.Max(1, dammage - def);
+        pv -= damageTaken;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void dealPoisonDammage(int dammage)
+    {
+        int damageTaken = dammage/poisonReduction;
         pv -= damageTaken;
 
         if (pv <= 0)

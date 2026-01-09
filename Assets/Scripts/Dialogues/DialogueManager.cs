@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -18,7 +19,6 @@ public class DialogueManager : MonoBehaviour
     public Transform sellButtonParent;
 
     public GameObject fuseButtonPrefab;
-    public Transform fuseButtonParent;
     public Transform fuseButtonParent;
 
     public Animator animatorShop;
@@ -37,6 +37,9 @@ public class DialogueManager : MonoBehaviour
 
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
+
+    // pour la fusion
+    public List<GameObject> weaponsToFuse = new List<GameObject>();
 
     private void Awake()
     {
@@ -140,7 +143,7 @@ public class DialogueManager : MonoBehaviour
                 Destroy(fuseButtonParent.GetChild(i).gameObject);
             }
         }
-        // 2. Trouver le script WeaponFusion
+        //Trouver le script WeaponFusion
         WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
         if (weaponFusion == null)
         {
@@ -149,7 +152,7 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        // 3. Récupérer la liste des armes
+        //Récupérer la liste des armes
         List<GameObject> weapons = weaponFusion.WeaponToFuse();
 
         if (weapons == null || weapons.Count == 0)
@@ -157,8 +160,8 @@ public class DialogueManager : MonoBehaviour
             shopSentence.text = "Aucune arme à fusionner";
             return;
         }
-
-        // 4. Pour chaque arme, créer un bouton et afficher son nom
+        Debug.LogWarning("Atelier: Liste des armes récupérée." + weapons.Count);
+        //Pour chaque arme, créer un bouton et afficher son nom
         foreach (GameObject weaponObj in weapons)
         {
             // Instancier le prefab (ArmeButtonPrefab assigné dans fuseButtonPrefab)
@@ -166,7 +169,15 @@ public class DialogueManager : MonoBehaviour
 
             // Récupérer le composant Text du bouton (ou de ses enfants)
             Text buttonText = newButton.GetComponentInChildren<Text>();
+            GameObject weaponForThisButton = weaponObj;
 
+
+            newButton.GetComponent<Button>().onClick.AddListener(() => 
+            {
+                // "this" fait référence au script DialogueManager actuel
+                this.SelectWeaponToFuse(weaponForThisButton); 
+            });
+            Debug.LogWarning("Atelier: Bouton créé pour l'arme : " + weaponObj.name);
             if (buttonText != null)
             {
                 // Récupérer le nom de l'objet arme
@@ -197,7 +208,18 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
-
+    public void SelectWeaponToFuse(GameObject weapon)
+    {
+        // 1. Modifier les variables du DialogueManager
+        weaponsToFuse.Add(weapon);
+        
+        // 2. Mettre à jour l'interface (exemple)
+        shopSentence.text = "Vous avez choisi : " + weapon.name;
+        
+        Debug.LogWarning("Variable modifiée ! Arme sélectionnée : " + weapon.name);
+        
+        // Ici tu peux ajouter d'autres logiques (calcul de prix, etc.)
+    }
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {
         if (isAShop){

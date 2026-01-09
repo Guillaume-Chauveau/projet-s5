@@ -245,7 +245,6 @@ GameObject:
   - component: {fileID: 5628660936861560898}
   - component: {fileID: 7358465446981465628}
   - component: {fileID: 7153706302485674809}
-  - component: {fileID: 8034730268034475944}
   m_Layer: 5
   m_Name: ArmeButtonPrefab
   m_TagString: Untagged
@@ -296,7 +295,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0.075653076, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -356,22 +355,16 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7358465446981465628}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
---- !u!114 &8034730268034475944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8348031183898130709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86dd74479ec5c9946b4115eb44211081, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UseButtonItem
-  itemName: {fileID: 5840083577587663298}
-  itemDescription: {fileID: 1943966300081944917}
-  itemSprite: {fileID: 1071604299419514488}
-  indexInventaire: 0
-  item: {fileID: 0}
-  manag: {fileID: 0}
+      m_Calls:
+      - m_Target: {fileID: 11500000, guid: ddb6f3ac7078c774b9f295974beed4c6, type: 3}
+        m_TargetAssemblyTypeName: UnityEditor.MonoScript, UnityEditor.CoreModule
+        m_MethodName: set_name
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: onClick
+          m_BoolArgument: 0
+        m_CallState: 2

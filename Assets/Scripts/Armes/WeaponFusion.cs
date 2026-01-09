@@ -88,18 +88,6 @@ public class WeaponFusion : MonoBehaviour
             }
         }
     }
-    public List<GameObject> WeaponToFuse()
-    {
-        // Récupère toutes les armes enfants actives
-        List<GameObject> childWeapons = new List<GameObject>();
-        for (int i = 0; i < weaponsRoot.childCount; i++)
-        {
-            var child = weaponsRoot.GetChild(i).gameObject;
-            if (child.activeInHierarchy)
-                childWeapons.Add(child);
-        }
-        return childWeapons;
-    }
 
 
     private GameObject LoadPrefabFromResources(string result)
@@ -117,7 +105,6 @@ public class WeaponFusion : MonoBehaviour
             GameObject pf = Resources.Load<GameObject>(p);
             if (pf != null)
             {
-                Debug.Log($"[WeaponFusion] Prefab '{result}' chargé depuis Resources/{p}");
                 return pf;
             }
         }
@@ -134,15 +121,22 @@ public class WeaponFusion : MonoBehaviour
     }
     public List<GameObject> WeaponToFuse()
     {
-        // Récupère toutes les armes enfants actives
-        List<GameObject> childWeapons = new List<GameObject>();
-        for (int i = 0; i < weaponsRoot.childCount; i++)
+        //on récupère player par son tag
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        // 1. Récupère tous les composants de type 'Weapon' (ou hérités)
+        // Le paramètre 'true' est important : il inclut aussi les objets DÉSACTIVÉS (ex: armes dans le dos)
+        Weapon[] foundWeapons = player.GetComponentsInChildren<Weapon>(true);
+
+        List<GameObject> weaponGameObjects = new List<GameObject>();
+
+        // 2. Pour chaque script trouvé, on récupère son GameObject
+        foreach (Weapon w in foundWeapons)
         {
-            var child = weaponsRoot.GetChild(i).gameObject;
-            if (child.activeInHierarchy)
-                childWeapons.Add(child);
+            weaponGameObjects.Add(w.gameObject);
         }
-        return childWeapons;
+
+        return weaponGameObjects;
     }
 
     private void TryFuse()

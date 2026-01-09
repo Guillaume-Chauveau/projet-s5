@@ -15,8 +15,8 @@ MonoBehaviour:
   spawn_rate: 1
   poolSpawn:
   - entity: {fileID: 3870176433642345376, guid: 7a10a5d747129eb4993d731ae935f9b3, type: 3}
-    proba_spawn: 1
+    proba_spawn: 0.5
   - entity: {fileID: 3870176433642345376, guid: 48a21672aef11754594f164e47756982, type: 3}
-    proba_spawn: 0.5
+    proba_spawn: 0.25
   - entity: {fileID: 3870176433642345376, guid: aea0bff5bb4200f4381bcfb704f18b91, type: 3}
-    proba_spawn: 0.5
+    proba_spawn: 0.25

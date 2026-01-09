@@ -35,9 +35,9 @@ AnimationClip:
     - time: 0.5
       value: {fileID: -3772868458599140213, guid: fcd1716e7e790e64e937e96f41e7a670, type: 3}
     - time: 0.5833333
-      value: {fileID: -8859071070502595128, guid: 881cd4907b9411347a0be524091f9f35, type: 3}
+      value: {fileID: -424929653, guid: 881cd4907b9411347a0be524091f9f35, type: 3}
     - time: 0.6666667
-      value: {fileID: 2990122378051729481, guid: 5308eb4ba86a6bb44bfc52c6a9922d39, type: 3}
+      value: {fileID: 1352458252, guid: 5308eb4ba86a6bb44bfc52c6a9922d39, type: 3}
     - time: 0.75
       value: {fileID: 3974363349240814516, guid: 8f8fbf9678ec9f64cbfc0490847767dd, type: 3}
     attribute: m_Sprite
@@ -69,8 +69,8 @@ AnimationClip:
     - {fileID: 3626629826592221038, guid: de0ee06603fff9f44ad1b9dca52d770c, type: 3}
     - {fileID: 8216792251281659930, guid: 619881bdba37fe1498cad71c8e990925, type: 3}
     - {fileID: -3772868458599140213, guid: fcd1716e7e790e64e937e96f41e7a670, type: 3}
-    - {fileID: -8859071070502595128, guid: 881cd4907b9411347a0be524091f9f35, type: 3}
-    - {fileID: 2990122378051729481, guid: 5308eb4ba86a6bb44bfc52c6a9922d39, type: 3}
+    - {fileID: -424929653, guid: 881cd4907b9411347a0be524091f9f35, type: 3}
+    - {fileID: 1352458252, guid: 5308eb4ba86a6bb44bfc52c6a9922d39, type: 3}
     - {fileID: 3974363349240814516, guid: 8f8fbf9678ec9f64cbfc0490847767dd, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
@@ -96,4 +96,25 @@ AnimationClip:
   m_EulerEditorCurves: []
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
-  m_Events: []
+  m_Events:
+  - time: 0.33333334
+    functionName: AE_MeleeHit
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.41666666
+    functionName: AE_MeleeHit
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0.5
+    functionName: AE_MeleeHit
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0

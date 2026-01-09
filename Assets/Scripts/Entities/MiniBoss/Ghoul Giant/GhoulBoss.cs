@@ -9,7 +9,7 @@ public class GhoulBoss : Entity
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
 
-    [Header("Configuration Arène (Spawn Zones)")]
+    [Header("Configuration Arène")]
     public float arenaMinX = -8f;
     public float arenaMaxX = 8f;
     public float arenaMinY = -4f;
@@ -27,36 +27,42 @@ public class GhoulBoss : Entity
     public float speedP2 = 4.5f;
     public float spellCooldownP2 = 3f;
     public int multiSpellCount = 6;
-    public float phaseTwoSpeedMulti = 1.5f; // Multiplicateur de vitesse en P2
-
+    
     [Header("Attaques Spéciales")]
-    public GameObject spellPrefab; // Le prefab du sort
+    public GameObject spellPrefab;
 
-    [Header("Effets Visuels (Hit & Death)")]
+    [Header("Effets Visuels")]
     public Color hitFlashColor = Color.red; 
     public float fadeOutDuration = 1.5f;    
 
     // États Internes
     private bool isPhaseTwo = false;
-    private bool isInvincible = false; // Durant la transition
+    private bool isInvincible = false;
     private bool isDead = false;
-    private bool isAttacking = false; // Bloque le mouvement si vrai
+    private bool isAttacking = false; // Bloque les mouvements pendant une attaque
     
     private float lastAttackTime;
     private float lastSpellTime;
-    private Vector2 wanderTarget; // Pour la P2
+    private Vector2 wanderTarget;
     private Coroutine flashCoroutine;
     private Color defaultColor;
+
+    // Gestion Animation via Play()
+    private string currentAnimState;
+    const string ANIM_IDLE = "Idle";
+    const string ANIM_WALK = "Walk";
+    const string ANIM_ATTACK = "Attack";
+    const string ANIM_CAST = "Cast";
+    const string ANIM_DEATH = "Death";
 
     protected void Start() 
     {
         base.Start(); 
         
+        // Initialisation des composants si non assignés
         if (!animator) animator = GetComponent<Animator>();
         if (!rb) rb = GetComponent<Rigidbody2D>();
         if (!spriteRenderer) spriteRenderer = GetComponent<SpriteRenderer>();
-        
-        // Sauvegarde couleur
         if (spriteRenderer) defaultColor = spriteRenderer.color;
         
         if(rb) {
@@ -70,70 +76,175 @@ public class GhoulBoss : Entity
 
     public override void Update() 
     {
-        if (isDead) return; 
-        // Note: isInvincible sert ici de "isInTransition" aussi
-        if (isInvincible) return; 
-        if (player == null) return;
-
-        float dist = Vector2.Distance(transform.position, player.position);
-
-        // 1. Gestion du Regard (Flip X)
-        if (!isAttacking)
-        {
-            float direction = (player.position.x > transform.position.x) ? 1f : -1f;
-            // On inverse le scale X selon la direction (ou spriteRenderer.flipX selon tes prefs)
-            if (player.position.x > transform.position.x) spriteRenderer.flipX = false;
-            else spriteRenderer.flipX = true;
+        // Sécurités
+        if (isDead) {
+            rb.linearVelocity = Vector2.zero;
+            return; 
         }
 
-        // 2. IA de Combat
+        // Si on est invincible (transition) ou en train d'attaquer, on ne bouge pas
+        if (isInvincible || isAttacking) {
+            rb.linearVelocity = Vector2.zero;
+            return; 
+        }
+
+        if (player == null) return;
+
+        // --- IA & LOGIQUE ---
+        float dist = Vector2.Distance(transform.position, player.position);
         float currentSpeed = isPhaseTwo ? speedP2 : speedP1;
         float currentSpellCD = isPhaseTwo ? spellCooldownP2 : spellCooldownP1;
 
-        if (!isAttacking)
+        // 1. Attaque Mêlée
+        if (dist <= attackRange && Time.time >= lastAttackTime + attackCooldown)
         {
-            // A. Attaque Mêlée
-            if (dist <= attackRange && Time.time >= lastAttackTime + attackCooldown)
+            StartCoroutine(PerformMeleeAttack());
+        }
+        // 2. Attaque Spell (Cast)
+        else if (Time.time >= lastSpellTime + currentSpellCD)
+        {
+            StartCoroutine(PerformCastAttack());
+        }
+        // 3. Mouvement
+        else
+        {
+            if (!isPhaseTwo)
             {
-                StartCoroutine(PerformMeleeAttack());
+                // Phase 1 : Chasing (Suit le joueur)
+                MoveTowards(player.position, currentSpeed);
             }
-            // B. Attaque Spell (Cast)
-            else if (Time.time >= lastSpellTime + currentSpellCD)
-            {
-                StartCoroutine(PerformCastAttack());
-            }
-            // C. Mouvement
             else
             {
-                animator.SetBool("Walk", true);
-
-                if (!isPhaseTwo)
-                {
-                    // Phase 1 : Chasing simple
+                // Phase 2 : Mouvement libre + Charge si proche
+                if (dist < 5f) 
                     MoveTowards(player.position, currentSpeed);
-                }
                 else
                 {
-                    // Phase 2 : Mouvement libre + Charge si proche
-                    if (dist < 5f) 
-                    {
-                        MoveTowards(player.position, currentSpeed);
-                    }
-                    else
-                    {
-                        MoveTowards(wanderTarget, currentSpeed);
-                        if (Vector2.Distance(transform.position, wanderTarget) < 0.5f)
-                        {
-                            PickNewWanderTarget();
-                        }
-                    }
+                    MoveTowards(wanderTarget, currentSpeed);
+                    if (Vector2.Distance(transform.position, wanderTarget) < 0.5f)
+                        PickNewWanderTarget();
                 }
             }
         }
     }
 
     // ===================================================================================
-    // DÉGÂTS & PHASE 2
+    // GESTION ANIMATION (PLAY)
+    // ===================================================================================
+
+    void ChangeAnimationState(string newState)
+    {
+        // Si l'animation est déjà en cours, on ne fait rien (évite le reset/stuttering)
+        if (currentAnimState == newState) return;
+
+        // Joue l'animation
+        animator.Play(newState);
+
+        // Met à jour l'état courant
+        currentAnimState = newState;
+    }
+
+    // ===================================================================================
+    // MOUVEMENTS & FLIP (CORRIGÉ)
+    // ===================================================================================
+
+    void MoveTowards(Vector2 target, float spd)
+    {
+        Vector2 dir = (target - (Vector2)transform.position).normalized;
+        rb.linearVelocity = dir * spd;
+
+        // Lance l'animation de marche
+        ChangeAnimationState(ANIM_WALK);
+
+        // GESTION DU FLIP (INVERSÉE)
+        // Si dir.x est négatif (gauche) -> Flip False (ou True selon ton sprite de base)
+        // J'ai inversé ici par rapport au code précédent.
+        if (dir.x < -0.1f) 
+        {
+            spriteRenderer.flipX = false; 
+        }
+        else if (dir.x > 0.1f) 
+        {
+            spriteRenderer.flipX = true;
+        }
+    }
+
+    void PickNewWanderTarget()
+    {
+        float x = Random.Range(arenaMinX, arenaMaxX);
+        float y = Random.Range(arenaMinY, arenaMaxY);
+        wanderTarget = new Vector2(x, y);
+    }
+
+    // ===================================================================================
+    // ATTAQUES (COROUTINES)
+    // ===================================================================================
+
+    IEnumerator PerformMeleeAttack() {
+        isAttacking = true;
+        rb.linearVelocity = Vector2.zero; 
+        
+        ChangeAnimationState(ANIM_ATTACK); 
+        
+        // Attente approximative de la durée de l'anim
+        yield return new WaitForSeconds(0.8f); 
+        
+        lastAttackTime = Time.time;
+        
+        // Reset pour permettre de rejouer Walk au prochain update
+        currentAnimState = ""; 
+        isAttacking = false;
+        ChangeAnimationState(ANIM_IDLE); 
+    }
+
+    IEnumerator PerformCastAttack() {
+        isAttacking = true;
+        rb.linearVelocity = Vector2.zero;
+
+        ChangeAnimationState(ANIM_CAST); 
+        
+        // Attente pour laisser l'anim se faire
+        yield return new WaitForSeconds(1.0f);
+
+        lastSpellTime = Time.time;
+
+        // Reset
+        currentAnimState = ""; 
+        isAttacking = false;
+        ChangeAnimationState(ANIM_IDLE);
+    }
+
+    // ===================================================================================
+    // ANIMATION EVENTS (FONCTIONS APPELÉES PAR L'ANIMATOR)
+    // ===================================================================================
+
+    // Event sur anim "Cast"
+    public void AE_SpawnSpell()
+    {
+        if (!isPhaseTwo) Instantiate(spellPrefab, player.position, Quaternion.identity);
+        else 
+        {
+            for (int i = 0; i < multiSpellCount; i++) SpawnSpellRandomly();
+        }
+    }
+
+    // Event sur anim "Attack"
+    public void AE_MeleeHit()
+    {
+        if(Vector2.Distance(transform.position, player.position) <= attackRange)
+        {
+            if(player.GetComponent<Entity>()) player.GetComponent<Entity>().dealDammage(15);
+        }
+    }
+
+    // Event sur la fin de l'anim "Death"
+    public void AE_EndDeath()
+    {
+        StartCoroutine(DeathFadeOut());
+    }
+
+    // ===================================================================================
+    // DÉGÂTS, TRANSITION & MORT
     // ===================================================================================
 
     public override void dealDammage(int damage) 
@@ -142,13 +253,13 @@ public class GhoulBoss : Entity
         
         base.dealDammage(damage); 
 
-        // Flash rouge
+        // Gestion du Flash Hit
         if (spriteRenderer && gameObject.activeInHierarchy && pv > 0) {
             if (flashCoroutine != null) StopCoroutine(flashCoroutine);
             flashCoroutine = StartCoroutine(HitFlashRoutine());
         }
 
-        // Trigger Phase 2 (50% HP)
+        // Trigger Phase 2 (si 50% HP)
         if (!isPhaseTwo && pv <= pv_max * 0.5f) 
         {
             StartCoroutine(PhaseTwoTransitionSequence());
@@ -164,16 +275,14 @@ public class GhoulBoss : Entity
     }
 
     IEnumerator PhaseTwoTransitionSequence() {
-        Debug.Log("BOSS: TRANSITION PHASE 2");
         isPhaseTwo = true;
-        isInvincible = true; // Devient invincible
-        isAttacking = false; // Reset attack state
+        isInvincible = true; 
+        isAttacking = false; 
         rb.linearVelocity = Vector2.zero; 
         
-        animator.SetBool("Walk", false);
-        animator.Play("Cast"); // Animation de rage/transformation
+        ChangeAnimationState(ANIM_CAST); // Anim de rage
 
-        // Pluie de sorts décorative durant la transition
+        // Effets visuels
         for (int i = 0; i < 10; i++) {
             SpawnSpellRandomly();
             yield return new WaitForSeconds(0.15f);
@@ -181,97 +290,8 @@ public class GhoulBoss : Entity
         
         yield return new WaitForSeconds(1.0f); 
 
-        // Fin transition
         isInvincible = false;
-        // On booste un peu la vitesse si voulu, ou géré par les variables speedP2
-    }
-
-    // ===================================================================================
-    // ATTAQUES (COROUTINES)
-    // ===================================================================================
-
-    IEnumerator PerformMeleeAttack() {
-        isAttacking = true;
-        rb.linearVelocity = Vector2.zero; 
-        animator.SetBool("Walk", false);
-        animator.Play("Attack"); // Assure-toi que le nom est exact dans l'Animator
-        
-        // On attend la fin de l'anim (ou on laisse l'Animation Event gérer les dégâts)
-        // Ici je mets un délai de sécurité pour débloquer l'état "isAttacking"
-        yield return new WaitForSeconds(1.0f); 
-        
-        lastAttackTime = Time.time;
-        isAttacking = false;
-    }
-
-    IEnumerator PerformCastAttack() {
-        isAttacking = true;
-        rb.linearVelocity = Vector2.zero;
-        animator.SetBool("Walk", false);
-        animator.Play("Cast");
-        
-        // Le spawn du sort se fera via l'Animation Event "AE_SpawnSpell"
-        // Délai de sécurité
-        yield return new WaitForSeconds(1.0f);
-
-        lastSpellTime = Time.time;
-        isAttacking = false;
-    }
-
-    // ===================================================================================
-    // ANIMATION EVENTS (Requis pour la synchro)
-    // ===================================================================================
-
-    // À mettre sur l'animation "Cast" à la frame précise du lancer
-    public void AE_SpawnSpell()
-    {
-        if (!isPhaseTwo)
-        {
-            // P1 : Spawn exactement sur le joueur
-            Instantiate(spellPrefab, player.position, Quaternion.identity);
-        }
-        else
-        {
-            // P2 : Multiples spells aléatoires
-            for (int i = 0; i < multiSpellCount; i++)
-            {
-                SpawnSpellRandomly();
-            }
-        }
-    }
-
-    // À mettre sur l'animation "Attack" au moment de l'impact (Optionnel si tu veux être précis)
-    public void AE_MeleeHit()
-    {
-        if(Vector2.Distance(transform.position, player.position) <= attackRange)
-        {
-            // Applique les dégâts au joueur (si le joueur a une classe Entity)
-            if(player.GetComponent<Entity>())
-                 player.GetComponent<Entity>().dealDammage(15);
-        }
-    }
-
-    // À mettre à la fin de l'animation "Death"
-    public void AE_EndDeath()
-    {
-        StartCoroutine(DeathFadeOut());
-    }
-
-    // ===================================================================================
-    // OUTILS & MORT
-    // ===================================================================================
-
-    void MoveTowards(Vector2 target, float spd)
-    {
-        Vector2 dir = (target - (Vector2)transform.position).normalized;
-        rb.linearVelocity = dir * spd;
-    }
-
-    void PickNewWanderTarget()
-    {
-        float x = Random.Range(arenaMinX, arenaMaxX);
-        float y = Random.Range(arenaMinY, arenaMaxY);
-        wanderTarget = new Vector2(x, y);
+        currentAnimState = ""; // Reset pour débloquer le mouvement
     }
 
     void SpawnSpellRandomly()
@@ -284,42 +304,31 @@ public class GhoulBoss : Entity
     void Die() {
         isDead = true;
         rb.linearVelocity = Vector2.zero;
-        GetComponent<Collider2D>().enabled = false; // Désactive les collisions
+        GetComponent<Collider2D>().enabled = false; 
         if(flashCoroutine != null) StopCoroutine(flashCoroutine);
-        spriteRenderer.color = defaultColor; // Reset couleur
+        spriteRenderer.color = defaultColor; 
 
-        animator.Play("Death");
-        // Le fade out sera lancé par l'event AE_EndDeath, ou par sécurité ici :
-        // StartCoroutine(DeathFadeOut()); 
+        ChangeAnimationState(ANIM_DEATH);
     }
 
     IEnumerator DeathFadeOut() {
-        // Optionnel : attendre un peu avant de fade
-        // yield return new WaitForSeconds(0.5f);
-
         float elapsed = 0f;
         Color startColor = spriteRenderer.color;
-        
         while (elapsed < fadeOutDuration) {
             elapsed += Time.deltaTime;
             float newAlpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration);
             spriteRenderer.color = new Color(startColor.r, startColor.g, startColor.b, newAlpha);
             yield return null; 
         }
-
-        // LootBag comme sur le Dark Knight
         if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position);
-        
         Destroy(gameObject);
     }
 
     void OnDrawGizmosSelected() {
-        Gizmos.color = Color.magenta; // Couleur différente du Dark Knight
+        Gizmos.color = Color.magenta;
         Vector3 center = new Vector3((arenaMinX + arenaMaxX) / 2, (arenaMinY + arenaMaxY) / 2, 0);
         Vector3 size = new Vector3(Mathf.Abs(arenaMaxX - arenaMinX), Mathf.Abs(arenaMaxY - arenaMinY), 1);
         Gizmos.DrawWireCube(center, size);
-        
-        // Range d'attaque
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRange);
     }

@@ -17,6 +17,7 @@ public class Player : Entity
     public Animator animator;
     public SpriteRenderer sprite;
     public StaminaBar staminaBar;
+    public CameraShake camShake;
 
     public float lastDash = 0;
     public float dashCoolDown = 0.25f;
@@ -130,13 +131,19 @@ public class Player : Entity
         }
 
         PositionnerEnCercle();
-    }
+}
 
     public override void dealDammage(int dammage)
     {
         if (!invincibility){
             base.dealDammage(dammage);
             GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.15f, 0.3f);
         }
     }
 

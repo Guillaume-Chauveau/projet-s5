@@ -80,6 +80,55 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
+    public virtual void healDammage(int heal)
+    {
+        if (pv + heal < pv_max)
+        {
+            pv += heal;
+        }
+        else
+        {
+            pv = pv_max;
+        }
+    }
+
+    public virtual void dealDammageMalus(int damage)
+    {
+        pv -= damage;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void addDef(int bonusDef)
+    {
+        def += bonusDef;
+    }
+
+    public virtual void addSpeed (float bonusSpeed)
+    {
+        speed += bonusSpeed;
+    }
+
+    public virtual void replenishStamina(float bonusStamina)
+    {
+        if (stamina + bonusStamina < stamina_max)
+        {
+            stamina += bonusStamina;
+        }
+        else
+        {
+            stamina = stamina_max;
+        }
+    }
+
+    public virtual void addLuck(int bonusLuck)
+    {
+        luck += bonusLuck;
+    }
+
     public virtual void death()
     {
         // retire les effet a la mort

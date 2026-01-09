@@ -1,5 +1,66 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2876268783334225856
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2059772307283925016}
+  - component: {fileID: 7365785436477615524}
+  m_Layer: 0
+  m_Name: Inventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2059772307283925016
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2876268783334225856}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.272394, y: 1.4909681, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6940149691553074657}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7365785436477615524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2876268783334225856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 640ab8f61ae08974aae012a3607d6e48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  money: 300
+  moneyText: {fileID: 0}
+  hp: {fileID: 0}
+  vitesse: {fileID: 0}
+  stamina: {fileID: 0}
+  defense: {fileID: 0}
+  chance: {fileID: 0}
+  inventoryButtonPrefab: {fileID: 7880403084522396589, guid: e376321413693914b8ed526f564b8a62, type: 3}
+  inventoryButtonParent: {fileID: 0}
+  itemDPrefab: {fileID: 1860558522290782128, guid: 4a7455153518e8d429b0e4a46003b39c, type: 3}
+  itemDParent: {fileID: 0}
+  animatorInventory: {fileID: 0}
+  animatorItemDetails: {fileID: 0}
+  animatorInventoryButton: {fileID: 0}
+  animatorStats: {fileID: 0}
+  useItemButton: {fileID: 0}
+  content: []
 --- !u!1 &3231961026632705558
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,7 +247,6 @@ GameObject:
   - component: {fileID: 184212828383838512}
   - component: {fileID: 8367646678181224038}
   - component: {fileID: 4399627387016502203}
-  - component: {fileID: 3822083591575749162}
   m_Layer: 13
   m_Name: Player
   m_TagString: Player
@@ -207,6 +267,7 @@ Transform:
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2059772307283925016}
   - {fileID: 9116407485045466119}
   - {fileID: 4982346284774709482}
   - {fileID: 4195915764513677217}
@@ -5232,22 +5293,6 @@ MonoBehaviour:
   freezeParticles: {fileID: 3092877175100013164}
   paralysisParticles: {fileID: 6521700670210671673}
   uiManager: {fileID: 0}
---- !u!114 &3822083591575749162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4870280368312271127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff5c8bd0ec2b29a4ca5e8c2ca4ebcd1d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  maxHealth: 100
-  currentHealth: 0
-  player: {fileID: 2941748055675796398}
-  healthBar: {fileID: 1607103832797396375}
 --- !u!1 &6606308994755852649
 GameObject:
   m_ObjectHideFlags: 0
@@ -5538,17 +5583,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
---- !u!114 &1607103832797396375 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8173464841450371253, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
-  m_PrefabInstance: {fileID: 7431061002088973602}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dac4635152072f049927380fa82d728f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!114 &3766780755743035730 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6009532259220247664, guid: 1b617de51993459458f61f9c78674ab7, type: 3}

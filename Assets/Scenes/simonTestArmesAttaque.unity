@@ -3922,6 +3922,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: weaponPivotEpeeOrGeant
       objectReference: {fileID: 0}
+    - target: {fileID: 1418799731855829851, guid: 5cf6199c7eb1b5447aecc7265e93b847, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2937289186285271771, guid: 5cf6199c7eb1b5447aecc7265e93b847, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.15129805
@@ -4167,6 +4171,10 @@ PrefabInstance:
     - target: {fileID: 6457834134920149392, guid: cd9f3b408ec90ef468353a341792216f, type: 3}
       propertyPath: m_Name
       value: weaponPivotFauxPrimordial
+      objectReference: {fileID: 0}
+    - target: {fileID: 6457834134920149392, guid: cd9f3b408ec90ef468353a341792216f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8098212264069918258, guid: cd9f3b408ec90ef468353a341792216f, type: 3}
       propertyPath: m_LocalPosition.x

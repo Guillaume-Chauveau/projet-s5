@@ -6,9 +6,9 @@ using UnityEngine.Tilemaps;
 public class Fireball : Bullet
 {
     private Animator animator;
-    [Header("Effet à appliquer au contact (optionnel)")]
+    /*[Header("Effet à appliquer au contact (optionnel)")]
     public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
-    public int effectStacks = 1;
+    public int effectStacks = 1;*/
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

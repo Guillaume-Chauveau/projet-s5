@@ -7,7 +7,6 @@ public class EnnemiIdleState : EnnemiState
 
     public override void Enter()
     {
-        Debug.Log("entre en Idle");
         ennemi.JouerAnimation("Idle");
     }
 
@@ -18,11 +17,9 @@ public class EnnemiIdleState : EnnemiState
         }
 
         float distance = Vector2.Distance(ennemi.transform.position, ennemi.joueur.transform.position);
-        Debug.Log("Distance joueur = " + distance);
 
         if (distance <= ennemi.distanceDetection)
         {
-            Debug.Log(" Changement vers Chase");
             ennemi.ChangerEtat(new EnnemiChaseState(ennemi));
         }
     }

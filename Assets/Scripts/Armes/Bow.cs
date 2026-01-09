@@ -13,14 +13,22 @@ public class Bow : DistanceWeapon
         mainCamera = Camera.main;
         nextFireTime = 0;
         animator = GetComponent<Animator>();
+        renderer = GetComponentInChildren<Renderer>();
+        if (renderer != null){
+            renderer.enabled = false;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
         updateOrientation();
+        
         if (Time.time >= nextFireTime)
         {
+            if (renderer != null){
+                renderer.enabled = true;
+            }
             nextFireTime = Time.time + cooldown;
             animator.SetTrigger("shoot");
             

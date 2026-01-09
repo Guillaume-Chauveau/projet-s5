@@ -1,0 +1,8 @@
+{
+  "combinations": [
+    {
+      "inputs": ["WeaponPivotEpee", "FireballShooter"],
+      "result": "WeaponPivotEpeeFeu"
+    }
+  ]
+}

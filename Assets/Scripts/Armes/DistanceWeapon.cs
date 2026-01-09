@@ -5,7 +5,13 @@ public class DistanceWeapon : Weapon
 {
     // Variables for the stats of the weapon
     public int bulletSpeed;
-    
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    public int effectStacks = 1;
+    public int nbRebonds;
+    public bool useBulletDistance;
+    public int bulletDistance;
+
+
     // Variables for functionning
     public Camera mainCamera;
     protected Transform shootPoint;
@@ -16,17 +22,23 @@ public class DistanceWeapon : Weapon
     protected float angle;
     protected Vector2 direction;
     protected float nextFireTime;
+    protected Renderer renderer;
 
     void Start()
     {
         shootPoint = transform.Find("shootPoint");
         if (shootPoint == null)
         {
-            Debug.LogError("ShootPoint not found! Please create an empty GameObject named 'ShootPoint' as a child of the weapon.");
+            Debug.LogError("ShootPoint not found! Please create an empty GameObject named 'shootPoint' as a child of the weapon.");
         }
         mainCamera = Camera.main;
         nextFireTime = 0;
         animator = GetComponent<Animator>();
+        renderer = GetComponentInChildren<Renderer>();
+        if (renderer != null)
+        {
+            renderer.enabled = false;
+        }
     }
 
     /*public DistanceWeapon(string name, int level, int damage, int cooldown, int bulletSpeed, float critical)
@@ -44,6 +56,10 @@ public class DistanceWeapon : Weapon
         updateOrientation();
         if (Time.time >= nextFireTime)
         {
+            if (renderer != null)
+            {
+                renderer.enabled = true;
+            }
             attack();
             nextFireTime = Time.time + cooldown;
         }
@@ -87,6 +103,15 @@ public class DistanceWeapon : Weapon
             bulletScript.damage = damage;
             bulletScript.speed = bulletSpeed;
             bulletScript.direction = direction;
+            if (effectOnHitPrefab != null)
+            {
+                bulletScript.effectOnHitPrefab = effectOnHitPrefab;
+                bulletScript.effectStacks = effectStacks;
+            }
+            bulletScript.rebondsRestants = nbRebonds;
+            bulletScript.useBulletDistance = useBulletDistance;
+            bulletScript.bulletDistance = bulletDistance;
+            
         }
         else
         {
@@ -95,6 +120,10 @@ public class DistanceWeapon : Weapon
         if (rb != null)
         {
             rb.linearVelocity = shootPoint.right * bulletSpeed;
+        }
+        if (renderer != null)
+        {
+            renderer.enabled = false;
         }
     }
 

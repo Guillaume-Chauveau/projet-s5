@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 2
   name: Hard candy
-  description: Un bonbon qui vous rend dure comme de la pierre
+  description: Un bonbon qui vous rend dure comme de la pierre (defense)
   image: {fileID: -5933487527140289070, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
   hpRecovered: 0
-  attackBonus: 5
   prix: 20
+  speedBonus: 0
+  damageMalus: 0
+  staminaBonus: 0
+  defBonus: 20
+  luckBonus: 0
+  value: 15

@@ -7,7 +7,6 @@ public class DialogueTrigger : MonoBehaviour
 
     public bool isInRange;
 
-    private Text interactUI;
 
     public Items[] itemsToSell;
     public Items[] weaponToFuse; /*les armes ne sont pas des items, je ne sait pas encore comment elles sont gérer */
@@ -28,7 +27,6 @@ public class DialogueTrigger : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isInRange = true;
-            interactUI.enabled = true;
         }
     }
 
@@ -37,9 +35,11 @@ public class DialogueTrigger : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             isInRange = false;
-            interactUI.enabled = false;
+            Debug.LogWarning("le nombre d'enfant");
+            DialogueManager.instance.EndDialogue();
         }
     }
+ 
  
     void TriggerDialogue()
     {

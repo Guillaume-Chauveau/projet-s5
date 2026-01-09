@@ -8,7 +8,7 @@ public class onWallState : PlayerState
     public onWallState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
-        Debug.Log("Le joueur entre dans l'état onWall.");
+        //Debug.Log("Le joueur entre dans l'état onWall.");
 
         player.direction = - player.direction;
         player.lastDash = 0;
@@ -32,7 +32,7 @@ public class onWallState : PlayerState
 
     public override void Exit()
     {
-        Debug.Log("Le joueur quitte l'état onWall.");
+        //Debug.Log("Le joueur quitte l'état onWall.");
     }
 
 

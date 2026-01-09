@@ -295,6 +295,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   equippedWeaponAnimator: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 06000fb3d5a89ad46ab3b8d75eb7a406, type: 3}
   camera: {fileID: 0}
 --- !u!1 &6176789768140159062
 GameObject:

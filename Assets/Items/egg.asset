@@ -14,9 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 4
   name: egg
-  description: egg
+  description: 'egg '
   image: {fileID: 7594831288929962155, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
   hpRecovered: 1
-  attackBonus: 0
-  prix: 0
+  prix: 100
   speedBonus: 0
+  damageMalus: 0
+  staminaBonus: 0
+  defBonus: 0
+  luckBonus: 0
+  value: 1

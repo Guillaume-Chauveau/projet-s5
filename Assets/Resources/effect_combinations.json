@@ -1,0 +1,16 @@
+{
+  "combinations": [
+    {
+      "inputs": ["effet_Brulure", "effet_Gel"],
+      "result": "effet_BrulureGel"
+    },
+    {
+      "inputs": ["effet_Brulure", "effet_paralysi"],
+      "result": "effet_BrulurePara"
+    },
+    {
+      "inputs": ["effet_Gel", "effet_paralysi"],
+      "result": "effet_ParaGel"
+    }
+  ]
+}

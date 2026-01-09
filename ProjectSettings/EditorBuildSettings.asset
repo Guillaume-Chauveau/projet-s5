@@ -26,6 +26,39 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/scene_marchand.unity
     guid: bc7b1d3a242a28040ac6c077ba4b3db2
+  - enabled: 0
+    path: Assets/Demo/Demo2/Menus/WeaponSelect.unity
+    guid: c0934934a55ed654ebf80d72ea3a5989
+  - enabled: 0
+    path: Assets/Demo/Demo2/villageDemo.unity
+    guid: 14fa2ae14ca1aa64aa9d3e8648107525
+  - enabled: 0
+    path: Assets/Demo/Demo2/level1.unity
+    guid: fdadb01e87bdccd45921095080617f55
+  - enabled: 0
+    path: Assets/Demo/Demo2/Demo2.unity
+    guid: 6164c59ad3fd2b84cbfd9463e4238435
+  - enabled: 0
+    path: Assets/Demo/Demo2/Menus/MainMenu.unity
+    guid: 6480d0eddd161034981395818d80853d
+  - enabled: 0
+    path: Assets/Demo/Demo2/marchant.unity
+    guid: e921fd715a41cb745b8644dc61dcf1bb
+  - enabled: 1
+    path: Assets/Scenes/FinalGame/level.unity
+    guid: 38331e57b9faf4f4d99c8813a9cef8d5
+  - enabled: 1
+    path: Assets/Scenes/FinalGame/marchant.unity
+    guid: c47ea683035f98041931050a6d17eab9
+  - enabled: 1
+    path: Assets/Scenes/FinalGame/village.unity
+    guid: 785a5761fa703b549a53618e3503201d
+  - enabled: 1
+    path: Assets/Scenes/FinalGame/Boss1.unity
+    guid: 491ebf01840f4b84a8efadf3f99f516e
+  - enabled: 1
+    path: Assets/Scenes/FinalGame/Boss2.unity
+    guid: 58d678a7b6c327244923e04d3a83485c
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

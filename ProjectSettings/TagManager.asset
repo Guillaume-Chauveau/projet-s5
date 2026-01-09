@@ -6,6 +6,10 @@ TagManager:
   tags:
   - Enemy
   - BaliseLevel
+  - BaliseShop
+  - BaliseStart
+  - playerHealthBarUI
+  - weaponsList
   layers:
   - Default
   - TransparentFX

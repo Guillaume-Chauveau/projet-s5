@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &933466575441464812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 783760431330982218}
+  - component: {fileID: 2022189402122760207}
+  - component: {fileID: 2247521516346298732}
+  - component: {fileID: 6713090647437764707}
+  - component: {fileID: 4477126945460807416}
+  m_Layer: 0
+  m_Name: MeteoManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &783760431330982218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.06408, y: -1.26215, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2022189402122760207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70eaa34f7582b9c45bf1dc3b36a24f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeatherManager
+  currentWeather: 0
+  minDuration: 10
+  maxDuration: 30
+  stormController: {fileID: 0}
+  meteorController: {fileID: 0}
+--- !u!114 &2247521516346298732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e30cb5945bf3d4cafeb7808143405a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StormController
+  lightningPrefabs:
+  - {fileID: 1348367743396385686, guid: 694763cbb2597f242957abc70b1e9407, type: 3}
+  - {fileID: 5699288265182656742, guid: dd0a65109c1d3ed4ca9063dc85cb37f1, type: 3}
+  cam: {fileID: 0}
+  minSpawnRate: 0.5
+  maxSpawnRate: 2
+  edgePadding: 1
+--- !u!114 &6713090647437764707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdec338d1c8d6574d963c28040c5c5b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeteorShowerController
+  meteorPrefabs:
+  - {fileID: 3544407521487427617, guid: 4a9567e401b718e46926246915e269f7, type: 3}
+  cam: {fileID: 0}
+  minMeteors: 5
+  maxMeteors: 10
+  spawnInterval: 0.3
+  edgePadding: 1
+  spawnDistance: 15
+--- !u!114 &4477126945460807416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 452695a36ecf27c44b7726bafc1edec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RainController
+  rainParticleSystem: {fileID: 4440884007461301654, guid: b08bc3531d282c042886ac35411472d6, type: 3}

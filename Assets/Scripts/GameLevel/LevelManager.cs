@@ -6,21 +6,28 @@ using System.Collections.Generic;
 
 public class LevelManager : MonoBehaviour
 {
+    public float waveDuration = 120;
 
-    public State currentState;
+    public Phase currentState;
     public List<LevelData> datas;
+    public int mapWidth = 100;
+    public int mapHeight = 100;
 
     private Player player;
 
     public static LevelManager Instance;
 
+    public int numPhase = 0;
+    public int numBoss = 0;
+    public int numShop = 0; 
     void Awake()
     {
 
         // Empêche les duplicatas au changement de scène
 
         GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
-        if (balise == null)
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null)
         {
             Destroy(gameObject);
         }
@@ -33,7 +40,6 @@ public class LevelManager : MonoBehaviour
         if (Instance == null)
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
-            player.resetSave();
         }
 
         Instance = this;
@@ -43,10 +49,13 @@ public class LevelManager : MonoBehaviour
 
     public void Start()
     {
-        currentState = new WavePhase(datas[0]);
+        WavePhase s = new WavePhase(datas[0],this);
+        s.waveDuration = waveDuration;
+        currentState = s;
+        currentState.Enter();
     }
 
-    public void ChangeState(State newState)
+    public void ChangeState(Phase newState)
     {
         if (currentState != null)
             currentState.Exit();
@@ -61,6 +70,71 @@ public class LevelManager : MonoBehaviour
     {
         if (currentState != null)
             currentState.Update();
+        else
+            Debug.Log("pas de Phase");
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null)
+        {
+            Destroy(gameObject);
+        }
     }
+
+    public void StartWave()
+    {
+        int i = numPhase;
+        if (i >= datas.Count)
+        {
+            Debug.Log("Plus de phases.");
+            Debug.Log(datas.Count);
+            Debug.Log(i);
+            return;
+        }
+
+        WavePhase wave = new WavePhase(datas[i], this);
+        wave.waveDuration = waveDuration;
+        ChangeState(wave);
+    }
+
+
+    public void GoTOBossWave()
+    {
+        numBoss += 1;
+        numPhase -= 1;
+        switch (numBoss)
+        {
+            case 1:
+                // Instructions
+                BossPhase boss = new BossPhase("Boss1", this);
+                ChangeState(boss);
+                break;
+
+            case 2:
+                // Instructions
+                BossPhase boss2 = new BossPhase("Boss2", this);
+                ChangeState(boss2);
+                break;
+
+            default:
+                // Instructions si aucune valeur ne correspond
+                break;
+        }
+    }
+
+    public void GoToNextWave()
+    {
+        numPhase += 1;
+
+        if ((numPhase) % 2 == 0 && numPhase/2 != numBoss){
+            GoTOBossWave();
+        }
+        else
+        {
+            StartWave();
+        }
+        
+    }
+
 
 }

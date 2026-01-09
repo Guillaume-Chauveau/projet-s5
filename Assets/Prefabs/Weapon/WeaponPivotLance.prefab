@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7948633208549637977}
   - component: {fileID: 2653345436285814111}
   m_Layer: 0
-  m_Name: WeaponPivotLance
+  m_Name: weaponPivotLance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

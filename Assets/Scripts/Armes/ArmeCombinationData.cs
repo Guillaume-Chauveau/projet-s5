@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic;
+
+[System.Serializable]
+public class ArmeCombinationData
+{
+    public List<Combination> combinations = new List<Combination>();
+
+    [System.Serializable]
+    public class Combination
+    {
+        public List<string> inputs = new List<string>();
+        public string result;
+    }
+}

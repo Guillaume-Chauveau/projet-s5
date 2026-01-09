@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Antoine Benjamin Pierrot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -21,6 +27,7 @@ public class GameOverManager : MonoBehaviour
 
     private void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
     {
+        /*
         if (scene.name == "MainMenu") 
         {
             gameOverUI = null; 
@@ -57,6 +64,7 @@ public class GameOverManager : MonoBehaviour
             // Message d'avertissement mis à jour
             Debug.LogWarning("GameOver UI not found in scene " + scene.name + ". Assurez-vous qu'il contient 'GameOver' ou 'gameover' dans son nom.");
         }
+        */
     }
 
     private void OnEnable()
@@ -74,6 +82,7 @@ public class GameOverManager : MonoBehaviour
         if (gameOverUI != null)
         {
             gameOverUI.SetActive(true);
+            Debug.LogWarning("OK OK OK.");
         }
         else
         {

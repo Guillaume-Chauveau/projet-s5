@@ -17,10 +17,9 @@ GameObject:
   - component: {fileID: 6023652676484994660}
   - component: {fileID: 386140464755496225}
   - component: {fileID: 6440608433882588298}
-  - component: {fileID: 3847346457438076286}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -130,7 +129,7 @@ Rigidbody2D:
   m_GameObject: {fileID: 5717362536602640970}
   m_BodyType: 1
   m_Simulated: 1
-  m_UseFullKinematicContacts: 1
+  m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
@@ -146,7 +145,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!60 &749766152005795017
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -177,7 +176,7 @@ PolygonCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -398,30 +397,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41e9da51e7557754ca815fb027ff4aee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
-  pv: 50
-  pv_max: 50
+  pv: 500
+  pv_max: 500
   pc: 0
   pc_max: 0
-  speed: 50
+  speed: 1
   def: 0
   luck: 0
   stamina: 0
   stamina_max: 0
+  statsDefinition: {fileID: 0}
+  applyStatsOnStart: 0
   data: {fileID: 0}
   direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
   animator: {fileID: 907942206745455630}
   player: {fileID: 0}
-  timeBetweenAttacks: 3
+  separationRadius: 1.5
+  separationSpeed: 2
+  timeBetweenAttacks: 2
+  timeBetweenAttacksP2: 0.6
   isClone: 0
-  damageMultiplier: 1
+  damageMultiplier: 1.2
+  phase2CloneCount: 5
+  attackAnimSpeedP2: 1.8
+  minTeleportDistance: 5
+  maxTeleportDistance: 15
+  teleportAnimSpeedP2: 2
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  spawnCheckRadius: 1
+  projectileSpeed: 12
+  projectileSpeedP2: 30
+  burstDelay: 0.25
   smallZonePrefab: {fileID: 3483239061359860200, guid: 470f49ffc7bfaaa428341a9c58b40120, type: 3}
   bigZonePrefab: {fileID: 2719037469274377496, guid: 6013bcdd4e5bb7b4495d604e4bfded27, type: 3}
   clonePrefab: {fileID: 7935032551690261749, guid: 23a3458cc8457ed43bc7d2fc761c5f6a, type: 3}
-  healVFX: {fileID: 0}
+  healVFX: {fileID: 3690377757899370875, guid: 887a4f384355f394fa3ffefb22a35855, type: 3}
   minionPrefab: {fileID: 0}
   minionCount: 4
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  arenaMin: {x: -24.1, y: -7.81}
+  arenaMax: {x: 11.5, y: 8.08}
+  isDead: 0
 --- !u!114 &6023652676484994660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -482,7 +500,7 @@ MonoBehaviour:
   height: 2
   canMove: 1
   maxSpeed: 1
-  gravity: {x: NaN, y: NaN, z: NaN}
+  gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -507,18 +525,3 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 1
   whenCloseToDestination: 0
   constrainInsideGraph: 0
---- !u!114 &3847346457438076286
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5717362536602640970}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32a472bc210fea24dac3b73457c3d1f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AIAgent
-  moveSpeed: 3
-  target: {fileID: 0}
-  stopDistanceThreshold: 1

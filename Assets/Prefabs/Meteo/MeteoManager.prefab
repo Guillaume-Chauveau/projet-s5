@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2022189402122760207}
   - component: {fileID: 2247521516346298732}
   - component: {fileID: 6713090647437764707}
+  - component: {fileID: 4477126945460807416}
   m_Layer: 0
   m_Name: MeteoManager
   m_TagString: Untagged
@@ -90,3 +91,16 @@ MonoBehaviour:
   spawnInterval: 0.3
   edgePadding: 1
   spawnDistance: 15
+--- !u!114 &4477126945460807416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 933466575441464812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 452695a36ecf27c44b7726bafc1edec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RainController
+  rainParticleSystem: {fileID: 4440884007461301654, guid: b08bc3531d282c042886ac35411472d6, type: 3}

@@ -2416,6 +2416,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+--- !u!198 &1670400061 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4440884007461301654, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+  m_PrefabInstance: {fileID: 1895801610}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1818827033
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2477,6 +2482,79 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd72ba6ecda47884b9d6dd8e54669e61, type: 3}
+--- !u!1001 &1895801610
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4811214356652799141, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 8927686964820776549, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_Name
+      value: rain
+      objectReference: {fileID: 0}
+    - target: {fileID: 8927686964820776549, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b08bc3531d282c042886ac35411472d6, type: 3}
 --- !u!1001 &63756845057163029
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2789,6 +2867,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: MeteoManager
       objectReference: {fileID: 0}
+    - target: {fileID: 2022189402122760207, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: rainChance
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2022189402122760207, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: clearChance
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 4477126945460807416, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: rainPrefab
+      value: 
+      objectReference: {fileID: 8927686964820776549, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+    - target: {fileID: 4477126945460807416, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: rainParticleSystem
+      value: 
+      objectReference: {fileID: 1670400061}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2821,7 +2915,7 @@ MonoBehaviour:
   maxMeteors: 10
   spawnInterval: 0.3
   edgePadding: 1
-  spawnDistance: 15
+  spawnDistance: 20
 --- !u!1001 &771859552730687831
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4425,3 +4519,4 @@ SceneRoots:
   - {fileID: 244542556}
   - {fileID: 688123768}
   - {fileID: 666243579}
+  - {fileID: 1895801610}

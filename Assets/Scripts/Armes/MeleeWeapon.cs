@@ -13,10 +13,6 @@ public class MeleeWeapon : Weapon
     // NOUVELLE RÉFÉRENCE: L'Animator de l'arme équipée (la Lance Enfant)
     public Animator equippedWeaponAnimator; 
     
-    // --- Audio ---
-    private AudioSource audioSource; // Pour jouer les sons d'attaque
-    public AudioClip attackSound; // Son d'attaque (peut être assigné dans l'inspecteur)
-    
     // --- Partie arme qui suit le cursor ---
     public Camera camera;
     private float angle;
@@ -40,15 +36,6 @@ public class MeleeWeapon : Weapon
 
         // Vérifier si l'arme équipée a le script HammerImpact
         hammerImpactScript = GetComponentInChildren<HammerImpact>();
-        
-        // Initialiser l'AudioSource
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null)
-        {
-            audioSource = gameObject.AddComponent<AudioSource>();
-            audioSource.playOnAwake = false;
-            audioSource.spatialBlend = 1f;
-        }
         
         // 1. Trouver le Collider sur le GameObject enfant (la Lance)
         // 'GetComponentInChildren' cherche le composant dans les enfants du Pivot.
@@ -112,9 +99,6 @@ public class MeleeWeapon : Weapon
 
         // Lance l'animation via l'Animator de l'ENFANT
         equippedWeaponAnimator.SetTrigger("Attack");
-        
-        // Jouer le son d'attaque
-        PlayAttackSound();
     }
 
     public void DoDamage()
@@ -222,18 +206,5 @@ public class MeleeWeapon : Weapon
                 // weaponCollider.enabled = false; 
             }
         }
-    }
-    
-    private void PlayAttackSound()
-    {
-        if (audioSource != null && attackSound != null)
-        {
-            audioSource.PlayOneShot(attackSound);
-        }
-    }
-    
-    public void PlayAttackSoundPublic()
-    {
-        PlayAttackSound();
     }
 }

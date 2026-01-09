@@ -19,6 +19,7 @@ public class DialogueManager : MonoBehaviour
 
     public GameObject fuseButtonPrefab;
     public Transform fuseButtonParent;
+    public Transform fuseButtonParent;
 
     public Animator animatorShop;
     public Animator animatorDialogue;
@@ -45,7 +46,6 @@ public class DialogueManager : MonoBehaviour
             return;
         }
         instance = this;
-
         sentences = new Queue<string>();
         
     }

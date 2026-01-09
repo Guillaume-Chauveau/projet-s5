@@ -19,7 +19,7 @@ public class LevelManager : MonoBehaviour
 
     public int numPhase = 0;
     public int numBoss = 0;
-
+    public int numShop = 0; 
     void Awake()
     {
 
@@ -135,5 +135,6 @@ public class LevelManager : MonoBehaviour
         }
         
     }
+
 
 }

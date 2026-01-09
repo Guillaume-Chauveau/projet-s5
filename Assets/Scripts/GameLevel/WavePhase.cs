@@ -56,9 +56,16 @@ public class WavePhase : Phase
         
         if(startingTimeWave + waveDuration < Time.time)
         {
-            ShopPhase nPhase = new ShopPhase(manager);
-            manager.ChangeState(nPhase);
+            GoToNextShop();
         }
+    }
+
+    public void GoToNextShop()
+    {
+        manager.numShop += 1;
+        ShopPhase nPhase = new ShopPhase(manager);
+        manager.ChangeState(nPhase);
+        
     }
 
     public override void Exit()

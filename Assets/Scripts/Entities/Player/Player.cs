@@ -124,6 +124,10 @@ public class Player : Entity
         }
 
         PositionnerEnCercle();
+
+        if (playerExperience != null) playerExperience.SetExp(expActuel);
+        if (playerExperience != null) playerExperience.SetExpToLevel(expMax);
+        if (playerExperience != null) playerExperience.SetLevel(niveauActuel);
     }
 
     public override void dealDammage(int dammage)
@@ -240,29 +244,30 @@ public class Player : Entity
             //temp loot systeme
             //LootWeapon();
             UILevelUp.Activate();
+            if (playerExperience != null) playerExperience.SetExp(expActuel);
+            if (playerExperience != null) playerExperience.SetExpToLevel(expMax);
+            if (playerExperience != null) playerExperience.SetLevel(niveauActuel);
 
         } else {
             expActuel += expRecup;
+            if (playerExperience != null) playerExperience.SetExp(expActuel);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collider) {
         if (collider.GetComponent<LootItem>() != null){
             if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
-                if (playerExperience != null) playerExperience.GainExperience(10);
-                else recupExp(10);
+                recupExp(10);
                 Destroy(collider.gameObject);
             }   
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
-                if (playerExperience != null) playerExperience.GainExperience(20);
-                else recupExp(20);
+                recupExp(20);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
-                if (playerExperience != null) playerExperience.GainExperience(30);
-                else recupExp(30);
+                recupExp(30);
                 Destroy(collider.gameObject);
             }
 

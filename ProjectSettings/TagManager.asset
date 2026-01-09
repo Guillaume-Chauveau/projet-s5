@@ -5,7 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - Enemy
-  - InteractUI
+  - BaliseLevel
+  - BaliseShop
+  - BaliseStart
+  - playerHealthBarUI
+  - weaponsList
   layers:
   - Default
   - TransparentFX

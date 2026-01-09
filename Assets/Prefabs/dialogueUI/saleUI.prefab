@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 70.92862, y: 136.2634}
+  m_AnchoredPosition: {x: 78.934, y: 150.2}
   m_SizeDelta: {x: 143.6129, y: 24.447}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1026252355015583619
@@ -536,7 +536,7 @@ GameObject:
   - component: {fileID: 2016233425600620482}
   - component: {fileID: 425084195148781590}
   m_Layer: 5
-  m_Name: dialogueSentences
+  m_Name: shopSentences
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -558,7 +558,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -205.45, y: -116.726654}
+  m_AnchoredPosition: {x: -205.45, y: -126.83}
   m_SizeDelta: {x: 410.9, y: 72.4533}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2016233425600620482
@@ -615,7 +615,7 @@ GameObject:
   - component: {fileID: 8042112500917343273}
   - component: {fileID: 364089312628258559}
   m_Layer: 5
-  m_Name: nomNPC
+  m_Name: nomSalesman
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -637,7 +637,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -322.69067, y: -54.444824}
+  m_AnchoredPosition: {x: -329.11, y: -67}
   m_SizeDelta: {x: 163.5842, y: 47.2038}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8042112500917343273
@@ -746,7 +746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.2, b: 0.2, a: 0.5686275}
+  m_Color: {r: 0.2, g: 0.2, b: 0.2, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -819,7 +819,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 171.38, y: 138.81}
+  m_AnchoredPosition: {x: 166.5, y: 153.31}
   m_SizeDelta: {x: 31.519, y: 30.659}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7789420685140383267
@@ -949,6 +949,22 @@ PrefabInstance:
     - target: {fileID: 1097024424585663682, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
       propertyPath: m_Name
       value: Button (Legacy)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4037627410547622312, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 130.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4037627410547622312, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 22.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4136627290700928100, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 164.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4136627290700928100, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 26.1
       objectReference: {fileID: 0}
     - target: {fileID: 6538009801310604617, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
       propertyPath: m_Pivot.x

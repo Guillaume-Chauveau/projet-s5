@@ -118,6 +118,11 @@ public class Weapon : MonoBehaviour
         level++;
     }
 
+    public virtual void addCooldown(float puissance)
+    {
+        // default: nothing
+    }
+
     protected virtual void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
     {
     }

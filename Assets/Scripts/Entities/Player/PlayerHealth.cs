@@ -12,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
         Player player = GetComponent<Player>();
         maxHealth = player.pv_max;
         currentHealth = player.pv;
+        healthBar = GameObject.Find("HealthBar").GetComponent<HealthBar>();
         healthBar.SetMaxHealth(maxHealth);
         healthBar.SetHealth(currentHealth);
     }
@@ -19,6 +20,11 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         // Test removed: enemy attacks now handle damage
+        GameObject healthBarObject = GameObject.FindWithTag("playerHealthBarUI");
+        if (healthBarObject != null)
+        {
+            HealthBar healthBar = healthBarObject.GetComponent<HealthBar>();
+        }
     }
 
     public void TakeDamage(int damage)

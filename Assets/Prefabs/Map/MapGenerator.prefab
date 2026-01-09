@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2464137299942475466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8615019008905864461}
+  - component: {fileID: 6876543534023332888}
+  m_Layer: 0
+  m_Name: MapGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8615019008905864461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2464137299942475466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6876543534023332888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2464137299942475466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be95f84a5a19cd04cbe659472b35e144, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::perlin
+  waterBiomeList:
+  - {fileID: 11400000, guid: c9d686bebec049a418f52efeeac51d5b, type: 2}
+  - {fileID: 11400000, guid: 7396ed6b27e196a4791916ada95045ac, type: 2}
+  - {fileID: 11400000, guid: ecc4bee2d973b3947b5c5a20c540d2b2, type: 2}
+  - {fileID: 11400000, guid: 58f4340a2a499e74d90b60fccf676d25, type: 2}
+  grassBiomeList:
+  - {fileID: 11400000, guid: 55df71249cb007d42a2c46b963ad1746, type: 2}
+  - {fileID: 11400000, guid: d39f6bd0cb49228428f07652d1a46309, type: 2}
+  - {fileID: 11400000, guid: 1ac57373ee1a5754bab4dcb2d38ea716, type: 2}
+  - {fileID: 11400000, guid: 27b8b706761004f4387749e548cf2377, type: 2}
+  obstacle1BiomeList:
+  - {fileID: 11400000, guid: f1ca3e004ec2fac4e972e14e0e7cc23c, type: 2}
+  - {fileID: 11400000, guid: a41217a7fb2e6fb46be7c244ed1d5aee, type: 2}
+  - {fileID: 11400000, guid: 37073d903389efe45996be1a3f592728, type: 2}
+  - {fileID: 11400000, guid: 7ac0b97c87d28c24cbe938d9ead8d85c, type: 2}
+  obstacle2BiomeList:
+  - {fileID: 11400000, guid: cfe158ac3ee108645aa6fb7bb51cee6f, type: 2}
+  - {fileID: 11400000, guid: caa755aa2eaa159468229762420ed705, type: 2}
+  - {fileID: 11400000, guid: dce9577dfcf90ac4cb5954d36ef94fd8, type: 2}
+  - {fileID: 11400000, guid: 3c4d8765d46771f498c03a63c35fbc04, type: 2}
+  obstacle3BiomeList:
+  - {fileID: 11400000, guid: 3794b8cdb8f48bb48977325f521b79c6, type: 2}
+  - {fileID: 11400000, guid: 3794b8cdb8f48bb48977325f521b79c6, type: 2}
+  - {fileID: 11400000, guid: 3794b8cdb8f48bb48977325f521b79c6, type: 2}
+  - {fileID: 11400000, guid: a01efcab86b8df94788d7b808a085c45, type: 2}
+  water: {fileID: 11400000, guid: 6b72098b493f27a4fba213de87d40156, type: 2}
+  grass: {fileID: 11400000, guid: b36c295d7cd1d5e47a8b2ac12b5d3bb1, type: 2}
+  obstacle1: {fileID: 11400000, guid: 5af2bb1a481730b438176e1c3b5ec438, type: 2}
+  obstacle2: {fileID: 11400000, guid: 1d4d98092115f734b8181071b220c604, type: 2}
+  obstacle3: {fileID: 11400000, guid: 0ba01379c3d2d51479ac129a51f3e277, type: 2}
+  tileMapGround: {fileID: 0}
+  tileMapObstacles: {fileID: 0}
+  tileMapWater: {fileID: 0}
+  tileMapDecorativeWater: {fileID: 0}

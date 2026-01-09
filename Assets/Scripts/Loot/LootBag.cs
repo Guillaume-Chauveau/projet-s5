@@ -7,11 +7,6 @@ public class LootBag : MonoBehaviour
 
     public GameObject droppedItemPrefab;
     public List<Loot> lootList = new List<Loot>();
-    
-    void Start()
-    {
-        lootList.Add(new Loot("ExpMoyen", 100));
-    }
 
     Loot GetDroppedItem()
     {
@@ -37,9 +32,23 @@ public class LootBag : MonoBehaviour
     public void InstantiateLoot(Vector3 spawnPosition)
     {
         Loot droppedItem = GetDroppedItem();
-        if(droppedItem != null)
+        if (droppedItem != null)
         {
+            string tagScript = droppedItem.lootName;
             GameObject lootGameObject = Instantiate(droppedItemPrefab, spawnPosition, Quaternion.identity);
+            var sr = lootGameObject.GetComponent<SpriteRenderer>();
+            if (sr != null) sr.sprite = droppedItem.lootSprite;
+
+            var lootItemComp = lootGameObject.GetComponent<LootItem>();
+            if (lootItemComp != null)
+            {
+                lootItemComp.LootItemType = tagScript;
+            }
+            else
+            {
+                Debug.LogWarning("Instantiated loot prefab missing LootItem component: " + lootGameObject.name);
+            }
+            Debug.Log("Dropped loot: " + tagScript);
         }
     }
 }

@@ -5,28 +5,28 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     // Référence à la fenêtre des paramètres (assignée dans l’inspecteur Unity)
-    public GameObject settingsWindow;
+    public GameObject settingsWindowBorder;
 
     // Méthode appelée lorsqu’on clique sur le bouton "Jouer"
     public void StartGame()
     {
         // Charge la scène principale du jeu nommée "DebugEnvironnement"
         // (la scène doit être ajoutée dans les Build Settings)
-        SceneManager.LoadScene("DebugEnvironnement");
+        SceneManager.LoadScene("WeaponSelect");
     }
 
     // Méthode appelée lorsqu’on clique sur le bouton "Paramètres"
     public void SettingsButton()
     {
         // Active la fenêtre des paramètres (rend l’objet visible)
-        settingsWindow.SetActive(true);
+        settingsWindowBorder.SetActive(true);
     }
 
     // Méthode appelée pour fermer la fenêtre des paramètres
     public void CloseSettingsWindow()
     {
         // Désactive la fenêtre des paramètres (la cache)
-        settingsWindow.SetActive(false);
+        settingsWindowBorder.SetActive(false);
     }
 
     // Méthode appelée lorsqu’on clique sur le bouton "Crédits"

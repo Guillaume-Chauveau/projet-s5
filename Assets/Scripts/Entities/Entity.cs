@@ -13,12 +13,15 @@ public abstract class Entity : MonoBehaviour
     public float stamina;
     public float stamina_max;
 
+    
     [Header("Centralized Stats")]
     [SerializeField]
     private CharacterStats statsDefinition;
 
     [SerializeField]
     private bool applyStatsOnStart;
+
+    
 
     public EntityData data;
     public Vector2 direction;
@@ -50,10 +53,13 @@ public abstract class Entity : MonoBehaviour
             effetManager = gameObject.AddComponent<effetManager>();
         }
 
+        
         if (applyStatsOnStart && statsDefinition != null)
         {
             ApplyCharacterStats(statsDefinition, true);
         }
+        
+
     }
 
     public virtual void Update()
@@ -130,12 +136,15 @@ public abstract class Entity : MonoBehaviour
         {
             effetManager.RemoveAllEffects();
         }
+        Destroy(gameObject);
     }
 
     public void stamRegen(float quantity)
     {
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);
     }
+
+
 
     public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
     {
@@ -225,4 +234,6 @@ public abstract class Entity : MonoBehaviour
         }
     }
 #endif
+
+
 }

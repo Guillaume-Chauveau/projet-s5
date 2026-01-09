@@ -14,6 +14,9 @@ public class Ennemi : Entity
     public float distanceDetection = 500000;
     public string nom = "";
     
+    public AudioSource monAudioSource;
+    public AudioClip sonDeMort;
+
     public GameObject bulletPrefab; 
 
     [Header("Centralized Stats")]
@@ -50,10 +53,17 @@ public class Ennemi : Entity
 
         RefreshRuntimeStats();
 
-     
-        joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
-        if (joueur == null)
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null)
+        {
+            joueur = playerGO.GetComponent<Player>();
+            if (joueur == null)
+                Debug.LogError("Le GameObject Player existe mais n'a pas de composant Player !");
+        }
+        else
+        {
             Debug.LogError("Aucun objet avec le Tag 'Player' trouvé !");
+        }
         agent = GetComponent<AIAgent>();
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
@@ -68,6 +78,7 @@ public class Ennemi : Entity
 
     public void Update()
     {
+        //joueur = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         if (etatActuel != null)
             etatActuel.Update();
     }
@@ -92,7 +103,7 @@ public class Ennemi : Entity
         if (animator == null) return;
 
         // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
-        string animationName = nom + "_" + etat;
+        string animationName = etat;
         Debug.Log(animationName);
 
         animator.Play(animationName,0);
@@ -103,8 +114,8 @@ public class Ennemi : Entity
         if (animator == null) return;
 
         // Exemple : "Gobelin_Idle", "Gobelin_Attack", "Squelette_Dead" ...
-        string animationName = nom + "_" + etat;
-        string oldAnimationName = nom + "_" + old_etat;
+        string animationName = etat;
+        string oldAnimationName = old_etat;
 
 
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
@@ -120,7 +131,7 @@ public class Ennemi : Entity
 
     public void dealDammage(int dammage)
     {
-        if(dammage >= pv)
+        if(dammage >= pv|| pv<=0)
         {
             this.death();
         }
@@ -152,9 +163,22 @@ public class Ennemi : Entity
 
     public void death()
     {
-        GetComponent<LootBag>().InstantiateLoot(transform.position);
-        Destroy(gameObject);
+    GetComponent<LootBag>().InstantiateLoot(transform.position);
+
+    if (monAudioSource != null && sonDeMort != null)
+    {
+        monAudioSource.PlayOneShot(sonDeMort);
     }
+
+    if (sprite != null) sprite.enabled = false;
+    if (GetComponent<Collider2D>() != null) GetComponent<Collider2D>().enabled = false;
+    
+    if (healthBar != null) healthBar.gameObject.SetActive(false);
+
+    float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
+    Destroy(gameObject, delaiDestruction);
+    }
+
 
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
     {
@@ -272,4 +296,6 @@ public class Ennemi : Entity
         }
     }
 #endif
+
+
 }

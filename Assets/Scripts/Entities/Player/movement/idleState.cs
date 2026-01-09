@@ -9,7 +9,7 @@ public class idleState : PlayerState
     public idleState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
-        Debug.Log("Le joueur entre dans l'état Idle.");
+        //Debug.Log("Le joueur entre dans l'état Idle.");
         player.animator.Play("Player_idle_down");
     }
    
@@ -34,6 +34,6 @@ public class idleState : PlayerState
 
     public override void Exit()
     {
-        Debug.Log("Le joueur quitte l'état Idle.");
+        //Debug.Log("Le joueur quitte l'état Idle.");
     }
 }

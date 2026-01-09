@@ -8,5 +8,5 @@ public class EntityData : ScriptableObject
     public float speed;
     public int def;
     public int luck;
-    public int stamina_max;
+    public float stamina_max;
 }

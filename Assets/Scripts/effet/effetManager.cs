@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class effetManager : MonoBehaviour
@@ -7,14 +9,41 @@ public class effetManager : MonoBehaviour
     private List<Ieffet> activeEffects = new List<Ieffet>();
 
     [Header("Effets combinés")]
-    // Prefab pour la combinaison Brulure + Gel -> effet combiné
-    public Ieffet prefabBrulureGel;
+    // Données de combinaisons chargées depuis le JSON
+    private EffectCombinationData combinationData;
+
+    void Awake()
+    {
+        LoadCombinationData();
+    }
+
+    // Charge les données de combinaisons depuis le fichier JSON
+    private void LoadCombinationData()
+    {
+        TextAsset jsonFile = Resources.Load<TextAsset>("effect_combinations");
+        if (jsonFile == null)
+        {
+            Debug.LogError("Impossible de charger le fichier effect_combinations.json depuis Resources");
+            combinationData = new EffectCombinationData();
+            return;
+        }
+
+        try
+        {
+            combinationData = JsonUtility.FromJson<EffectCombinationData>(jsonFile.text);
+            Debug.Log($"Données de combinaisons chargées avec succès ({combinationData.combinations.Count} combinaisons)");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Erreur lors du parsing du JSON: " + e.Message);
+            combinationData = new EffectCombinationData();
+        }
+    }
 
     // Petit accumulateur pour les ticks par seconde si certains effets sont basés sur le temps
     void Update()
     {
         float dt = Time.deltaTime;
-        // We iterate a copy because effects may remove themselves
         for (int i = activeEffects.Count - 1; i >= 0; i--)
         {
             var eff = activeEffects[i];
@@ -24,7 +53,6 @@ public class effetManager : MonoBehaviour
             if (finished)
             {
                 eff.OnEnd(this.gameObject);
-                // remove and destroy component
                 activeEffects.RemoveAt(i);
                 Destroy(eff);
             }
@@ -78,41 +106,74 @@ public class effetManager : MonoBehaviour
         return newEff;
     }
 
-    // Vérifie des règles simples de combinaison d'effets et les applique.
-    // Actuellement : Brulure + Gel -> prefabBrulureGel (si renseigné)
+    // Vérifie des règles de combinaison d'effets définies dans le JSON et les applique.
     private void TryCombineEffects()
     {
-        if (prefabBrulureGel == null) return;
+        if (combinationData == null || combinationData.combinations.Count == 0)
+            return;
 
-        Ieffet burn = null;
-        Ieffet gel = null;
+        // Obtenir les types d'effets actifs
+        List<string> activeEffectTypeNames = activeEffects
+            .Where(e => e != null)
+            .Select(e => e.GetType().Name)
+            .ToList();
 
-        // repérer les instances présentes
-        foreach (var e in activeEffects)
+        // Parcourir les combinaisons définies dans le JSON
+        foreach (var combination in combinationData.combinations)
         {
-            if (e == null) continue;
-            if (e is effet_Brulure) burn = e;
-            if (e is effet_Gel) gel = e;
-        }
+            // Vérifier si tous les effets d'entrée sont actifs
+            bool allInputsPresent = combination.inputs.All(inputName => 
+                activeEffectTypeNames.Contains(inputName));
 
-        if (burn != null && gel != null)
-        {
-            // calcul simple des stacks pour l'effet combiné : somme des stacks des deux effets
-            int combinedStacks = burn.stacks + gel.stacks;
+            if (allInputsPresent)
+            {
+                // Trouver les instances des effets à combiner
+                List<Ieffet> effectsToCombine = activeEffects
+                    .Where(e => e != null && combination.inputs.Contains(e.GetType().Name))
+                    .ToList();
 
-            // retirer les effets de base
-            burn.OnEnd(this.gameObject);
-            Destroy(burn);
-            activeEffects.Remove(burn);
+                if (effectsToCombine.Count == combination.inputs.Count)
+                {
+                    // Calculer les stacks combinés
+                    int combinedStacks = effectsToCombine.Sum(e => e.stacks);
 
-            gel.OnEnd(this.gameObject);
-            Destroy(gel);
-            activeEffects.Remove(gel);
+                    // Supprimer les effets de base
+                    foreach (var eff in effectsToCombine)
+                    {
+                        eff.OnEnd(this.gameObject);
+                        Destroy(eff);
+                        activeEffects.Remove(eff);
+                    }
 
-            Debug.Log(this.gameObject.name + " : combinaison d'effets détectée (Brulure + Gel) -> application de l'effet combiné");
+                    Debug.Log(this.gameObject.name + " : combinaison d'effets détectée (" + 
+                        string.Join(" + ", combination.inputs) + ") -> application de " + combination.result);
 
-            // appliquer l'effet combiné
-            AddEffect(prefabBrulureGel, combinedStacks);
+                    // Chercher le type de l'effet combiné
+                    var combinedEffectType = Type.GetType(combination.result);
+                    if (combinedEffectType != null && typeof(Ieffet).IsAssignableFrom(combinedEffectType))
+                    {
+                        // Créer une instance temporaire pour obtenir les paramètres par défaut
+                        var tempEffect = this.gameObject.AddComponent(combinedEffectType) as Ieffet;
+                        if (tempEffect != null)
+                        {
+                            tempEffect.Initialize(combinedStacks);
+                            activeEffects.Add(tempEffect);
+                        }
+                        else
+                        {
+                            Debug.LogError("Impossible de créer l'effet combiné de type " + combination.result);
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogError("Type d'effet non trouvé: " + combination.result);
+                    }
+
+                    // Après une combinaison, vérifier s'il y a d'autres combinaisons possibles
+                    TryCombineEffects();
+                    return;
+                }
+            }
         }
     }
 
@@ -155,10 +216,5 @@ public class effetManager : MonoBehaviour
     {
         to.nom = from.nom;
         to.dureeMax = from.dureeMax;
-        to.degat = from.degat;
-        to.ralentisementDeplacement = from.ralentisementDeplacement;
-        to.ralentisementAttack = from.ralentisementAttack;
-        to.stackable = from.stackable;
-        to.maxStacks = from.maxStacks;
     }
 }

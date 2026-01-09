@@ -8,4 +8,7 @@ public class WeaponDataSO : ScriptableObject
     public Sprite icon;
     public GameObject weaponPrefab;
     public Vector3 spawnScale = Vector3.one;
+
+    [Header("Audio")]
+    public AudioClip attackSound;
 }

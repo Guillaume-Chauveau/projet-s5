@@ -1,4 +1,10 @@
-﻿using UnityEngine;
+﻿/**
+ * -------------------------------------------------------------
+ * Auteur : Antoine Benjamin Pierrot
+ * -------------------------------------------------------------
+ */
+
+using UnityEngine;
 
 public class Ennemi : Entity
 {

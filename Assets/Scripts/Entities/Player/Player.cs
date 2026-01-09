@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Antoine Benjamin Pierrot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 public class Player : Entity

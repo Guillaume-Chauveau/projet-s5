@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 386140464755496225}
   - component: {fileID: 6440608433882588298}
   m_Layer: 12
-  m_Name: Boss
+  m_Name: Aegis
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75299f2721c297d4ca7820b960845551, type: 3}
+  m_Name: GrandOrcLevel
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  spawn_rate: 1
+  poolSpawn:
+  - entity: {fileID: 3870176433642345376, guid: 7a10a5d747129eb4993d731ae935f9b3, type: 3}
+    proba_spawn: 0.5
+  - entity: {fileID: 3870176433642345376, guid: 48a21672aef11754594f164e47756982, type: 3}
+    proba_spawn: 0.25
+  - entity: {fileID: 3870176433642345376, guid: aea0bff5bb4200f4381bcfb704f18b91, type: 3}
+    proba_spawn: 0.25

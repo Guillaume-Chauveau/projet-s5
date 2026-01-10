@@ -17,6 +17,7 @@ public class Player : Entity
     public Animator animator;
     public SpriteRenderer sprite;
     public StaminaBar staminaBar;
+    public CameraShake camShake;
 
     public float lastDash = 0;
     public float dashCoolDown = 0.25f;
@@ -63,10 +64,7 @@ public class Player : Entity
             return;
         }
         
-        if (balise2 != null)
-        {
-            return;
-        }
+        
         Instance = this;
         DontDestroyOnLoad(gameObject);
         
@@ -91,11 +89,15 @@ public class Player : Entity
 
         weapons = GameObject.FindGameObjectWithTag("weaponsList");
 
-        PlayerHealth ph = GetComponent<PlayerHealth>();
-        if (ph != null)
+        if (GetComponent<PlayerHealth>() != null)
         {
-            ph.healthBar.SetMaxHealth(pv_max);
+            PlayerHealth ph = GetComponent<PlayerHealth>();
+            if (ph != null)
+            {
+                ph.healthBar.SetMaxHealth(pv_max);
+            }
         }
+
         if (staminaBar != null)
         {
             staminaBar.SetMaxStamina(stamina_max);
@@ -140,8 +142,87 @@ public class Player : Entity
     {
         if (!invincibility){
             base.dealDammage(dammage);
+            if (GetComponent<PlayerHealth>() != null)
+            {
+                GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+            }
+        }
+    }
+
+    public override void healDammage(int heal)
+    {
+        base.healDammage(heal);
+        if (GetComponent<PlayerHealth>() != null) { 
+        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+
+    }
+
+    public override void dealDammageMalus(int damage)
+    {
+        base.dealDammageMalus(damage);
+        if (GetComponent<PlayerHealth>() != null)
+        {
             GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
         }
+
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.15f, 0.3f);
+        }
+    }
+    public override void addDef(int bonusDef)
+    {
+        base.addDef(bonusDef);
+    }
+
+    public override void addSpeed(float bonusSpeed)
+    {
+        base.addSpeed(bonusSpeed);
+    }
+
+    public override void replenishStamina(float bonusStamina)
+    {
+        base.replenishStamina(bonusStamina);
+    }
+
+    public override void addLuck(int bonusLuck)
+    {
+        base.addLuck(bonusLuck);
+    }
+
+    public override void dealPoisonDammage(int dammage)
+    {
+        if (!invincibility){
+            base.dealPoisonDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.15f, 0.3f);
+        }
+    }
+    public override void addDef(int bonusDef)
+    {
+        base.addDef(bonusDef);
+    }
+
+    public override void addSpeed(float bonusSpeed)
+    {
+        base.addSpeed(bonusSpeed);
+    }
+
+    public override void replenishStamina(float bonusStamina)
+    {
+        base.replenishStamina(bonusStamina);
+    }
+
+    public override void addLuck(int bonusLuck)
+    {
+        base.addLuck(bonusLuck);
     }
 
     public override void dealPoisonDammage(int dammage)
@@ -286,6 +367,7 @@ public class Player : Entity
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
+                Inventory.instance.UpdateMoney(1);
                 Destroy(collider.gameObject);
             }
 

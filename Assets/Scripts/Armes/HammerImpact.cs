@@ -1,18 +1,14 @@
 using UnityEngine;
 
 //Ce script servira au marteau pour définir une zone de dégât lorsque l'arme tape le sol.
-public class HammerImpact : MonoBehaviour
+public class HammerImpact : WeaponEffect
 {
     // Paramètres uniques du marteau, configurables dans l'Inspector
     public float damageRadius;
     public LayerMask ennemyLayer;
 
-    // Référence aux dégâts pour les appliquer
-    // Sera assignée par le script Parent (MeleeWeapon)
-    [HideInInspector] public int damageValue;
-
     // Fonction appelée par le script Parent pour déclencher l'impact
-    public void LaunchImpact()
+    public override void LaunchImpact()
     {
         // 1. Position : Utilise la position de l'objet sur lequel le script est attaché (le Marteau)
         Vector2 defCenterRadiusImpact = transform.position;

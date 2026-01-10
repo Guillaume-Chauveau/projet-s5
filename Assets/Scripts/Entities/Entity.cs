@@ -13,12 +13,15 @@ public abstract class Entity : MonoBehaviour
     public float stamina;
     public float stamina_max;
 
+    
     [Header("Centralized Stats")]
     [SerializeField]
     private CharacterStats statsDefinition;
 
     [SerializeField]
     private bool applyStatsOnStart;
+
+    
 
     public EntityData data;
     public Vector2 direction;
@@ -50,10 +53,13 @@ public abstract class Entity : MonoBehaviour
             effetManager = gameObject.AddComponent<effetManager>();
         }
 
+        
         if (applyStatsOnStart && statsDefinition != null)
         {
             ApplyCharacterStats(statsDefinition, true);
         }
+        
+
     }
 
     public virtual void Update()
@@ -74,11 +80,6 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    public virtual void heal(int healAmount)
-    {
-        pv = Mathf.Min(pv + healAmount, pv_max);
-    }
-
     public virtual void death()
     {
         // retire les effet a la mort
@@ -88,11 +89,70 @@ public abstract class Entity : MonoBehaviour
         }
         Destroy(gameObject);
     }
+    
+    public virtual void heal(int healAmount)
+    {
+        pv = Mathf.Min(pv + healAmount, pv_max);
+    }
 
+    public virtual void healDammage(int heal)
+    {
+        if (pv + heal < pv_max)
+        {
+            pv += heal;
+        }
+        else
+        {
+            pv = pv_max;
+        }
+    }
+
+    public virtual void dealDammageMalus(int damage)
+    {
+        pv -= damage;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void addDef(int bonusDef)
+    {
+        def += bonusDef;
+    }
+
+    public virtual void addSpeed (float bonusSpeed)
+    {
+        speed += bonusSpeed;
+    }
+
+    public virtual void replenishStamina(float bonusStamina)
+    {
+        if (stamina + bonusStamina < stamina_max)
+        {
+            stamina += bonusStamina;
+        }
+        else
+        {
+            stamina = stamina_max;
+        }
+    }
+
+    public virtual void addLuck(int bonusLuck)
+    {
+        luck += bonusLuck;
+    }
     public void stamRegen(float quantity)
     {
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);
     }
+    public virtual void heal(int healAmount)
+    {
+        pv = Mathf.Min(pv + healAmount, pv_max);
+    }
+
+
 
     public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
     {
@@ -182,4 +242,6 @@ public abstract class Entity : MonoBehaviour
         }
     }
 #endif
+
+
 }

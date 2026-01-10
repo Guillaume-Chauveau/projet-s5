@@ -13,7 +13,7 @@ public class dashState : PlayerState
     public dashState(PlayerStateMachine stateMachine, Player player) : base(stateMachine, player){}
 
     public override void Enter() { 
-        Debug.Log("Le joueur entre dans l'état dash.");
+        //Debug.Log("Le joueur entre dans l'état dash.");
 
         if (player.lastDash + player.dashCoolDown > Time.time)
         {
@@ -31,6 +31,7 @@ public class dashState : PlayerState
         player.stamina -= staminaCost;
 
         annim();
+        player.invincibility = true;
         
     }
    
@@ -58,7 +59,7 @@ public class dashState : PlayerState
         
         float maxDist = 0.2f;
 
-        Debug.DrawLine(origin, origin + dir * maxDist); // visualiser dans la Scene view
+        //Debug.DrawLine(origin, origin + dir * maxDist); // visualiser dans la Scene view
 
         RaycastHit2D hit2D = Physics2D.Raycast(origin, dir, maxDist);
         if (hit2D.collider != null)
@@ -70,7 +71,8 @@ public class dashState : PlayerState
 
     public override void Exit()
     {
-        Debug.Log("Le joueur quitte l'état dash.");
+        //Debug.Log("Le joueur quitte l'état dash.");
+        player.invincibility = false;
     }
 
     public void annim()

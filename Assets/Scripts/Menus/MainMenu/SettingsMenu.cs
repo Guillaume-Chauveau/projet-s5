@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Antoine Benjamin Pierrot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.UI;
@@ -16,10 +22,33 @@ public class SettingsMenu : MonoBehaviour
     // Tableau contenant toutes les résolutions disponibles
     Resolution[] resolutions;
 
-    // Méthode appelée au démarrage du script
-    public void Start()
+    // Méthode appelée à l'initialisation du script (avant Start, même si le GameObject est désactivé)
+    private void Awake()
     {
-        // Récupère toutes les résolutions disponibles sur l’écran actuel
+        InitializeResolutions();
+    }
+
+    // Méthode appelée quand le GameObject est activé
+    private void OnEnable()
+    {
+        // Réinitialise si nécessaire (par exemple si le GameObject a été désactivé puis réactivé)
+        if (resolutions == null || resolutions.Length == 0)
+        {
+            InitializeResolutions();
+        }
+    }
+
+    // Initialise les résolutions disponibles
+    private void InitializeResolutions()
+    {
+        // Vérifie que le dropdown est bien assigné dans l'inspecteur Unity
+        if (resolutionDropdown == null)
+        {
+            Debug.LogError("SettingsMenu: resolutionDropdown n'est pas assigné dans l'inspecteur!");
+            return;
+        }
+
+        // Récupère toutes les résolutions disponibles sur l'écran actuel
         // et les simplifie pour éviter les doublons (même largeur/hauteur)
         resolutions = Screen.resolutions
             .Select(resolution => new Resolution { width = resolution.width, height = resolution.height })
@@ -41,7 +70,7 @@ public class SettingsMenu : MonoBehaviour
             string option = resolutions[i].width + "x" + resolutions[i].height;
             options.Add(option);
 
-            // Vérifie si cette résolution correspond à celle actuellement utilisée par l’écran
+            // Vérifie si cette résolution correspond à celle actuellement utilisée par l'écran
             if (resolutions[i].width == Screen.width && resolutions[i].height == Screen.height)
             {
                 currentResolutionIndex = i;
@@ -52,7 +81,8 @@ public class SettingsMenu : MonoBehaviour
         resolutionDropdown.AddOptions(options);
 
         // Sélectionne la résolution actuellement utilisée par défaut
-        resolutionDropdown.value = currentResolutionIndex;
+        // Utilise SetValueWithoutNotify pour éviter de déclencher l'événement OnValueChanged
+        resolutionDropdown.SetValueWithoutNotify(currentResolutionIndex);
         resolutionDropdown.RefreshShownValue();
 
         // Active le mode plein écran par défaut au lancement
@@ -75,6 +105,20 @@ public class SettingsMenu : MonoBehaviour
     // Méthode appelée lorsque l’utilisateur choisit une résolution dans le menu déroulant
     public void SetResolution(int resolutionIndex)
     {
+        // Vérifie que le tableau de résolutions est bien initialisé
+        if (resolutions == null || resolutions.Length == 0)
+        {
+            Debug.LogError("SettingsMenu: Le tableau de résolutions n'est pas initialisé!");
+            return;
+        }
+
+        // Vérifie que l'index est valide
+        if (resolutionIndex < 0 || resolutionIndex >= resolutions.Length)
+        {
+            Debug.LogError($"SettingsMenu: Index de résolution invalide: {resolutionIndex} (max: {resolutions.Length - 1})");
+            return;
+        }
+
         // Récupère la résolution choisie
         Resolution resolution = resolutions[resolutionIndex];
 

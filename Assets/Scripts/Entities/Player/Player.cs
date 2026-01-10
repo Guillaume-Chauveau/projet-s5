@@ -1,7 +1,15 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Antoine Benjamin Pierrot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 public class Player : Entity
 {
+
+    public static Player Instance;
 
     public Transform tr;
     public Rigidbody2D rb;
@@ -19,11 +27,47 @@ public class Player : Entity
     public int expActuel;
     public int expMax;
     public int niveauActuel;
+    
+    private PlayerExperience playerExperience;
 
+    /*
     [Header("Fusion d'armes")]
     public KeyCode fusionKey = KeyCode.F;
     public GameObject ak47Prefab; 
+    */
 
+    public bool invincibility = false;
+
+    public LevelUpGestionnaireScript UILevelUp;
+
+    public GameObject weapons;
+
+
+    void Awake()
+    {
+
+        // Empêche les duplicatas au changement de scène
+
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseStart");
+        GameObject balise3 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null && balise3 == null)
+        {
+            Instance = null;
+            Destroy(gameObject);
+        }
+
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        
+    }    
 
     public void Start()
     {
@@ -37,10 +81,22 @@ public class Player : Entity
         animator = GetComponent<Animator>();
         sprite = GetComponent<SpriteRenderer>();
 
+        playerExperience = GetComponent<PlayerExperience>();
+        expMax = 100;
+
         stateMachine = new PlayerStateMachine(this);
 
+        weapons = GameObject.FindGameObjectWithTag("weaponsList");
 
-        GetComponent<PlayerHealth>().healthBar.SetMaxHealth(pv_max);
+        if (GetComponent<PlayerHealth>() != null)
+        {
+            PlayerHealth ph = GetComponent<PlayerHealth>();
+            if (ph != null)
+            {
+                ph.healthBar.SetMaxHealth(pv_max);
+            }
+        }
+
         if (staminaBar != null)
         {
             staminaBar.SetMaxStamina(stamina_max);
@@ -55,7 +111,7 @@ public class Player : Entity
                 GameObject weaponPrefab = GameSession.Instance.selectedWeapon.weaponPrefab;
                 if (weaponPrefab != null)
                 {
-                    GameObject weaponInstance = Instantiate(weaponPrefab, transform);
+                    GameObject weaponInstance = Instantiate(weaponPrefab, weapons.transform);
                     weaponInstance.transform.localPosition = Vector3.zero;
                     weaponInstance.transform.localScale = GameSession.Instance.selectedWeapon.spawnScale;
                 }
@@ -73,12 +129,56 @@ public class Player : Entity
         {
             Debug.LogWarning("[Player] GameSession Instance is NULL.");
         }
+
+        PositionnerEnCercle();
     }
 
     public override void dealDammage(int dammage)
     {
-        base.dealDammage(dammage);
+        if (!invincibility){
+            base.dealDammage(dammage);
+            if (GetComponent<PlayerHealth>() != null)
+            {
+                GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+            }
+        }
+    }
+
+    public override void healDammage(int heal)
+    {
+        base.healDammage(heal);
+        if (GetComponent<PlayerHealth>() != null) { 
         GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+
+    }
+
+    public override void dealDammageMalus(int damage)
+    {
+        base.dealDammageMalus(damage);
+        if (GetComponent<PlayerHealth>() != null)
+        {
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+    }
+    public override void addDef(int bonusDef)
+    {
+        base.addDef(bonusDef);
+    }
+
+    public override void addSpeed(float bonusSpeed)
+    {
+        base.addSpeed(bonusSpeed);
+    }
+
+    public override void replenishStamina(float bonusStamina)
+    {
+        base.replenishStamina(bonusStamina);
+    }
+
+    public override void addLuck(int bonusLuck)
+    {
+        base.addLuck(bonusLuck);
     }
 
     public override void heal(int healAmount)
@@ -98,11 +198,20 @@ public class Player : Entity
 
         GameOverManager.instance.OnPlayerDeath();
         loadSave();
+        
     }
 
     // a suprimé après la démo car fixe temporaire en abasance d'intreface pour les fusion
     public override void Update()
     {
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");
+        GameObject balise2 = GameObject.FindGameObjectWithTag("BaliseStart");
+        GameObject balise3 = GameObject.FindGameObjectWithTag("BaliseShop");
+        if (balise == null && balise2 == null && balise3 == null)
+        {
+            Instance = null;
+            Destroy(gameObject);
+        }
 
 
         base.Update();
@@ -111,32 +220,36 @@ public class Player : Entity
         {
             staminaBar.SetStamina(stamina);
         }
+
+        /*
         // Vérifie si le joueur appuie sur la touche de fusion
         if (Input.GetKeyDown(fusionKey))
         {
             Debug.Log("CheckAndFuseWeapons");
             CheckAndFuseWeapons();
         }
+        */
     }
 
+    /*
     private void CheckAndFuseWeapons()
     {
-    // Cherche les armes (inclut les enfants inactifs) et vérifie qu'elles sont actives
-    Bow bow = GetComponentInChildren<Bow>(true);
-    // Le FireballShooter prefab n'a pas de classe FireballShooter; il dérive de DistanceWeapon.
-    // Récupère le premier DistanceWeapon qui n'est pas le Bow (s'il existe)
-    DistanceWeapon fireballWeapon = null;
-    DistanceWeapon[] distWeapons = GetComponentsInChildren<DistanceWeapon>(true);
-    foreach (var w in distWeapons)
-    {
-        if (w != null && w.GetComponent<Bow>() == null)
+        // Cherche les armes (inclut les enfants inactifs) et vérifie qu'elles sont actives
+        Bow bow = GetComponentInChildren<Bow>(true);
+        // Le FireballShooter prefab n'a pas de classe FireballShooter; il dérive de DistanceWeapon.
+        // Récupère le premier DistanceWeapon qui n'est pas le Bow (s'il existe)
+        DistanceWeapon fireballWeapon = null;
+        DistanceWeapon[] distWeapons = GetComponentsInChildren<DistanceWeapon>(true);
+        foreach (var w in distWeapons)
         {
-            fireballWeapon = w;
-            break;
+            if (w != null && w.GetComponent<Bow>() == null)
+            {
+                fireballWeapon = w;
+                break;
+            }
         }
-    }
 
-    if (bow != null && bow.gameObject.activeInHierarchy && fireballWeapon != null && fireballWeapon.gameObject.activeInHierarchy)
+        if (bow != null && bow.gameObject.activeInHierarchy && fireballWeapon != null && fireballWeapon.gameObject.activeInHierarchy)
         {
             // Mémorise la position de l'une des armes pour placer l'AK47
             Vector3 weaponPosition = bow.transform.position;
@@ -169,12 +282,18 @@ public class Player : Entity
         }
         
     }
+    */
 
     private void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {
             niveauActuel += 1;
             expActuel = (expActuel + expRecup) - expMax;
             expMax += expMax / 2;
+
+            //temp loot systeme
+            //LootWeapon();
+            UILevelUp.Activate();
+
         } else {
             expActuel += expRecup;
         }
@@ -183,21 +302,25 @@ public class Player : Entity
     private void OnTriggerEnter2D(Collider2D collider) {
         if (collider.GetComponent<LootItem>() != null){
             if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
-                recupExp(10);
+                if (playerExperience != null) playerExperience.GainExperience(10);
+                else recupExp(10);
                 Destroy(collider.gameObject);
             }   
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
-                recupExp(20);
+                if (playerExperience != null) playerExperience.GainExperience(20);
+                else recupExp(20);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
-                recupExp(30);
+                if (playerExperience != null) playerExperience.GainExperience(30);
+                else recupExp(30);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
+                Inventory.instance.UpdateMoney(1);
                 Destroy(collider.gameObject);
             }
 
@@ -292,5 +415,72 @@ public class Player : Entity
 
     }
 
+    public void resetPosition()
+    {
+        transform.position = Vector3.zero;
+    }
+
+    /*
+    public void LootWeapon()
+    {
+        int totalWeight = 0;
+
+        foreach (var loot in lootWeapon.poolSpawn)
+        {
+            totalWeight += loot.coef;
+        }
+
+        float randomValue = Random.Range(0, totalWeight);
+        float cumulative = 0f;
+
+        foreach (var loot in lootWeapon.poolSpawn)
+        {
+            cumulative += loot.coef;
+
+            if (randomValue <= cumulative)
+            {
+                GiveLoot(loot.entity);
+                return;
+            }
+        }
+    }
+    */
+
+    public void GiveLoot(GameObject loot)
+    {
+        GameObject nouvelEnfant = Instantiate(loot);
+
+        // Définir le parent du nouvel objet
+        nouvelEnfant.transform.SetParent(weapons.transform);
+
+        // Optionnel : réinitialiser la position locale
+        nouvelEnfant.transform.position = tr.position;
+        nouvelEnfant.transform.rotation = tr.rotation;
+
+        PositionnerEnCercle();
+
+    }
+
+    void PositionnerEnCercle()
+    {
+
+        float rayon = 1f;
+        int nombreFils = weapons.transform.childCount;
+        float angleStep = 360f / nombreFils;
+
+        for (int i = 0; i < nombreFils; i++)
+        {
+            Transform enfant = weapons.transform.GetChild(i);
+
+            float angle = i * angleStep * Mathf.Deg2Rad;
+            Vector3 positionLocale = new Vector3(
+                Mathf.Cos(angle) * rayon,
+                Mathf.Sin(angle) * rayon,
+                0f
+            );
+
+            enfant.localPosition = positionLocale;
+        }
+    }
 
 }

@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 1
   name: Healing Meat
-  description: This really rare steak will restore 15hp
+  description: "Ce Steak tr\xE8s saignant vous restaure 15pv"
   image: {fileID: -1928889993859242505, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
   hpRecovered: 15
-  attackBonus: 0
   prix: 30
+  speedBonus: 0
+  damageMalus: 0
+  staminaBonus: 0
+  defBonus: 0
+  luckBonus: 0
+  value: 20

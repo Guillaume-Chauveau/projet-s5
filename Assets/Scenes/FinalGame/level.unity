@@ -367,6 +367,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelManager
       objectReference: {fileID: 0}
+    - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: waveDuration
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 7183130879441025587, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: waveDuration
       value: 60

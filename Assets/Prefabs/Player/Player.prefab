@@ -293,6 +293,8 @@ GameObject:
   - component: {fileID: 184212828383838512}
   - component: {fileID: 8367646678181224038}
   - component: {fileID: 4399627387016502203}
+  - component: {fileID: 3822083591575749162}
+  - component: {fileID: 8812612226299381805}
   m_Layer: 13
   m_Name: Player
   m_TagString: Player
@@ -5340,6 +5342,40 @@ MonoBehaviour:
   freezeParticles: {fileID: 3092877175100013164}
   paralysisParticles: {fileID: 6521700670210671673}
   uiManager: {fileID: 0}
+--- !u!114 &3822083591575749162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870280368312271127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff5c8bd0ec2b29a4ca5e8c2ca4ebcd1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  maxHealth: 100
+  currentHealth: 0
+  player: {fileID: 2941748055675796398}
+  healthBar: {fileID: 1607103832797396375}
+--- !u!114 &8812612226299381805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4870280368312271127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4032de27ab32d414cac7f7c0b5311535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
+  level: 1
+  ExpSlider: {fileID: 5889768113096058604}
+  currentExp: 0
+  expToLevel: 20
+  expGrowthMultiplier: 1.5
+  currentLevelTxt: {fileID: 1976471020435398956}
 --- !u!1 &6606308994755852649
 GameObject:
   m_ObjectHideFlags: 0
@@ -5630,6 +5666,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+--- !u!114 &1607103832797396375 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8173464841450371253, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+  m_PrefabInstance: {fileID: 7431061002088973602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dac4635152072f049927380fa82d728f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &1976471020435398956 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8957021357915399182, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+  m_PrefabInstance: {fileID: 7431061002088973602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &3766780755743035730 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6009532259220247664, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
@@ -5646,6 +5704,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6708830399399271043, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
   m_PrefabInstance: {fileID: 7431061002088973602}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5889768113096058604 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3935238395718460366, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+  m_PrefabInstance: {fileID: 7431061002088973602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &7555190644811620574
 PrefabInstance:
   m_ObjectHideFlags: 0

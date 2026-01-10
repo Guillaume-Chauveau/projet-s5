@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+// Code de Damien JEGOU
 public class VaguePoison : Bullet
 {
     /*[Header("Effet � appliquer au contact (optionnel)")]

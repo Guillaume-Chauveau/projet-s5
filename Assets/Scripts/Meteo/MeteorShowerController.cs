@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
+// Code fait par Damien JEGOU
 public class MeteorShowerController : MonoBehaviour
 {
     [Header("Configuration")]
@@ -21,7 +22,6 @@ public class MeteorShowerController : MonoBehaviour
     void Start()
     {
         if (cam == null) cam = Camera.main;
-        //TriggerMeteorShower();
     }
 
     public void TriggerMeteorShower()

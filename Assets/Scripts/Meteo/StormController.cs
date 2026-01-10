@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Code fait par Damien JEGOU
 public class StormController : MonoBehaviour
 {
     [Header("Paramètres de l'Orage")]

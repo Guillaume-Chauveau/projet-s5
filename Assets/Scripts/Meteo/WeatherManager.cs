@@ -1,5 +1,6 @@
 using UnityEngine;
-
+// Code fait par Damien JEGOU
+//Liste des différentes météo possible
 public enum WeatherType
 {
     Clear,
@@ -10,7 +11,9 @@ public enum WeatherType
 
 public class WeatherManager : MonoBehaviour
 {
-    public WeatherType currentWeather;
+    public WeatherType currentWeather; // Météo actuelle
+    // Durée minimale et maximale pour chaque météo
+    [Header("Durée des Météos (en secondes)")]
     public float minDuration = 10f;
     public float maxDuration = 30f;
 
@@ -21,12 +24,12 @@ public class WeatherManager : MonoBehaviour
     public float stormChance = 10f;        // Orage (rare)
     public float meteorShowerChance = 5f;  // Météores (très rare)
 
-    [Header("Contrôleurs")]
+    [Header("Contrôleurs")] // Références aux autres scripts de météo
     public StormController stormController;
     public MeteorShowerController meteorController;
     public RainController rainController;
 
-    private float timer;
+    private float timer; // Compteur pour la durée restante de la météo actuelle
 
     void Start()
     {
@@ -41,8 +44,8 @@ public class WeatherManager : MonoBehaviour
 
     void Update()
     {
-        timer -= Time.deltaTime;
-        if (timer <= 0) PickNextWeather();
+        timer -= Time.deltaTime; // On décrémente le timer
+        if (timer <= 0) PickNextWeather(); // Si le temps est écoulé, on choisit une nouvelle météo
     }
 
     void PickNextWeather()

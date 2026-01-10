@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Code fait par Damien JEGOU
 public class RainController : MonoBehaviour
 {
     [Header("Configuration")]

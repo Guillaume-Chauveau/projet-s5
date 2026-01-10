@@ -61,6 +61,10 @@ public class Bullet : MonoBehaviour
             Debug.Log("[BULLET] Collision avec le joueur - ignorée");
             return; // Ignorer la collision avec le joueur
         }
+        if (actualCible != null && collision.gameObject == actualCible) 
+        {
+            return;
+        }
         
         // Vérifie si l'objet a le tag "Enemy" et le composant Ennemi
         if (collision.gameObject.CompareTag("Enemy"))

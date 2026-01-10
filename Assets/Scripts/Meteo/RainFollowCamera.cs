@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Code fait par Damien JEGOU
+
 [RequireComponent(typeof(ParticleSystem))]
 public class RainFollowCamera : MonoBehaviour
 {

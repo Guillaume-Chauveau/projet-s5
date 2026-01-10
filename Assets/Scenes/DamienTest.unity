@@ -773,6 +773,8 @@ MonoBehaviour:
   delaiAttaque: 5
   distanceDetection: 500000
   nom: 
+  monAudioSource: {fileID: 0}
+  sonDeMort: {fileID: 0}
   bulletPrefab: {fileID: 0}
   enemyStatsDefinition: {fileID: 0}
   applyEnemyStatsOnStart: 0
@@ -1628,6 +1630,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1754999291175855025, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1754999291175855025, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1754999291175855025, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1754999291175855025, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2941748055675796398, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: pv
       value: 9
@@ -1640,9 +1658,41 @@ PrefabInstance:
       propertyPath: pv_max
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 3305101370950260218, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3305101370950260218, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4870280368312271127, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_Name
       value: Player (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5210235968923171129, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5210235968923171129, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750283754064924672, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750283754064924672, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750283754064924672, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750283754064924672, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6940149691553074657, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1682,6 +1732,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6940149691553074657, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8749314409498062815, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -1745,6 +1799,8 @@ MonoBehaviour:
   delaiAttaque: 5
   distanceDetection: 500000
   nom: 
+  monAudioSource: {fileID: 0}
+  sonDeMort: {fileID: 0}
   bulletPrefab: {fileID: 0}
   enemyStatsDefinition: {fileID: 0}
   applyEnemyStatsOnStart: 0
@@ -1944,6 +2000,8 @@ MonoBehaviour:
   delaiAttaque: 5
   distanceDetection: 500000
   nom: 
+  monAudioSource: {fileID: 0}
+  sonDeMort: {fileID: 0}
   bulletPrefab: {fileID: 0}
   enemyStatsDefinition: {fileID: 0}
   applyEnemyStatsOnStart: 0
@@ -2874,6 +2932,10 @@ PrefabInstance:
     - target: {fileID: 2022189402122760207, guid: 21700905b84c01d47847601333feb4f2, type: 3}
       propertyPath: clearChance
       value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2022189402122760207, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: maxDuration
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4477126945460807416, guid: 21700905b84c01d47847601333feb4f2, type: 3}
       propertyPath: rainPrefab

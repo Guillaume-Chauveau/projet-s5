@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// Code fait par Damien JEGOU
 public class Meteor : MonoBehaviour
 {
     [Header("Mouvement")]

@@ -181,6 +181,8 @@ public class Ennemi : Entity
     
     if (healthBar != null) healthBar.gameObject.SetActive(false);
 
+    etatActuel = null;
+
     float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
     Destroy(gameObject, delaiDestruction);
     }

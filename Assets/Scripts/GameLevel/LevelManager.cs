@@ -49,10 +49,12 @@ public class LevelManager : MonoBehaviour
 
     public void Start()
     {
+        /*
         WavePhase s = new WavePhase(datas[0],this);
         s.waveDuration = waveDuration;
         currentState = s;
         currentState.Enter();
+        */
     }
 
     public void ChangeState(Phase newState)
@@ -101,7 +103,6 @@ public class LevelManager : MonoBehaviour
     public void GoTOBossWave()
     {
         numBoss += 1;
-        numPhase -= 1;
         switch (numBoss)
         {
             case 1:
@@ -124,14 +125,13 @@ public class LevelManager : MonoBehaviour
 
     public void GoToNextWave()
     {
-        numPhase += 1;
-
         if ((numPhase) % 2 == 0 && numPhase/2 != numBoss){
             GoTOBossWave();
         }
         else
         {
             StartWave();
+            numPhase += 1;
         }
         
     }

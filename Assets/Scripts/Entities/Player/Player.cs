@@ -165,12 +165,28 @@ public class Player : Entity
         {
             GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
         }
-
+        /*
         Debug.Log("shake");
         if (camShake != null)
         {
             camShake.TriggerShake(0.15f, 0.3f);
         }
+        */
+    }
+
+    public override void dealPoisonDammage(int dammage)
+    {
+        if (!invincibility){
+            base.dealPoisonDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+        /*
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.15f, 0.3f);
+        }
+        */
     }
     public override void addDef(int bonusDef)
     {
@@ -190,47 +206,6 @@ public class Player : Entity
     public override void addLuck(int bonusLuck)
     {
         base.addLuck(bonusLuck);
-    }
-
-    public override void dealPoisonDammage(int dammage)
-    {
-        if (!invincibility){
-            base.dealPoisonDammage(dammage);
-            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
-        }
-
-        Debug.Log("shake");
-        if (camShake != null)
-        {
-            camShake.TriggerShake(0.15f, 0.3f);
-        }
-    }
-    public override void addDef(int bonusDef)
-    {
-        base.addDef(bonusDef);
-    }
-
-    public override void addSpeed(float bonusSpeed)
-    {
-        base.addSpeed(bonusSpeed);
-    }
-
-    public override void replenishStamina(float bonusStamina)
-    {
-        base.replenishStamina(bonusStamina);
-    }
-
-    public override void addLuck(int bonusLuck)
-    {
-        base.addLuck(bonusLuck);
-    }
-
-    public override void dealPoisonDammage(int dammage)
-    {
-        if (!invincibility){
-            base.dealPoisonDammage(dammage);
-            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
-        }
     }
 
     public override void death()

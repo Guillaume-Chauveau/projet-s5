@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2484561058011033151}
   - component: {fileID: 4880145354260182341}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: GamePlayerUIManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

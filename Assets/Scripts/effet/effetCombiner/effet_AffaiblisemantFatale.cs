@@ -21,7 +21,7 @@ public class effet_AffaiblisemantFatale : Ieffet
         if (!actives)
         {
             actives = true;
-            for (int i=0; i<=typeof(Entity).GetProperties().Length; i++)
+            for (int i = 0; i <= typeof(Entity).GetProperties().Length; i++)
             {
                 // Apply the affaiblissement effect to all relevant properties
                 PropertyInfo property = typeof(Entity).GetProperties()[i];
@@ -35,10 +35,9 @@ public class effet_AffaiblisemantFatale : Ieffet
                     }
                 }
             }
-
+        }
         remainingDuration -= deltaTime;
         return remainingDuration <= 0f;
-        }
     }
     public override void OnEnd(GameObject target)
     {

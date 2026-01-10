@@ -3,7 +3,7 @@ using UnityEngine.AI;
 
 // Effet combiné Poison + Gel.
 // Comportement : affaiblissement des dégats et de l'armure.
-public class effet_ParaGel : Ieffet
+public class effet_PoisonGel : Ieffet
 {
     // Ralentissement additionnel du gel (cumulé si paralysie s'applique)
     public float ralentissementSupplementaire = 0.2f;
@@ -32,11 +32,12 @@ public class effet_ParaGel : Ieffet
             Debug.Log($"{targetObject.name} poison et gelé");
 
             // Appliquer l'affaiblissement des dégâts et l'augmentation des dégâts subis
-            damageDealtOriginal = entityCible.damageDealt;
-            damageTakenOriginal = entityCible.damageTaken;
+            /*damageDealtOriginal = entityCible.damageDealt;
+            damageTakenOriginal = entityCible.def;
             entityCible.damageDealt = damageDealtOriginal / ralentissementSupplementaire;
-            entityCible.damageTaken = damageTakenOriginal * ralentissementSupplementaire;
+            entityCible.def = damageTakenOriginal * ralentissementSupplementaire;
             Debug.Log($"Dégâts de {targetObject.name} divisés par 2, dégâts subis multipliés par 2");
+            */
         }
 
         // Si un NavMeshAgent est présent, l'arrêter aussi
@@ -61,8 +62,10 @@ public class effet_ParaGel : Ieffet
         if (entityCible != null)
         {
             entityCible.speed = vitesseOriginale;
+            /*
             entityCible.damageDealt = damageDealtOriginal;
-            entityCible.damageTaken = damageTakenOriginal;
+            entityCible.def = damageTakenOriginal;
+            */
             Debug.Log($"Effet PoisonGel terminé sur {targetObject.name}, vitesse restaurée à {vitesseOriginale}");
             Debug.Log($"Dégâts restaurés pour {targetObject.name}");
         }

@@ -147,12 +147,6 @@ public abstract class Entity : MonoBehaviour
     {
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);
     }
-    public virtual void heal(int healAmount)
-    {
-        pv = Mathf.Min(pv + healAmount, pv_max);
-    }
-
-
 
     public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
     {

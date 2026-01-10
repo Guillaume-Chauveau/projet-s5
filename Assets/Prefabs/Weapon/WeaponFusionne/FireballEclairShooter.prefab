@@ -90,6 +90,6 @@ MonoBehaviour:
   useBulletDistance: 0
   bulletDistance: 3
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 8993859694432067084, guid: 2511d8754b779a14b8d3ffa9e83154c8, type: 3}
   defaultAngleAjustment: 0
   bulletDefaultAngleAjustment: 0

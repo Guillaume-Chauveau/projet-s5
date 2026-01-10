@@ -1,17 +1,18 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ForgeButtonPrefab : MonoBehaviour
+public class ForgeButton : MonoBehaviour
 {
     public Text itemName;
     private GameObject weaponGameObject;
 
     private void Start()
     {
-
+  
     }
-    public  void onClick()
+    public void OnClick()
     {
+        Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: + ");
         // récupération des deux armes sélectionné
         DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
         if (dialogueManager.weaponsToFuse.Count != 2)
@@ -31,8 +32,8 @@ public class ForgeButtonPrefab : MonoBehaviour
         // Récupère les noms des deux armes (normalisés)
         string weaponName1 = NormalizeName(dialogueManager.weaponsToFuse[0].name);
         string weaponName2 = NormalizeName(dialogueManager.weaponsToFuse[1].name);
-
-        Debug.Log($"[ForgeButtonPrefab] Tentative de fusion: {weaponName1} + {weaponName2}");
+        Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: {weaponName1} + {weaponName2}");
+        
 
         // Appelle la fonction Merge de WeaponFusion
         weaponFusion.Merge(weaponName1, weaponName2);

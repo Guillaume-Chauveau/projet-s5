@@ -210,15 +210,9 @@ public class DialogueManager : MonoBehaviour
     }
     public void SelectWeaponToFuse(GameObject weapon)
     {
-        // 1. Modifier les variables du DialogueManager
+        //Modifier les variables du DialogueManager
         weaponsToFuse.Add(weapon);
-        
-        // 2. Mettre à jour l'interface (exemple)
-        shopSentence.text = "Vous avez choisi : " + weapon.name;
-        
-        Debug.LogWarning("Variable modifiée ! Arme sélectionnée : " + weapon.name);
-        
-        // Ici tu peux ajouter d'autres logiques (calcul de prix, etc.)
+        Debug.LogWarning("Arme sélectionnée : " + weapon.name);
     }
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {

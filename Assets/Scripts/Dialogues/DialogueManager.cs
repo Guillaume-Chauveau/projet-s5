@@ -167,25 +167,35 @@ public class DialogueManager : MonoBehaviour
     }
     void UpdateWeaponToFuse()
     {
+        for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(fuseButtonParent.GetChild(i).gameObject);
+            }
         WeaponFusion fusion = WeaponFusion.instance;
 
-        List<GameObject> childWeapons = fusion.getListWeapon();
-
-
-        for (int i = contentCurrentIndex; i < weaponsToFuse.Count && i < contentCurrentIndex + 12; i++)
+        List<GameObject> childWeapons = fusion.WeaponToFuse();
+        Debug.LogWarning($"[DialogueManager] {childWeapons.Count} arme(s) détectée(s).");
+        int i=0;
+        foreach (GameObject weapon in childWeapons)
         {
             GameObject button = Instantiate(fuseButtonPrefab, fuseButtonParent);
             WeaponFusion buttonScript = button.GetComponent<WeaponFusion>();
             
-            buttonScript.weaponName.text ="test";
+            buttonScript.weaponName.text = weapon.name;
 /*
             buttonScript.weaponSprite.GameObject = weaponsToFuse[i].modelInstance;
             */
-            Debug.LogWarning(childWeapons[i]);
-            buttonScript.weapon = childWeapons[i];
-            int index = i;
-            Debug.LogWarning(buttonScript.weapon);
-            button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.OpenWeaponDetails(buttonScript.weapon, index, weapon1DPrefab, weapon1DParent, weapon2DPrefab, weapon2DParent); });
+            buttonScript.weapon = weapon;
+            button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.OpenWeaponDetails(buttonScript.weapon, i, weapon1DPrefab, weapon1DParent, weapon2DPrefab, weapon2DParent); });
+            i++;
+            Image buttonImage = button.GetComponentInChildren<Image>();
+            SpriteRenderer weaponSprite = weapon.GetComponentInChildren<SpriteRenderer>();
+            
+            // On vérifie que le bouton a une Image et que l'arme a un SpriteRenderer
+            if (buttonImage != null && weaponSprite != null)
+            {
+                buttonImage.sprite = weaponSprite.sprite;
+            }
         }
     }
 

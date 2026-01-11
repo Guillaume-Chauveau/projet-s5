@@ -177,13 +177,13 @@ public class WeaponFusion : MonoBehaviour
         //on récupère player par son tag
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
-        // 1. Récupère tous les composants de type 'Weapon' (ou hérités)
-        // Le paramètre 'true' est important : il inclut aussi les objets DÉSACTIVÉS (ex: armes dans le dos)
+        // Récupère tous les composants de type 'Weapon' (ou hérités)
+        // inclut aussi les objets DÉSACTIVÉS
         Weapon[] foundWeapons = player.GetComponentsInChildren<Weapon>(true);
 
         List<GameObject> weaponGameObjects = new List<GameObject>();
 
-        // 2. Pour chaque script trouvé, on récupère son GameObject
+        // Pour chaque script trouvé, on récupère son GameObject
         foreach (Weapon w in foundWeapons)
         {
             weaponGameObjects.Add(w.gameObject);
@@ -192,42 +192,20 @@ public class WeaponFusion : MonoBehaviour
         return weaponGameObjects;
     }
 
-    public List<GameObject> getListWeapon()
-    {
-// Récupère toutes les armes enfants actives
-        List<GameObject> childWeapons = new List<GameObject>();
-        for (int i = 0; i < weaponsRoot.childCount; i++)
-        {
-            var child = weaponsRoot.GetChild(i).gameObject;
-            if (child.activeInHierarchy)
-                childWeapons.Add(child);
-        }
-        for (int i=0; i<childWeapons.Count;i++){
-            Debug.Log($"[WeaponFusion] {childWeapons[i].name}.");
-        }
-        Debug.Log($"[WeaponFusion] {childWeapons.Count} arme(s) équipée(s) détectée(s).");
-        Debug.Log($"[WeaponFusion] {combinations.Count} combinaison(s) chargée(s).");
-        // Pour chaque paire d'armes équipées, vérifie si une combinaison existe
-        return childWeapons;
-    }
-
     private void TryFuse()
     {
-        //rajouter cas ou deux armes ne sont pas selectionner 
-        GameObject weapon1 = WeaponFusion.weapon1;
-        GameObject weapon2 = WeaponFusion.weapon2;
         string nameA = NormalizeName(weapon1.name);
-                string nameB = NormalizeName(weapon2.name);
-                Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
-                Merge(nameA, nameB);
-                
-                // Détruire les deux objets
-                GameObject objA = weapon1;
-                GameObject objB = weapon2;           
-                Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
-                Destroy(objA);
-                Destroy(objB);
-                Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
+        string nameB = NormalizeName(weapon2.name);
+        Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
+        Merge(nameA, nameB);
+        
+        // Détruire les deux objets
+        GameObject objA = weapon1;
+        GameObject objB = weapon2;           
+        Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
+        Destroy(objA);
+        Destroy(objB);
+        Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
             
         
     }

@@ -34,7 +34,7 @@ public class ElectricTrap : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             // Remplacer par ta méthode de dégâts joueur
-            // collision.GetComponent<PlayerHealth>()?.TakeDamage(damageAmount);
+            collision.GetComponent<Player>()?.dealDammage(damageAmount);
             Debug.Log("Le joueur est électrocuté !");
         }
     }

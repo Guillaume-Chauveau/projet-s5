@@ -26,6 +26,15 @@ public class DialogueManager : MonoBehaviour
     public Animator animatorForgue;
     public Animator animatorInventoryButton;
 
+    public Animator animatorWeapon1;
+    public Animator animatorWeapon2;
+
+    public GameObject weapon1DPrefab;
+    public Transform weapon1DParent;
+    public GameObject weapon2DPrefab;
+    public Transform weapon2DParent;
+
+    private int contentCurrentIndex = 0;
 
     private const int maxNbItems = 5;
 
@@ -37,6 +46,7 @@ public class DialogueManager : MonoBehaviour
 
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
+
 
     // pour la fusion
     public List<GameObject> weaponsToFuse = new List<GameObject>();
@@ -50,7 +60,9 @@ public class DialogueManager : MonoBehaviour
         }
         instance = this;
         sentences = new Queue<string>();
-        
+
+        weaponsToFuse = WeaponToFuse();
+
     }
 
     List<Items> initializeItemsToSell(Items[] item)
@@ -134,21 +146,73 @@ public class DialogueManager : MonoBehaviour
         shopSentence.text = "Vous n'avez pas assez d'argent désolé";
     }
 
+    public List<GameObject> WeaponToFuse()
+    {
+        //on récupère player par son tag
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        // 1. Récupère tous les composants de type 'Weapon' (ou hérités)
+        // Le paramètre 'true' est important : il inclut aussi les objets DÉSACTIVÉS (ex: armes dans le dos)
+        Weapon[] foundWeapons = player.GetComponentsInChildren<Weapon>(true);
+
+        List<GameObject> weaponGameObjects = new List<GameObject>();
+
+        // 2. Pour chaque script trouvé, on récupère son GameObject
+        foreach (Weapon w in foundWeapons)
+        {
+            weaponGameObjects.Add(w.gameObject);
+        }
+
+        return weaponGameObjects;
+    }
+    void UpdateWeaponToFuse()
+    {
+        WeaponFusion fusion = WeaponFusion.instance;
+
+        List<GameObject> childWeapons = fusion.getListWeapon();
+
+
+        for (int i = contentCurrentIndex; i < weaponsToFuse.Count && i < contentCurrentIndex + 12; i++)
+        {
+            GameObject button = Instantiate(fuseButtonPrefab, fuseButtonParent);
+            WeaponFusion buttonScript = button.GetComponent<WeaponFusion>();
+            
+            buttonScript.weaponName.text ="test";
+/*
+            buttonScript.weaponSprite.GameObject = weaponsToFuse[i].modelInstance;
+            */
+            Debug.LogWarning(childWeapons[i]);
+            buttonScript.weapon = childWeapons[i];
+            int index = i;
+            Debug.LogWarning(buttonScript.weapon);
+            button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.OpenWeaponDetails(buttonScript.weapon, index, weapon1DPrefab, weapon1DParent, weapon2DPrefab, weapon2DParent); });
+        }
+    }
+
+    public void OpenWeapon1Details()
+    {
+        animatorWeapon1.SetBool("isOpen", true);
+    }
+
+    public void OpenWeapon2Details()
+    {
+        animatorWeapon2.SetBool("isOpen", true);
+    }
+
+    /*
     void UpdateWeaponToFuse(Items[] item)
     {
-        if (fuseButtonParent != null)
-        {
+        
             for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)
             {
                 Destroy(fuseButtonParent.GetChild(i).gameObject);
             }
-        }
+        
         //Trouver le script WeaponFusion
         WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
         if (weaponFusion == null)
         {
             Debug.LogError("Atelier: WeaponFusion introuvable dans la scène !");
-            shopSentence.text = "Atelier introuvable";
             return;
         }
 
@@ -157,7 +221,6 @@ public class DialogueManager : MonoBehaviour
 
         if (weapons == null || weapons.Count == 0)
         {
-            shopSentence.text = "Aucune arme à fusionner";
             return;
         }
         Debug.LogWarning("Atelier: Liste des armes récupérée." + weapons.Count);
@@ -208,6 +271,7 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
+    */
     public void SelectWeaponToFuse(GameObject weapon)
     {
         //Modifier les variables du DialogueManager
@@ -225,7 +289,7 @@ public class DialogueManager : MonoBehaviour
         else if (isABS){
             animatorInventoryButton.SetBool("isHere", false);
             animatorForgue.SetBool("isOpen", true);
-            UpdateWeaponToFuse(weaponToFuse);
+            UpdateWeaponToFuse();
         }
         else {
             animatorInventoryButton.SetBool("isHere", false);
@@ -272,6 +336,9 @@ public class DialogueManager : MonoBehaviour
         animatorInventoryButton.SetBool("isHere", true);
         animatorShop.SetBool("isOpen", false);
         animatorDialogue.SetBool("isOpen", false);
+        animatorWeapon1.SetBool("isOpen", false);
+        animatorWeapon2.SetBool("isOpen", false);
+        animatorForgue.SetBool("isOpen", false);
     }
 
 }

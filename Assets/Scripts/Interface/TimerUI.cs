@@ -57,7 +57,7 @@ public class TimerUI : MonoBehaviour
             timeRemaining = 0;
             isTimerRunning = false;
             UpdateTimerText();
-            GameOver();
+            //GameOver();
         }
     }
 
@@ -71,6 +71,7 @@ public class TimerUI : MonoBehaviour
         }
     }
 
+    /*
     private void GameOver()
     {
         Debug.Log("Game Over! Time's up.");
@@ -85,4 +86,6 @@ public class TimerUI : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
+
+    */
 }

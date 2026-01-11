@@ -150,7 +150,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &901183082
+--- !u!1001 &947533754
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -164,11 +164,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1998273216121766932, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.09
+      value: 0.023595333
       objectReference: {fileID: 0}
     - target: {fileID: 1998273216121766932, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 15.58
+      value: 10.418505
       objectReference: {fileID: 0}
     - target: {fileID: 1998273216121766932, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: m_LocalPosition.z
@@ -203,20 +203,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7472798975508791731, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1014651889}
-    - target: {fileID: 7472798975508791731, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: arenaMaxX
-      value: 30
+      value: -30
       objectReference: {fileID: 0}
     - target: {fileID: 7472798975508791731, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: arenaMaxY
-      value: 25
+      value: 27
       objectReference: {fileID: 0}
     - target: {fileID: 7472798975508791731, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: arenaMinX
-      value: -30
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7472798975508791731, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
       propertyPath: arenaMinY
@@ -227,11 +223,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 33ab79c2b5d504b4d814733171741a29, type: 3}
---- !u!4 &1014651889 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6940149691553074657, guid: 98e294b811f762d418afedb83aadb741, type: 3}
-  m_PrefabInstance: {fileID: 1928803967}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1207780491
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -365612,6 +365603,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1271734969331239316, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1754999291175855025, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -365754,4 +365749,4 @@ SceneRoots:
   - {fileID: 1423594894}
   - {fileID: 552898618}
   - {fileID: 1773107440}
-  - {fileID: 901183082}
+  - {fileID: 947533754}

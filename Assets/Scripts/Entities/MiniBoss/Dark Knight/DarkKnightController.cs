@@ -5,7 +5,7 @@ public class DarkKnightController : Entity
 {
     [Header("Configuration Dark Knight")]
     public Animator animator;
-    public Transform player;
+    public Player player;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
 
@@ -22,6 +22,7 @@ public class DarkKnightController : Entity
     public float moveSpeed = 6.0f; 
     public float attackRange = 2.0f;
     public float detectionRange = 10f;
+    public int dammage = 15;
 
     [Header("Phase 2 : Bouclier & Transparence")]
     public GameObject shieldVfxObject; 
@@ -103,14 +104,21 @@ public class DarkKnightController : Entity
     public override void Update() 
     {
         if (isDead || isInTransition) return; 
-        if (player == null) return;
+        if (player == null){
+            GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+            if (playerGO != null)
+            {
+                player = playerGO.GetComponent<Player>();
+            }
+            if (player == null) return;
+        }
 
-        float dist = Vector2.Distance(transform.position, player.position);
+        float dist = Vector2.Distance(transform.position, player.transform.position);
 
         // 1. Gestion du Regard
         if (!isAttacking)
         {
-            float direction = (player.position.x > transform.position.x) ? 1f : -1f;
+            float direction = (player.transform.position.x > transform.position.x) ? 1f : -1f;
             transform.localScale = new Vector3(direction * spriteScale, spriteScale, 1);
         }
 
@@ -127,9 +135,11 @@ public class DarkKnightController : Entity
             }
             else if (dist > attackRange)
             {
-                Vector2 target = player.position;
-                Vector2 newPos = Vector2.MoveTowards(rb.position, target, moveSpeed * Time.deltaTime);
-                rb.MovePosition(newPos);
+                Vector2 target = player.transform.position;
+                //Vector2 newPos = Vector2.MoveTowards(rb.position, target, moveSpeed * Time.deltaTime);
+                Vector2 dir = (Vector2)(target - rb.position);
+                rb.linearVelocity = dir * moveSpeed;
+                //rb.MovePosition(newPos);
                 animator.Play("Run");
             }
             else
@@ -247,12 +257,14 @@ public class DarkKnightController : Entity
 
     IEnumerator PerformMeleeAttack() {
         isAttacking = true;
+        player.dealDammage(dammage);
         lastAttackTime = Time.time;
         rb.linearVelocity = Vector2.zero; 
         string animName = (Random.value > 0.5f) ? "Attack1" : "Attack2";
         animator.Play(animName);
         yield return new WaitForSeconds(0.8f / animator.speed); 
         isAttacking = false;
+        
     }
 
     // --- ATTAQUE ELECTRIQUE AVEC TRANSPARENCE ---

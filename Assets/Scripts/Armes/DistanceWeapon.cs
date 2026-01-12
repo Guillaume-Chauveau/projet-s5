@@ -48,6 +48,31 @@ public class DistanceWeapon : Weapon
             }
         }
         
+        // Si l'arme n'a pas de renderer on lui met celui de son projectile et le desactive
+        if(renderer == null)
+        {
+            // 1. On vérifie d'abord si on a bien un prefab de balle assigné
+            if (bulletPrefab != null)
+            {
+                // 2. On récupère le visuel (SpriteRenderer) du prefab de la balle
+                SpriteRenderer bulletSr = bulletPrefab.GetComponent<SpriteRenderer>();
+                
+                if (bulletSr != null)
+                {
+                    // 3. On ajoute un nouveau SpriteRenderer sur l'arme via le code
+                    SpriteRenderer newRenderer = gameObject.AddComponent<SpriteRenderer>();
+                    
+                    // 4. On copie le sprite de la balle sur ce nouveau renderer
+                    newRenderer.sprite = bulletSr.sprite;
+                    
+                    // 5. On met à jour la variable de classe pour la suite du script
+                    renderer = newRenderer;
+
+                    // 6. Comme demandé, on le désactive immédiatement
+                    renderer.enabled = false;
+                }
+            }
+        }
     }
 
     
@@ -64,7 +89,7 @@ public class DistanceWeapon : Weapon
         
     }
 
-    public override void addCooldown(float puissance)
+    public override void addCooldown(float puissance) // fonction de Guillaume CHAUVEAU
     {
         // Ajoute du cooldown à l'arme
         cooldown +=puissance;
@@ -127,6 +152,8 @@ public class DistanceWeapon : Weapon
         
     }
 
+
+    
     protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
     {
         if (stats == null)
@@ -144,4 +171,5 @@ public class DistanceWeapon : Weapon
             bulletPrefab = stats.ProjectilePrefab;
         }
     }
+    
 }

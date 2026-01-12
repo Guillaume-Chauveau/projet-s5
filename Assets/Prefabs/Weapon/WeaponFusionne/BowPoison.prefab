@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1643024689863347352}
   - component: {fileID: 5100817760326410776}
   - component: {fileID: 3702529412014565530}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,7 +153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5934766101957111866}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

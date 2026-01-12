@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2101859328222139439}
   - component: {fileID: 1921785734381419357}
   - component: {fileID: 5130939845006201535}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowEclairIce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,7 +153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3705703112688753248}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

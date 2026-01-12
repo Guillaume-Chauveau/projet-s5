@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7081859123938292024}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 8697191190349527955}
   - component: {fileID: 7051263501507358210}
   - component: {fileID: 5535086384633415063}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowFire
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3078399988764243245}
   - component: {fileID: 5886651194582016964}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireballPoisonShooter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -71,7 +71,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4196226189637568380}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

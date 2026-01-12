@@ -166,11 +166,12 @@ public class DialogueManager : MonoBehaviour
 
         return weaponGameObjects;
     }
+    /*
     void UpdateWeaponToFuse()
     {
-        for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)
+        for (int j = fuseButtonParent.childCount - 1; j >= 0; j--)
             {
-                Destroy(fuseButtonParent.GetChild(i).gameObject);
+                Destroy(fuseButtonParent.GetChild(j).gameObject);
             }
         WeaponFusion fusion = WeaponFusion.instance;
 
@@ -183,9 +184,9 @@ public class DialogueManager : MonoBehaviour
             WeaponFusion buttonScript = button.GetComponent<WeaponFusion>();
             
             buttonScript.weaponName.text = weapon.name;
-/*
+            /*
             buttonScript.weaponSprite.GameObject = weaponsToFuse[i].modelInstance;
-            */
+            
             buttonScript.weapon = weapon;
             button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.OpenWeaponDetails(buttonScript.weapon, i, weapon1DPrefab, weapon1DParent, weapon2DPrefab, weapon2DParent); });
             i++;
@@ -199,7 +200,7 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
-
+*/
     public void OpenWeapon1Details()
     {
         animatorWeapon1.SetBool("isOpen", true);
@@ -210,8 +211,7 @@ public class DialogueManager : MonoBehaviour
         animatorWeapon2.SetBool("isOpen", true);
     }
 
-    /*
-    void UpdateWeaponToFuse(Items[] item)
+    void UpdateWeaponToFuse()
     {
         
             for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)
@@ -283,7 +283,7 @@ public class DialogueManager : MonoBehaviour
             }
 
 
-            buttonImage.SetActive(true);
+            //buttonImage.SetActive(true);
             //weaponSprite.SetActive(true);
             //newButton.SetActive(true);
 
@@ -334,7 +334,7 @@ public class DialogueManager : MonoBehaviour
         if (idx >= 0) s = s.Substring(0, idx).Trim();
         return s;
     }
-    */
+
     public void SelectWeaponToFuse(GameObject weapon)
     {
         //Modifier les variables du DialogueManager

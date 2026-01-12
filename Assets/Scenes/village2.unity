@@ -202861,6 +202861,14 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.9568628
       objectReference: {fileID: 0}
+    - target: {fileID: 3600081545500851092, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3796424241754486449, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3959338896815535699, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_SizeDelta.y
       value: -200.293

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 943492382682894999}
   - component: {fileID: 2033938382490490359}
   - component: {fileID: 1004050022453668972}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceElectrikSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 21764180335784005}
   - component: {fileID: 6189211243105903064}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLanceGlaceElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

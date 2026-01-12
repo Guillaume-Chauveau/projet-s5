@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7757952415284607121}
   - component: {fileID: 7584798256077454721}
   - component: {fileID: 6284621996210218159}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,13 +204,13 @@ GameObject:
   m_Component:
   - component: {fileID: 8800060217414661194}
   - component: {fileID: 8854455503080116468}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLanceFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8800060217414661194
 Transform:
   m_ObjectHideFlags: 0
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5946436929986456740}
   - component: {fileID: 8463311053862174730}
-  m_Layer: 0
-  m_Name: weaponPivotMarteau
+  m_Layer: 14
+  m_Name: WeaponPivotMarteau
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -66,6 +67,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5946436929986456740}
     m_Modifications:
+    - target: {fileID: 573319344269662724, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 1138252380419731305, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.69897753
@@ -127,6 +132,10 @@ PrefabInstance:
       value: Marteau
       objectReference: {fileID: 0}
     - target: {fileID: 2295734410344623462, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
+      propertyPath: m_Layer
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 2295734410344623462, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -145,6 +154,10 @@ PrefabInstance:
     - target: {fileID: 4636221437170128849, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
       propertyPath: m_IsTrigger
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6176789768140159062, guid: e964dd74f55c1014e83bf347221fc208, type: 3}
+      propertyPath: m_Layer
+      value: 14
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 496776380425139948, guid: e964dd74f55c1014e83bf347221fc208, type: 3}

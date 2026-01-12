@@ -20,7 +20,7 @@ public class UseButtonItem : MonoBehaviour
         Inventory inventory = Inventory.instance;
         inventory.CloseStats();
         inventory.OpenInventoryDetails();
-        Debug.LogWarning(it.name);
+        Debug.LogWarning(index);
 
         Destroy(itemDParent.GetChild(0).gameObject);
 
@@ -31,7 +31,7 @@ public class UseButtonItem : MonoBehaviour
         buttonScript.itemDescription.text = it.description;
         buttonScript.itemSprite.sprite = it.image;
 
-        indexInventaire = index;
+        buttonScript.indexInventaire = index;
         
 
     }
@@ -43,7 +43,7 @@ public class UseButtonItem : MonoBehaviour
         Inventory inventory = Inventory.instance;
         Items currentItem = inventory.content[indexInventaire];
 
-        Debug.LogWarning(currentItem);
+        Debug.LogWarning(indexInventaire);
         Debug.LogWarning(Player.Instance);
         
 

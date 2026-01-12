@@ -35,7 +35,18 @@ public class DistanceWeapon : Weapon
         mainCamera = Camera.main;
         nextFireTime = 0; // Permet d'attaquer immédiatement au début
         animator = GetComponent<Animator>(); // Récupérer l'Animator attaché à l'arme
-        renderer = GetComponent<Renderer>(); // Récupère le renderer
+        renderer = GetComponent<Renderer>();
+        if(renderer == null)
+        {
+            if(bulletPrefab != null)
+            {
+                SpriteRenderer bulletSR = bulletPrefab.GetComponent<SpriteRenderer>();
+                SpriteRenderer newRenderer = gameObject.AddComponent<SpriteRenderer>();
+                newRenderer.sprite = bulletSR.sprite;
+                renderer = newRenderer;
+                renderer.enabled = false;
+            }
+        }
         
         // Si l'arme n'a pas de renderer on lui met celui de son projectile et le desactive
         if(renderer == null)
@@ -142,7 +153,7 @@ public class DistanceWeapon : Weapon
     }
 
 
-        
+    
     protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
     {
         if (stats == null)
@@ -160,4 +171,5 @@ public class DistanceWeapon : Weapon
             bulletPrefab = stats.ProjectilePrefab;
         }
     }
+    
 }

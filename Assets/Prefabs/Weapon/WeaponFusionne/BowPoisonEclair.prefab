@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2740852159080309800}
   - component: {fileID: 8817164543970228807}
   - component: {fileID: 1464600774640189795}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowPoisonEclair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,9 +138,10 @@ MonoBehaviour:
   effectOnHitPrefab: {fileID: 2895762932885638555, guid: 5fe6bac8d07ab9c4b89c89d131b5ce32, type: 3}
   effectStacks: 1
   nbRebonds: 0
+  useBulletDistance: 0
   bulletDistance: 0
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 1967988910558189130, guid: 15c3e7412021ab145b83e3b2ee0308ad, type: 3}
   defaultAngleAjustment: 180
   bulletDefaultAngleAjustment: 180
 --- !u!1 &1338654783881743097
@@ -152,7 +153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8650945386015205701}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

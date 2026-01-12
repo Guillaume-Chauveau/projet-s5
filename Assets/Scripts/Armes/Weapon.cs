@@ -21,7 +21,7 @@ public class Weapon : MonoBehaviour
     public FusionData fusionData;
 
     // Instance of the visual model (if any)
-    private GameObject modelInstance;
+    public GameObject modelInstance;
 
     protected virtual void Awake()
     {

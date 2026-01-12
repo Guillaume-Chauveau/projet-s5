@@ -20,14 +20,23 @@ public class PlayerExperience : MonoBehaviour
     private void Update()
     {
         UpdateUI();
-
+        /*
         if (Input.GetKeyDown(KeyCode.F1))
         {
             GainExperience(5);
         }
+        */
     }
 
-    
+    public void SetExp(int amount)
+    {
+        currentExp = amount;
+    }
+    public void SetExpToLevel(int amount)
+    {
+        expToLevel = amount;
+    }
+    /*
     public void GainExperience(int amount)
     {
         currentExp += amount;
@@ -36,12 +45,19 @@ public class PlayerExperience : MonoBehaviour
             levelUp();
         }
     }
+    */
+    public void SetLevel(int amount)
+    {
+        level = amount;
+    }
+    /*
     private void levelUp()
     {
         level++;
         currentExp -= expToLevel;
         expToLevel = Mathf.RoundToInt(expToLevel*expGrowthMultiplier);
     }
+    */
     public void UpdateUI()
     {
         if (ExpSlider != null)

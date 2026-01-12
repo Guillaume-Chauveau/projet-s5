@@ -10,6 +10,8 @@ TagManager:
   - BaliseStart
   - playerHealthBarUI
   - weaponsList
+  - MoneyShop
+  - OpenInventory
   layers:
   - Default
   - TransparentFX

@@ -45,6 +45,8 @@ public class DamageSlash : MonoBehaviour
         if (collision.CompareTag("Player")) {
             // Appliquer les dégâts (adaptez selon votre script de vie du joueur)
             // collision.GetComponent<PlayerHealth>()?.TakeDamage(damage);
+
+            collision.GetComponent<Player>()?.dealDammage(damage);
             
             Debug.Log("SLASH VFX a touché le joueur ! -" + damage);
             

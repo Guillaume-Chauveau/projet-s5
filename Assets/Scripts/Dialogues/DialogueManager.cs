@@ -19,6 +19,7 @@ public class DialogueManager : MonoBehaviour
     public Transform sellButtonParent;
 
     public GameObject fuseButtonPrefab;
+    public GameObject fusionButtonFinal;
     public Transform fuseButtonParent;
 
     public Animator animatorShop;
@@ -192,13 +193,13 @@ public class DialogueManager : MonoBehaviour
 
                 // Assigner le texte
                 buttonText.text = weaponName;
-                buttonText.SetActive(true);
+                //buttonText.SetActive(true);
             }
             else
             {
                 Debug.LogWarning("Attention : Le prefab 'fuseButtonPrefab' n'a pas de composant Text !");
             }
-            // Optionnel : Si tu veux aussi afficher l'image de l'arme
+            //Si tu veux aussi afficher l'image de l'arme
             Image buttonImage = newButton.GetComponentInChildren<Image>();
             SpriteRenderer weaponSprite = weaponObj.GetComponentInChildren<SpriteRenderer>();
             
@@ -208,16 +209,16 @@ public class DialogueManager : MonoBehaviour
                 buttonImage.sprite = weaponSprite.sprite;
             }
 
-            //buttonImage.SetActive(true);
+
+            buttonImage.SetActive(true);
             //weaponSprite.SetActive(true);
-            newButton.SetActive(true);
+            //newButton.SetActive(true);
 
         }
+        //GameObject button = Instantiate(BoutonFusionFinale, fuseButtonParent);
     }
-    public void Update()
+    public void fusion()
     {
-        if (Input.GetKeyDown(KeyCode.K))
-        {
             Debug.Log("[WeaponFusion] Touche K appuyée - tentative de fusion d'armes.");
             Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: + ");
             // récupération des deux armes sélectionné
@@ -250,7 +251,6 @@ public class DialogueManager : MonoBehaviour
                 Destroy(dialogueManager.weaponsToFuse[0]);
                 Destroy(dialogueManager.weaponsToFuse[1]);
             }
-        }
     }
     private string NormalizeName(string raw)
     {

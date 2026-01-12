@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 715104740828410754}
   - component: {fileID: 8224821584009615362}
   - component: {fileID: 4326050662598874515}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ArrowEclairIce
   m_TagString: Untagged
   m_Icon: {fileID: 0}

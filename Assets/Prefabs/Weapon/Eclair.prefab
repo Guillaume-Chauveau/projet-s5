@@ -212,10 +212,12 @@ MonoBehaviour:
   direction: {x: 0, y: 0}
   parentCollider: {fileID: 0}
   damage: 1
-  c1: {fileID: 0}
-  rb: {fileID: 0}
   effectOnHitPrefab: {fileID: 0}
   effectStacks: 1
+  rebondsRestants: 3
+  bulletDistance: 0
+  useBulletDistance: 0
   nextCible: {fileID: 0}
   actualCible: {fileID: 0}
-  rebondsRestants: 3
+  c1: {fileID: 0}
+  rb: {fileID: 0}

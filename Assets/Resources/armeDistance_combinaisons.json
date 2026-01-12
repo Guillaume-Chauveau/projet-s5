@@ -65,7 +65,23 @@
         "result": "BowFirePoisonIce"
     },
     {
+        "inputs": ["BowIce", "FireballPoisonShooter"],
+        "result": "BowFirePoisonIce"
+    },
+    {
+        "inputs": ["BowFire", "WeaponPivotLivreGlacePoison"],
+        "result": "BowFirePoisonIce"
+    },
+    {
+        "inputs": ["BowPoison", "WeaponPivotLivreGlaceFeu"],
+        "result": "BowFirePoisonIce"
+    },
+    {
         "inputs": ["BowIce", "VaguePoisonShooter"],
+        "result": "BowPoisonIce"
+    },
+    {
+        "inputs": ["Bow", "WeaponPivotLivreGlacePoison"],
         "result": "BowPoisonIce"
     },
     {
@@ -113,7 +129,23 @@
       "result": "BowIceFireEclair"
     },
     {
+      "inputs": ["BowEclair", "WeaponPivotLivreGlaceFeu"],
+      "result": "BowIceFireEclair"
+    },
+    {
+      "inputs": ["BowFire", "WeaponPivotLivreGlaceElectrik"],
+      "result": "BowIceFireEclair"
+    },
+    {
         "inputs": ["BowEclairIce", "VaguePoisonShooter"],
+        "result": "BowPoisonIceEclair"
+    },
+    {
+        "inputs": ["BowEclair", "WeaponPivotLivreGlacePoison"],
+        "result": "BowPoisonIceEclair"
+    },
+    {
+        "inputs": ["BowPoison", "WeaponPivotLivreGlaceElectrik"],
         "result": "BowPoisonIceEclair"
     },
     {
@@ -141,6 +173,10 @@
       "result": "BowFireIce"
     },
     {
+      "inputs": ["Bow", "WeaponPivotLivreGlaceFeu"],
+      "result": "BowFireIce"
+    },
+    {
       "inputs": ["BowIce", "FireballShooter"],
       "result": "BowFireIce"
     },
@@ -161,6 +197,10 @@
         "result": "BowEclairIce"
     },
     {
+        "inputs": ["Bow", "WeaponPivotLivreGlaceElectrik"],
+        "result": "BowEclairIce"
+    },
+    {
         "inputs": ["BowIce", "EclairShooter"],
         "result": "BowEclairIce"
     },
@@ -174,6 +214,18 @@
     },
     {
         "inputs": ["BowIceFireEclair", "VaguePoisonShooter"],
+        "result": "BowIceFirePoisonEclair"
+    },
+    {
+        "inputs": ["BowPoisonEclair", "WeaponPivotLivreGlaceFeu"],
+        "result": "BowIceFirePoisonEclair"
+    },
+    {
+        "inputs": ["BowFireEclair", "WeaponPivotLivreGlacePoison"],
+        "result": "BowIceFirePoisonEclair"
+    },
+    {
+        "inputs": ["BowFirePoison", "WeaponPivotLivreGlaceElectrik"],
         "result": "BowIceFirePoisonEclair"
     },
     {

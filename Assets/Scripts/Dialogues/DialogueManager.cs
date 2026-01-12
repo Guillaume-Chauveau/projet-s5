@@ -65,6 +65,15 @@ public class DialogueManager : MonoBehaviour
 
     }
 
+    private void Start()
+    {
+        GameObject GO = GameObject.FindGameObjectWithTag("OpenInventory");
+        if (GO != null)
+        {
+            animatorInventoryButton = GO.GetComponent<Animator>();
+        }
+    }
+
     List<Items> initializeItemsToSell(Items[] item)
     {
         List<Items> allItems = new List<Items>();

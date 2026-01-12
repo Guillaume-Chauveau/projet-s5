@@ -82,18 +82,19 @@ public class Eclair : Bullet
     {
         // Renvoie un tableau contenant tous les objets actifs avec le tag "Enemy"
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        if (enemies == null || enemies.Length == 0)
+        if (enemies == null || enemies.Length == 0) // Aucun ennemi trouvé
         {
             Debug.Log("Aucun ennemi trouvé.");
             return null;
         }
 
-        if(enemies.Length == 0)
+        if(enemies.Length == 0) // Un seul ennemi trouvé
         {
-            if (enemies[0] == actualCible) return null;
+            if (enemies[0] == actualCible) return null; // Si c'est l'ennemi actuel, on ne peut pas rebondir dessus
             return enemies[0];
         }
 
+        // Cherche l'ennemi le plus proche qui n'est pas la cible actuelle
         GameObject closestEnemy = null;
         float bestDistance = float.MaxValue;
         for (int i = 0; i < enemies.Length; i++)
@@ -112,13 +113,13 @@ public class Eclair : Bullet
     }
 
     private void rebond() {
-        // TO DO chercher l'ennemi le plus proche et envoyer l'eclair vers lui
+        // Gère le rebond vers la prochaine cible
         nextCible = EnnemisPlusProche();
-        if (nextCible == null)
+        if (nextCible == null) // Pas de cible trouvée
         {
             Destroy(gameObject);
             return;
         }
-        rebondsRestants -= 1;
+        rebondsRestants -= 1; // Décrémente le nombre de rebonds restants
     }
 }

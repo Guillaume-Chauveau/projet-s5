@@ -21,7 +21,7 @@ public class RainFollowCamera : MonoBehaviour
 
         // Configuration automatique recommandée
         var main = ps.main;
-        main.simulationSpace = ParticleSystemSimulationSpace.World; // Important pour que la pluie ne "glisse" pas avec la caméra
+        main.simulationSpace = ParticleSystemSimulationSpace.Local; // Important pour que la pluie ne "glisse" pas avec la caméra
     }
 
     void Update()

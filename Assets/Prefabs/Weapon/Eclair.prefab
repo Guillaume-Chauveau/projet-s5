@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4758367018574335026}
   - component: {fileID: 3034074066156165954}
   - component: {fileID: 4438804987953146179}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Eclair
   m_TagString: Untagged
   m_Icon: {fileID: 0}

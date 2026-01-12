@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7567388150722300639}
   - component: {fileID: 5377671363622666689}
   - component: {fileID: 4347569546002679120}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: PoisonSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8701140134135790101}
   - component: {fileID: 612286895459205842}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

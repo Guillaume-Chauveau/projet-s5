@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8315625134107319948}
   - component: {fileID: 3374906784723009099}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: WeaponPivotEpee
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -117,6 +118,10 @@ PrefabInstance:
     - target: {fileID: 4516981625147200035, guid: c879daec238961444a55f7528e1dcabe, type: 3}
       propertyPath: m_Name
       value: Epee
+      objectReference: {fileID: 0}
+    - target: {fileID: 4516981625147200035, guid: c879daec238961444a55f7528e1dcabe, type: 3}
+      propertyPath: m_Layer
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 4516981625147200035, guid: c879daec238961444a55f7528e1dcabe, type: 3}
       propertyPath: m_IsActive

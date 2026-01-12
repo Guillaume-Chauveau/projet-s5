@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2260904178180141322}
   - component: {fileID: 8529770560628476330}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLancePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 1060542404819534804}
   - component: {fileID: 3360905593196403297}
   - component: {fileID: 3923423958210131764}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: PoisonSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}

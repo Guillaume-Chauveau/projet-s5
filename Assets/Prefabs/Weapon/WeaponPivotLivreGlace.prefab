@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 5883225307194022321}
   - component: {fileID: 3677208430884016327}
   - component: {fileID: 6065345517553115702}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4975,8 +4975,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5198681361542170979}
   - component: {fileID: 689196524610542216}
-  m_Layer: 0
-  m_Name: weaponPivotLivreGlace
+  m_Layer: 14
+  m_Name: WeaponPivotLivreGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5017,6 +5017,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

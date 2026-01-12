@@ -115,6 +115,7 @@ public class Player : Entity
                     GameObject weaponInstance = Instantiate(weaponPrefab, weapons.transform);
                     weaponInstance.transform.localPosition = Vector3.zero;
                     weaponInstance.transform.localScale = GameSession.Instance.selectedWeapon.spawnScale;
+                    
                 }
                 else
                 {
@@ -486,7 +487,7 @@ public class Player : Entity
     void PositionnerEnCercle()
     {
 
-        float rayon = 1f;
+        float rayon = 0.3f;
         int nombreFils = weapons.transform.childCount;
         float angleStep = 360f / nombreFils;
 

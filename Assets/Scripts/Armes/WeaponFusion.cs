@@ -1,3 +1,4 @@
+//Guillaume Chauveau
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,10 +14,6 @@ public class ArmeCombination
     public List<string> inputs;
     public string result;
     public GameObject prefab;
-
-    
-
-
 }
 
 // Gestion simple de la fusion d'armes :
@@ -27,20 +24,15 @@ public class WeaponFusion : MonoBehaviour
 {
     public Text weaponName;
     public GameObject weaponSprite;
-
     public GameObject weapon;
 
     // Racine sous laquelle se trouvent les armes du joueur (par défaut l'objet courant)
     public Transform weaponsRoot;
-
     GameObject weapon1;
     GameObject weapon2;
-
     public static WeaponFusion instance;
-
     // Liste des combinaisons chargées depuis les JSON
     public List<ArmeCombination> combinations = new List<ArmeCombination>();
-
     private void Awake()
     {
         instance = this;
@@ -163,15 +155,6 @@ public class WeaponFusion : MonoBehaviour
         }
         return null;
     }
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            Debug.Log("[WeaponFusion] Touche K appuyée - tentative de fusion d'armes.");
-            //TryFuse();
-        }
-    }
     public List<GameObject> WeaponToFuse()
     {
         //on récupère player par son tag
@@ -190,24 +173,6 @@ public class WeaponFusion : MonoBehaviour
         }
 
         return weaponGameObjects;
-    }
-
-    private void TryFuse()
-    {
-        string nameA = NormalizeName(weapon1.name);
-        string nameB = NormalizeName(weapon2.name);
-        Debug.Log($"[WeaponFusion] Vérification de la combinaison: {nameA} + {nameB}");
-        Merge(nameA, nameB);
-        
-        // Détruire les deux objets
-        GameObject objA = weapon1;
-        GameObject objB = weapon2;           
-        Debug.Log($"[WeaponFusion] Destruction de '{nameA}' et '{nameB}'...");
-        Destroy(objA);
-        Destroy(objB);
-        Debug.Log($"[WeaponFusion] Armes détruites avec succès.");
-            
-        
     }
 
     public bool Merge(string nameA, string nameB)
@@ -250,7 +215,6 @@ public class WeaponFusion : MonoBehaviour
         }
         return false;
     }
-
     private string NormalizeName(string raw)
     {
         // Enlève suffixe (Clone) et espaces superflus

@@ -203159,11 +203159,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7837432089386976268, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -124
+      value: -401
       objectReference: {fileID: 0}
     - target: {fileID: 7837432089386976268, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -146
+      value: -399.17
       objectReference: {fileID: 0}
     - target: {fileID: 8027839136695144240, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -203188,6 +203188,18 @@ PrefabInstance:
     - target: {fileID: 8447607091359856950, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -37.64924
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621316263032293523, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 717240104}
+    - target: {fileID: 8621316263032293523, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: fusion
+      objectReference: {fileID: 0}
+    - target: {fileID: 8621316263032293523, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: DialogueManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8718846129990972998, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_SizeDelta.x

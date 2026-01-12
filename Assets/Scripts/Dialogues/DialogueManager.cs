@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-
 public class DialogueManager : MonoBehaviour
 {
     public Text nameShop;
@@ -62,7 +61,7 @@ public class DialogueManager : MonoBehaviour
         instance = this;
         sentences = new Queue<string>();
 
-        weaponsToFuse = WeaponToFuse();
+        //weaponsToFuse = WeaponToFuse();
 
     }
 
@@ -147,6 +146,7 @@ public class DialogueManager : MonoBehaviour
         shopSentence.text = "Vous n'avez pas assez d'argent désolé";
     }
 
+//Guillaume Chauveau
     public List<GameObject> WeaponToFuse()
     {
         //on récupère player par son tag
@@ -211,6 +211,7 @@ public class DialogueManager : MonoBehaviour
         animatorWeapon2.SetBool("isOpen", true);
     }
 
+//Guillaume Chauveau
     void UpdateWeaponToFuse()
     {
         
@@ -234,7 +235,6 @@ public class DialogueManager : MonoBehaviour
         {
             return;
         }
-        Debug.LogWarning("Atelier: Liste des armes récupérée." + weapons.Count);
         //Pour chaque arme, créer un bouton et afficher son nom
         foreach (GameObject weaponObj in weapons)
         {
@@ -251,8 +251,6 @@ public class DialogueManager : MonoBehaviour
                 // "this" fait référence au script DialogueManager actuel
                 this.SelectWeaponToFuse(weaponForThisButton); 
             });
-            
-            Debug.LogWarning("Atelier: Bouton créé pour l'arme : " + weaponObj.name);
             if (buttonText != null)
             {
                 // Récupérer le nom de l'objet arme
@@ -290,10 +288,9 @@ public class DialogueManager : MonoBehaviour
         }
         //GameObject button = Instantiate(BoutonFusionFinale, fuseButtonParent);
     }
+    //Guillaume Chauveau
     public void fusion()
     {
-            Debug.Log("[WeaponFusion] Touche K appuyée - tentative de fusion d'armes.");
-            Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: + ");
             // récupération des deux armes sélectionné
             DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
             if (dialogueManager.weaponsToFuse.Count != 2)
@@ -324,7 +321,9 @@ public class DialogueManager : MonoBehaviour
                 Destroy(dialogueManager.weaponsToFuse[0]);
                 Destroy(dialogueManager.weaponsToFuse[1]);
             }
+            UpdateWeaponToFuse();
     }
+    //Guillaume Chauveau
     private string NormalizeName(string raw)
     {
         // Enlève suffixe (Clone) et espaces superflus (même logique que dans WeaponFusion)
@@ -334,12 +333,15 @@ public class DialogueManager : MonoBehaviour
         if (idx >= 0) s = s.Substring(0, idx).Trim();
         return s;
     }
-
+    //Guillaume Chauveau
     public void SelectWeaponToFuse(GameObject weapon)
     {
         //Modifier les variables du DialogueManager
         weaponsToFuse.Add(weapon);
-        Debug.LogWarning("Arme sélectionnée : " + weapon.name);
+        if (weaponsToFuse.Count > 2)
+        {
+            weaponsToFuse.RemoveAt(0);
+        }
     }
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {

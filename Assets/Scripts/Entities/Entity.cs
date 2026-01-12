@@ -15,7 +15,7 @@ public abstract class Entity : MonoBehaviour
 
     public int poisonReduction = 1;
 
-    
+    /*
     [Header("Centralized Stats")]
     [SerializeField]
     private CharacterStats statsDefinition;
@@ -23,7 +23,7 @@ public abstract class Entity : MonoBehaviour
     [SerializeField]
     private bool applyStatsOnStart;
 
-    
+    */
 
     public EntityData data;
     public Vector2 direction;
@@ -55,11 +55,12 @@ public abstract class Entity : MonoBehaviour
             effetManager = gameObject.AddComponent<effetManager>();
         }
 
-        
+        /*
         if (applyStatsOnStart && statsDefinition != null)
         {
             ApplyCharacterStats(statsDefinition, true);
         }
+        */
         
 
     }
@@ -158,7 +159,7 @@ public abstract class Entity : MonoBehaviour
     }
 
 
-
+    /*
     public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
     {
         if (stats == null)
@@ -247,6 +248,8 @@ public abstract class Entity : MonoBehaviour
         }
     }
 #endif
+
+*/
 
 
 }

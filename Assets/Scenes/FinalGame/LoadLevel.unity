@@ -221,11 +221,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: numBoss
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: numPhase
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: waveDuration
@@ -298,11 +298,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1107908091260428195, guid: 21ddaf4c70661ad44a3d9cd8de2a0cb9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1126.5741
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1107908091260428195, guid: 21ddaf4c70661ad44a3d9cd8de2a0cb9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 462.99365
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1107908091260428195, guid: 21ddaf4c70661ad44a3d9cd8de2a0cb9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -353,6 +353,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 693074314081808185, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_ScreenMatchMode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 693074314081808185, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1271734969331239316, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -500,11 +508,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6497034027052581290, guid: 7dd8921fd5843784d93279de6d82767d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.30417
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6497034027052581290, guid: 7dd8921fd5843784d93279de6d82767d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.78801
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6497034027052581290, guid: 7dd8921fd5843784d93279de6d82767d, type: 3}
       propertyPath: m_LocalPosition.z

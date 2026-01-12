@@ -147,6 +147,11 @@ public class Player : Entity
                 GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
             }
         }
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.15f, 0.3f);
+        }
     }
 
     public override void healDammage(int heal)
@@ -165,13 +170,11 @@ public class Player : Entity
         {
             GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
         }
-        /*
         Debug.Log("shake");
         if (camShake != null)
         {
             camShake.TriggerShake(0.15f, 0.3f);
         }
-        */
     }
 
     public override void dealPoisonDammage(int dammage)
@@ -180,13 +183,11 @@ public class Player : Entity
             base.dealPoisonDammage(dammage);
             GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
         }
-        /*
         Debug.Log("shake");
         if (camShake != null)
         {
             camShake.TriggerShake(0.15f, 0.3f);
         }
-        */
     }
     public override void addDef(int bonusDef)
     {

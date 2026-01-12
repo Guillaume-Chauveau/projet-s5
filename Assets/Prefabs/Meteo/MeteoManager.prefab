@@ -50,8 +50,13 @@ MonoBehaviour:
   currentWeather: 0
   minDuration: 10
   maxDuration: 30
+  clearChance: 50
+  rainChance: 30
+  stormChance: 10
+  meteorShowerChance: 5
   stormController: {fileID: 0}
   meteorController: {fileID: 0}
+  rainController: {fileID: 0}
 --- !u!114 &2247521516346298732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,4 +108,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 452695a36ecf27c44b7726bafc1edec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RainController
-  rainParticleSystem: {fileID: 4440884007461301654, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+  rainPrefab: {fileID: 8927686964820776549, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+  cam: {fileID: 0}
+  topOffset: 1
+  extraWidth: 5
+  depth: 10

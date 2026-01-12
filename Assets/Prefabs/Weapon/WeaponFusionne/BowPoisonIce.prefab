@@ -169,8 +169,9 @@ MonoBehaviour:
   effectOnHitPrefab: {fileID: 2895762932885638555, guid: 5fe6bac8d07ab9c4b89c89d131b5ce32, type: 3}
   effectStacks: 1
   nbRebonds: 0
+  useBulletDistance: 0
   bulletDistance: 5
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 296896123269319935, guid: 414dd8c5052b80c43b010db8e36e9591, type: 3}
   defaultAngleAjustment: 180
   bulletDefaultAngleAjustment: 180

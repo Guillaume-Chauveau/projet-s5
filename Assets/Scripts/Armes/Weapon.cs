@@ -108,14 +108,11 @@ public class Weapon : MonoBehaviour
 
         ApplySpecializedWeaponStats(stats, overwriteExisting);
     }
-
+    
+    // A été override par les classes enfants
     public void attack()
     {
         return;
-    }
-    public void levelup()
-    {
-        level++;
     }
 
     public virtual void addCooldown(float puissance)

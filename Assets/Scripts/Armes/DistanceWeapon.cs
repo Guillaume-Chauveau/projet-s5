@@ -142,7 +142,7 @@ public class DistanceWeapon : Weapon
     }
 
 
-        
+    
     protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
     {
         if (stats == null)
@@ -160,4 +160,5 @@ public class DistanceWeapon : Weapon
             bulletPrefab = stats.ProjectilePrefab;
         }
     }
+    
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class StatsReference : MonoBehaviour
 {
+    /*
     private enum StatsType
     {
         Weapon,
@@ -122,4 +123,6 @@ public class StatsReference : MonoBehaviour
         Apply();
     }
 #endif
+
+*/
 }

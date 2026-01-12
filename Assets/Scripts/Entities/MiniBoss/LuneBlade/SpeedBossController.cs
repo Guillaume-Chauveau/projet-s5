@@ -5,9 +5,11 @@ public class SpeedBossController : Entity
 {
     [Header("Configuration VITALES")]
     public Animator animator;
-    public Transform player;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
+    
+    // Changement : On garde une référence au Script Player, pas juste au Transform
+    [SerializeField] private Player player;
 
     [Header("Mouvement & Dash")]
     public float runSpeed = 8.0f;       
@@ -57,7 +59,7 @@ public class SpeedBossController : Entity
     private float lastDashTime;
     private float lastAttackTime;
     private float lastBodyHitTime; 
-    private float attackCooldown = 1.5f;
+    private float attackCooldownInternal = 1.5f; // J'ai renommé pour éviter conflit nom variable/header
 
     private Coroutine flashCoroutine;
     private Color defaultColor;
@@ -79,14 +81,12 @@ public class SpeedBossController : Entity
         // --- CORRECTION SHIELD ---
         if (shieldVfxObject) {
             shieldVfxObject.SetActive(false);
-            // On force le Z à -1 pour être sûr qu'il soit devant le sprite du boss
             shieldVfxObject.transform.localPosition = new Vector3(0, 0, -1f);
 
             Renderer[] renderers = shieldVfxObject.GetComponentsInChildren<Renderer>();
             foreach(Renderer r in renderers) {
                 if(spriteRenderer) {
                     r.sortingLayerName = spriteRenderer.sortingLayerName;
-                    // On force un ordre très élevé pour passer devant tout
                     r.sortingOrder = spriteRenderer.sortingOrder + 10; 
                 }
             }
@@ -96,71 +96,72 @@ public class SpeedBossController : Entity
 
         initialScale = transform.localScale;
         initialScale.x = Mathf.Abs(initialScale.x);
+
+        // RECHERCHE INITIALE DU PLAYER
+        FindPlayerReference();
     }
 
     public override void Update() {
-        if (isDead || isBusy || player == null) {
+        if (isDead || isBusy) {
             if (!isBusy && rb) rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        float dist = Vector2.Distance(transform.position, player.position);
+        // SECURITE : Recherche continue du joueur
+        if (player == null) {
+            FindPlayerReference();
+            if (player == null) return;
+        }
+
+        float dist = Vector2.Distance(transform.position, player.transform.position);
 
         // Orientation
-        float direction = (player.position.x > transform.position.x) ? 1f : -1f;
+        float direction = (player.transform.position.x > transform.position.x) ? 1f : -1f;
         transform.localScale = new Vector3(direction * initialScale.x, initialScale.y, initialScale.z);
 
         // IA
-        if (dist <= attackRange && Time.time >= lastAttackTime + attackCooldown) {
+        if (dist <= attackRange && Time.time >= lastAttackTime + attackCooldownInternal) {
             StartCoroutine(PerformAttackSequence());
         }
         else if (dist >= triggerDashRange && Time.time >= lastDashTime + dashCooldown) {
             StartCoroutine(PerformDashSequence());
         }
         else {
-            Vector2 target = player.position;
+            Vector2 target = player.transform.position;
             Vector2 newPos = Vector2.MoveTowards(rb.position, target, runSpeed * Time.deltaTime);
             rb.MovePosition(newPos);
             animator.Play("Run");
         }
     }
 
+    // Fonction utilitaire pour trouver le joueur
+    void FindPlayerReference() {
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null) {
+            player = playerGO.GetComponent<Player>();
+        }
+    }
+
     // ===================================================================================
-    // HITBOX & VFX (CORRIGÉS)
+    // HITBOX & VFX (CORRIGÉS ET SÉCURISÉS)
     // ===================================================================================
     public void CheckAttackHit() 
     {
         // 1. VISUEL : Création des deux slashs
         if (slashVfxPrefab != null)
         {
-            // --- SLASH "DROITE" (Inversé -> On le met à Gauche visuelle) ---
-            // On utilise Vector2.left ici pour corriger ton inversion
+            // Slash Droite (Visuel Gauche)
             Vector2 rightPos = (Vector2)transform.position + (Vector2.left * attackDistance);
             GameObject slashRight = Instantiate(slashVfxPrefab, rightPos, Quaternion.identity);
-            
-            // Force Z devant
             slashRight.transform.position = new Vector3(rightPos.x, rightPos.y, -1f);
-            
-            // Si ce slash apparaît maintenant à gauche, il faut peut-être le flipper ?
-            // Essaie sans le flip d'abord. Si il est à l'envers, décommente les 3 lignes ci-dessous :
-            /*
-            Vector3 scaleR = slashRight.transform.localScale;
-            scaleR.x *= -1; 
-            slashRight.transform.localScale = scaleR;
-            */
-            
             Destroy(slashRight, 1.0f);
 
-            // --- SLASH "GAUCHE" (Inversé -> On le met à Droite visuelle) ---
-            // On utilise Vector2.right ici
+            // Slash Gauche (Visuel Droite)
             Vector2 leftPos = (Vector2)transform.position + (Vector2.right * attackDistance);
             GameObject slashLeft = Instantiate(slashVfxPrefab, leftPos, Quaternion.identity);
-            
-            // Force Z devant
             slashLeft.transform.position = new Vector3(leftPos.x, leftPos.y, -1f);
-
-            // Gestion du sens (Flip)
-            // Comme on l'a changé de côté, on inverse aussi la logique du flip
+            
+            // Flip
             Vector3 scale = slashLeft.transform.localScale;
             scale.x *= -1; 
             slashLeft.transform.localScale = scale;
@@ -173,10 +174,13 @@ public class SpeedBossController : Entity
 
         foreach (Collider2D hit in hits) 
         {
-            if (hit.CompareTag("Player")) 
+            // --- MODIFICATION ICI : On cherche spécifiquement le Player ---
+            Player targetPlayer = hit.GetComponent<Player>();
+            
+            if (targetPlayer != null) 
             {
-                Entity playerEntity = hit.GetComponent<Entity>();
-                if (playerEntity != null) playerEntity.dealDammage(attackDamage);
+                Debug.Log("BOSS SPEED TOUCHE : " + targetPlayer.name);
+                targetPlayer.dealDammage(attackDamage);
             }
         }
     }
@@ -195,7 +199,9 @@ public class SpeedBossController : Entity
         yield return new WaitForSeconds(0.3f);
         spriteRenderer.color = defaultColor;
 
-        Vector2 dashDir = (player.position - transform.position).normalized;
+        if (player == null) { isBusy = false; yield break; }
+
+        Vector2 dashDir = (player.transform.position - transform.position).normalized;
 
         animator.Play("Dash");
         float startTime = Time.time;
@@ -205,11 +211,16 @@ public class SpeedBossController : Entity
         }
         rb.linearVelocity = Vector2.zero;
         
-        float distAfterDash = Vector2.Distance(transform.position, player.position);
-        if (distAfterDash <= attackRange + 1.0f) {
-            yield return StartCoroutine(PerformAttackSequence());
+        // Sécurité si le joueur a disparu pendant le dash
+        if(player != null) {
+            float distAfterDash = Vector2.Distance(transform.position, player.transform.position);
+            if (distAfterDash <= attackRange + 1.0f) {
+                yield return StartCoroutine(PerformAttackSequence());
+            } else {
+                yield return new WaitForSeconds(0.2f); 
+                isBusy = false;
+            }
         } else {
-            yield return new WaitForSeconds(0.2f); 
             isBusy = false;
         }
     }
@@ -243,11 +254,15 @@ public class SpeedBossController : Entity
 
     private void OnCollisionStay2D(Collision2D collision) {
         if (isDead) return;
+        
         if (collision.gameObject.CompareTag("Player")) {
             if (Time.time >= lastBodyHitTime + contactDamageRate) {
-                Entity playerEntity = collision.gameObject.GetComponent<Entity>();
-                if (playerEntity != null) {
-                    playerEntity.dealDammage(contactDamage);
+                
+                // --- MODIFICATION ICI : On cherche spécifiquement le Player ---
+                Player targetPlayer = collision.gameObject.GetComponent<Player>();
+                
+                if (targetPlayer != null) {
+                    targetPlayer.dealDammage(contactDamage);
                     lastBodyHitTime = Time.time; 
                 }
             }

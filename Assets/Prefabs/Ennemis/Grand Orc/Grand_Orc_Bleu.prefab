@@ -160,8 +160,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ddea7b5230073948a3b1f2dc86acc64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ennemi
-  pv: 0
-  pv_max: 0
+  pv: 75
+  pv_max: 75
   pc: 0
   pc_max: 0
   speed: 5
@@ -169,15 +169,14 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 11400000, guid: 9681ae77e2b678b45b445c02a61f02ca, type: 2}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
-  degats_base: 0
-  porteeAttaque_base: 0
+  degats_base: 35
+  porteeAttaque_base: 1.5
   porteeFuite_base: 0
-  delaiAttaque_base: 0
+  delaiAttaque_base: 1
   degats: 0
   porteeAttaque: 0
   porteeFuite: 0
@@ -187,8 +186,6 @@ MonoBehaviour:
   monAudioSource: {fileID: 3556128142616884596}
   sonDeMort: {fileID: 8300000, guid: 5242359ae4dae144b973d46625519ca4, type: 3}
   bulletPrefab: {fileID: 0}
-  enemyStatsDefinition: {fileID: 0}
-  applyEnemyStatsOnStart: 0
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8315625134107319948}
   - component: {fileID: 3374906784723009099}
   m_Layer: 0
-  m_Name: weaponPivotEpee
+  m_Name: WeaponPivotEpee
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
+  damage: 10
   cooldown: 0
   range: 0
   statsDefinition: {fileID: 0}
@@ -122,7 +122,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5181629622517790907, guid: c879daec238961444a55f7528e1dcabe, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

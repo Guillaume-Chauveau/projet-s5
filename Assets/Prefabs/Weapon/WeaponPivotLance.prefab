@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7948633208549637977}
   - component: {fileID: 2653345436285814111}
   m_Layer: 0
-  m_Name: weaponPivotLance
+  m_Name: WeaponPivotLance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
+  damage: 10
   cooldown: 0
   range: 0
   statsDefinition: {fileID: 0}
@@ -126,7 +126,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2049951569195006691, guid: 132334c81761f0a458eeb74e752975c1, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -206,10 +206,12 @@ public class WeaponFusion : MonoBehaviour
                         return false;
                     }
                 }
-                Debug.Log($"[WeaponFusion] Instanciation de '{combo.result}' en cours...");
-                GameObject newWeapon = Instantiate(prefabToUse, parent);
-                newWeapon.transform.localPosition = spawnPos;
-                Debug.Log($"[WeaponFusion] ✓ Nouvelle arme '{combo.result}' créée et équipée sous {parent.name}.");
+                GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+                if (playerGO != null)
+                {
+                    Player joueur = playerGO.GetComponent<Player>();
+                    joueur.GiveLoot(prefabToUse);
+                }
                 return true;
             }
         }

@@ -212,7 +212,7 @@ public class DialogueManager : MonoBehaviour
     }
 
 //Guillaume Chauveau
-    void UpdateWeaponToFuse()
+    public void UpdateWeaponToFuse()
     {
         
             for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)

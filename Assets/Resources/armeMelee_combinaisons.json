@@ -16,8 +16,6 @@
       "inputs": ["WeaponPivotEpee", "VaguePoisonShooter"],
       "result": "weaponPivotEpeePoison"
     },
-
-
     {
       "inputs": ["WeaponPivotLance", "EclairShooter"],
       "result": "weaponPivotLanceElectrik"
@@ -34,8 +32,6 @@
       "inputs": ["WeaponPivotLance", "VaguePoisonShooter"],
       "result": "weaponPivotLancePoison"
     },
-
-
     {
       "inputs": ["WeaponPivotMarteau", "EclairShooter"],
       "result": "weaponPivotMarteauElectrik"
@@ -52,12 +48,6 @@
       "inputs": ["WeaponPivotMarteau", "VaguePoisonShooter"],
       "result": "weaponPivotMarteauPoison"
     },
-
-
-
-
-
-
     {
       "inputs": ["weaponPivotEpeeGlace", "FireballShooter"],
       "result": "weaponPivotEpeeGlaceFeu"
@@ -66,9 +56,6 @@
       "inputs": ["weaponPivotEpeeGlace", "VaguePoisonShooter"],
       "result": "weaponPivotEpeeGlacePoison"
     },
-
-
-
     {
       "inputs": ["weaponPivotLanceGlace", "FireballShooter"],
       "result": "weaponPivotLanceGlaceFeu"
@@ -77,9 +64,6 @@
       "inputs": ["weaponPivotLanceGlace", "EclairShooter"],
       "result": "weaponPivotLanceGlaceElectrik"
     },
-
-
-
     {
       "inputs": ["weaponPivotMarteauGlace", "VaguePoisonShooter"],
       "result": "weaponPivotMarteauGlacePoison"
@@ -88,9 +72,6 @@
       "inputs": ["weaponPivotMarteauGlace", "EclairShooter"],
       "result": "weaponPivotMarteauGlaceElectrik"
     },
-
-
-
     {
       "inputs": ["WeaponPivotLivreGlace", "FireballShooter"],
       "result": "weaponPivotLivreGlaceFeu"
@@ -103,14 +84,6 @@
       "inputs": ["WeaponPivotLivreGlace", "EclairShooter"],
       "result": "weaponPivotLivreGlaceElectrik"
     },
-
-
-
-
-
-
-
-
     {
       "inputs": ["weaponPivotLanceGlaceElectrik", "VaguePoisonShooter"],
       "result": "weaponPivotFauxGlaceElectrikPoison"
@@ -135,13 +108,6 @@
       "inputs": ["weaponPivotEpeeGlaceFeu", "EclairShooter"],
       "result": "weaponPivotEpeeLongueGlaceFeuElectrik"
     },
-
-
-
-
-
-
-
     {
       "inputs": ["weaponPivotFauxGlaceElectrikPoison", "FireballShooter"],
       "result": "weaponPivotFauxPrimordial"
@@ -154,10 +120,6 @@
       "inputs": ["weaponPivotEpeeLongueGlaceFeuElectrik", "VaguePoisonShooter"],
       "result": "weaponPivotEpeeOrGeant"
     },
-
-
-    
-
     {
       "inputs": ["weaponPivotLanceGlaceElectrik", "weaponPivotLivreGlacePoison"],
       "result": "weaponPivotFauxGlaceElectrikPoison"
@@ -182,49 +144,30 @@
       "inputs": ["weaponPivotEpeeGlaceFeu", "weaponPivotLivreGlaceElectrik"],
       "result": "weaponPivotEpeeLongueGlaceFeuElectrik"
     },
-
-
-
-
-
-    
-
     {
       "inputs": ["weaponPivotLanceGlaceFeu", "weaponPivotLanceGlaceElectrik"],
       "result": "weaponPivotGlaceElectrikFeuHallebarde"
     },
-    
     {
       "inputs": ["weaponPivotEpeeGlaceFeu", "weaponPivotEpeeGlacePoison"],
       "result": "weaponPivotEpeeGlaceFeuPoison"
     },
-
     {
       "inputs": ["weaponPivotEpeeGlaceFeu", "weaponPivotMarteauGlaceElectrik"],
       "result": "weaponPivotEpeeLongueGlaceFeuElectrik"
     },
-
     {
       "inputs": ["weaponPivotEpeeGlacePoison", "weaponPivotLanceGlaceElectrik"],
       "result": "weaponPivotGuandaoGlaceElectrikPoison"
     },
-
     {
       "inputs": ["weaponPivotMarteauGlacePoison", "weaponPivotLanceGlaceFeu"],
       "result": "weaponPivotGourdinGlaceFeuPoison"
     },
-
     {
       "inputs": ["weaponPivotMarteauGlaceElectrik", "weaponPivotEpeeGlacePoison"],
       "result": "weaponPivotFauxGlaceElectrikPoison"
     },
-
-
-
-
-
-
-
     {
       "inputs": ["weaponPivotFauxGlaceElectrikPoison", "weaponPivotGlaceElectrikFeuHallebarde"],
       "result": "weaponPivotFauxPrimordial"

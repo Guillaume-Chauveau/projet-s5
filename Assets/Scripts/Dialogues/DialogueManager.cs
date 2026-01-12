@@ -285,7 +285,7 @@ public class DialogueManager : MonoBehaviour
 
             //buttonImage.SetActive(true);
             //weaponSprite.SetActive(true);
-            //newButton.SetActive(true);
+            newButton.SetActive(true);
 
         }
         //GameObject button = Instantiate(BoutonFusionFinale, fuseButtonParent);

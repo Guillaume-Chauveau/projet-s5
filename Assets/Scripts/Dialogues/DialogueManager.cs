@@ -55,7 +55,7 @@ public class DialogueManager : MonoBehaviour
     {
         if (instance != null)
         {
-            Debug.LogWarning("il a plus d'une instance de DialogueManager dans la sc�ne");
+            Debug.LogWarning("il a plus d'une instance de DialogueManager dans la sc ne");
             return;
         }
         instance = this;
@@ -278,11 +278,20 @@ public class DialogueManager : MonoBehaviour
             if (buttonImage != null && weaponSprite != null)
             {
                 buttonImage.sprite = weaponSprite.sprite;
+                // S'assurer que le GameObject de l'image est actif
+                buttonImage.gameObject.SetActive(true);
+                buttonImage.enabled = true;
             }
 
-
-            //buttonImage.SetActive(true);
-            //weaponSprite.SetActive(true);
+            // S'assurer que le bouton et ses composants sont actifs
+            Button button = newButton.GetComponent<Button>();
+            if (button != null)
+            {
+                button.enabled = true;
+                button.interactable = true;
+            }
+            
+            // S'assurer que le GameObject du bouton est bien actif
             newButton.SetActive(true);
 
         }

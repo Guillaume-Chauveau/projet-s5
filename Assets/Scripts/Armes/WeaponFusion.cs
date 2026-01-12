@@ -116,7 +116,7 @@ public class WeaponFusion : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.K))
         {
             Debug.Log("[WeaponFusion] Touche K appuyée - tentative de fusion d'armes.");
-            TryFuse();
+            //TryFuse();
         }
     }
     public List<GameObject> WeaponToFuse()
@@ -175,7 +175,7 @@ public class WeaponFusion : MonoBehaviour
         }
     }
 
-    public void Merge(string nameA, string nameB)
+    public bool Merge(string nameA, string nameB)
     {
         nameA = NormalizeName(nameA);
         nameB = NormalizeName(nameB);
@@ -203,16 +203,17 @@ public class WeaponFusion : MonoBehaviour
                     if (prefabToUse == null)
                     {
                         Debug.LogError($"[WeaponFusion] Impossible d'instancier '{combo.result}': prefab introuvable dans Resources (chemins testés). Abandon de la fusion.");
-                        return;
+                        return false;
                     }
                 }
                 Debug.Log($"[WeaponFusion] Instanciation de '{combo.result}' en cours...");
                 GameObject newWeapon = Instantiate(prefabToUse, parent);
                 newWeapon.transform.localPosition = spawnPos;
                 Debug.Log($"[WeaponFusion] ✓ Nouvelle arme '{combo.result}' créée et équipée sous {parent.name}.");
-                return;
+                return true;
             }
         }
+        return false;
     }
 
     private string NormalizeName(string raw)

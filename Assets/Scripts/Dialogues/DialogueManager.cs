@@ -177,6 +177,7 @@ public class DialogueManager : MonoBehaviour
                 // "this" fait référence au script DialogueManager actuel
                 this.SelectWeaponToFuse(weaponForThisButton); 
             });
+            
             Debug.LogWarning("Atelier: Bouton créé pour l'arme : " + weaponObj.name);
             if (buttonText != null)
             {
@@ -191,12 +192,12 @@ public class DialogueManager : MonoBehaviour
 
                 // Assigner le texte
                 buttonText.text = weaponName;
+                buttonText.SetActive(true);
             }
             else
             {
                 Debug.LogWarning("Attention : Le prefab 'fuseButtonPrefab' n'a pas de composant Text !");
             }
-
             // Optionnel : Si tu veux aussi afficher l'image de l'arme
             Image buttonImage = newButton.GetComponentInChildren<Image>();
             SpriteRenderer weaponSprite = weaponObj.GetComponentInChildren<SpriteRenderer>();
@@ -206,7 +207,59 @@ public class DialogueManager : MonoBehaviour
             {
                 buttonImage.sprite = weaponSprite.sprite;
             }
+
+            //buttonImage.SetActive(true);
+            //weaponSprite.SetActive(true);
+            newButton.SetActive(true);
+
         }
+    }
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            Debug.Log("[WeaponFusion] Touche K appuyée - tentative de fusion d'armes.");
+            Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: + ");
+            // récupération des deux armes sélectionné
+            DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
+            if (dialogueManager.weaponsToFuse.Count != 2)
+            {
+                Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
+                return;
+            }
+
+            // Récupère la référence à WeaponFusion
+            WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
+            if (weaponFusion == null)
+            {
+                Debug.LogError("WeaponFusion non trouvé dans la scène");
+                return;
+            }
+
+            // Récupère les noms des deux armes (normalisés)
+            string weaponName1 = NormalizeName(dialogueManager.weaponsToFuse[0].name);
+            string weaponName2 = NormalizeName(dialogueManager.weaponsToFuse[1].name);
+            Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: {weaponName1} + {weaponName2}");
+            
+
+            // Appelle la fonction Merge de WeaponFusion
+            bool fusionResult = weaponFusion.Merge(weaponName1, weaponName2);
+            if (fusionResult)
+            {
+                // Détruits les deux armes
+                Destroy(dialogueManager.weaponsToFuse[0]);
+                Destroy(dialogueManager.weaponsToFuse[1]);
+            }
+        }
+    }
+    private string NormalizeName(string raw)
+    {
+        // Enlève suffixe (Clone) et espaces superflus (même logique que dans WeaponFusion)
+        if (string.IsNullOrEmpty(raw)) return raw;
+        string s = raw.Trim();
+        int idx = s.IndexOf("(Clone)", System.StringComparison.Ordinal);
+        if (idx >= 0) s = s.Substring(0, idx).Trim();
+        return s;
     }
     public void SelectWeaponToFuse(GameObject weapon)
     {

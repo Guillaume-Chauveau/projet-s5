@@ -1,19 +1,23 @@
 using UnityEngine;
 
-// Ce script gère l'effet de zone et le système de particules pour le Snowbook.
+/////////////////////////////////
+// Auteur : Simon LESIRE-OGREL //
+/////////////////////////////////
+
+// Ce script gère l'effet de zone et le système de particules pour les armes de type livre magique (livre de glace, livre de glaceFeu, etc).
 public class SnowBook : WeaponEffect
 {
-    public ParticleSystem areaEffectParticles;
-    public float damageRadius;     
+    public ParticleSystem areaEffectParticles; 
+    public float damageRadius; // Les degats qui vont être inflige dans l'AOE definit.
     public LayerMask enemyLayer; 
     [HideInInspector] CircleCollider2D collCircleDmg;
 
     void Start()
     {
-        areaEffectParticles = GetComponent<ParticleSystem>();
+        areaEffectParticles = GetComponent<ParticleSystem>(); // Récupère les effets de particules.
     }
 
-    // Fonction appelée par le script Parent (MeleeWeapon) via WeaponEffect pour lancer l'attaque
+    // Définit le centre de l'impact (cela utilise la position de l'objet sur lequel le script est attaché).
     public override void LaunchImpact()
     {
         // Définition de la zone de dégâts
@@ -22,7 +26,10 @@ public class SnowBook : WeaponEffect
         collCircleDmg = gameObject.GetComponent<CircleCollider2D>();
         collCircleDmg.radius = damageRadius/2;
 
-        // Détection de zone (OverlapCircleAll)
+        // Détection de zone.
+        // Physics2D.OverlapCircleAll crée un cercle invisible instantané.
+        // - defCenterRadiusImpact : Le centre.
+        // - damageRadius : Le rayon du cercle.
         Collider2D[] enemyHit = Physics2D.OverlapCircleAll(impactCenter, damageRadius, enemyLayer);
 
         // On applique des dégâts.
@@ -42,12 +49,6 @@ public class SnowBook : WeaponEffect
             // S'assure que le système de particules est joué.
             areaEffectParticles.Play();
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
     
     // Aide visuelle pour le développement (Gizmos)

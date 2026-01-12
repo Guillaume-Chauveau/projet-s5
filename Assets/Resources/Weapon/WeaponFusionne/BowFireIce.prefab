@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 652263882505356569}
   - component: {fileID: 7073885202266038767}
   - component: {fileID: 2697610739685210965}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowFireIce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,9 +138,10 @@ MonoBehaviour:
   effectOnHitPrefab: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}
   effectStacks: 1
   nbRebonds: 0
+  useBulletDistance: 0
   bulletDistance: 0
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 380922152936508877, guid: 6f907956576b7754cbba82d745935097, type: 3}
   defaultAngleAjustment: 180
   bulletDefaultAngleAjustment: 180
 --- !u!1 &6939342178893976013
@@ -152,7 +153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5790851406119323745}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1643024689863347352}
   - component: {fileID: 5100817760326410776}
   - component: {fileID: 3702529412014565530}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,9 +138,10 @@ MonoBehaviour:
   effectOnHitPrefab: {fileID: -8284246200559094495, guid: f2663fff10379f141aba1a0f6b44ab07, type: 3}
   effectStacks: 1
   nbRebonds: 0
+  useBulletDistance: 0
   bulletDistance: 3
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 6915225104302426818, guid: 719a93bb48f3d534b972203df042e530, type: 3}
   defaultAngleAjustment: 180
   bulletDefaultAngleAjustment: 180
 --- !u!1 &3325696105935199106
@@ -152,7 +153,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5934766101957111866}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

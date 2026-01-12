@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5127368499617618256}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 1522220775940141666}
   - component: {fileID: 7090766133551007960}
   - component: {fileID: 5369827107716332765}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: BowEclair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,6 +172,6 @@ MonoBehaviour:
   useBulletDistance: 0
   bulletDistance: 0
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 4932913566842524321, guid: 0d1b0ea21bc5de649a3f01d17d90d7a0, type: 3}
   defaultAngleAjustment: 180
   bulletDefaultAngleAjustment: 180

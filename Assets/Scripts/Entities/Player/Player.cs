@@ -150,7 +150,7 @@ public class Player : Entity
         Debug.Log("shake");
         if (camShake != null)
         {
-            camShake.TriggerShake(0.15f, 0.3f);
+            camShake.TriggerShake(0.10f, 0.1f);
         }
     }
 
@@ -173,7 +173,7 @@ public class Player : Entity
         Debug.Log("shake");
         if (camShake != null)
         {
-            camShake.TriggerShake(0.15f, 0.3f);
+            camShake.TriggerShake(0.10f, 0.1f);
         }
     }
 
@@ -186,7 +186,7 @@ public class Player : Entity
         Debug.Log("shake");
         if (camShake != null)
         {
-            camShake.TriggerShake(0.15f, 0.3f);
+            camShake.TriggerShake(0.10f, 0.1f);
         }
     }
     public override void addDef(int bonusDef)

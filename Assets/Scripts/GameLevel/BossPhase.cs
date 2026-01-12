@@ -6,13 +6,13 @@ public class BossPhase : Phase
 {
     
 
-    private LevelManager manger;
+    private LevelManager manager;
 
     public string sceneName;
 
-    public BossPhase(string sceneName, LevelManager manger){
+    public BossPhase(string sceneName, LevelManager manager){
         this.sceneName = sceneName;
-        this.manger = manger;
+        this.manager = manager;
     }
 
     public override void Enter() { 

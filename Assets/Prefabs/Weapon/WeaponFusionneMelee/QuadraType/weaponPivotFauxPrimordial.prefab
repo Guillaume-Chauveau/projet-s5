@@ -10,13 +10,13 @@ GameObject:
   m_Component:
   - component: {fileID: 8098212264069918258}
   - component: {fileID: 5478600402474521635}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotFauxPrimordial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8098212264069918258
 Transform:
   m_ObjectHideFlags: 0
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 4046869166356837770}
   - component: {fileID: 4992876780310107935}
   - component: {fileID: 253642919620110715}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: PrimordialScythe
   m_TagString: Untagged
   m_Icon: {fileID: 0}

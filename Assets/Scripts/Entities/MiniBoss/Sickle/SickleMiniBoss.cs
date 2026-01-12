@@ -6,7 +6,7 @@ public class MiniBossController : Entity {
 
     [Header("Configuration VITALES")]
     public Animator animator;
-    public Transform player;
+    public Player player;
     public SpriteRenderer spriteRenderer;
 
     [Header("Réglages Sprite")]
@@ -99,7 +99,7 @@ public class MiniBossController : Entity {
             return;
         }
 
-        float distance = Vector2.Distance(rb.position, player.position);
+        float distance = Vector2.Distance(rb.position, player.transform.position);
 
         if (Time.time < lastAttackTime + attackCooldown) {
             if (distance > stopDistance) MovePhysicallyTowardsPlayer();
@@ -118,16 +118,23 @@ public class MiniBossController : Entity {
         if (isDead) return;
 
         transform.rotation = Quaternion.identity; 
-        if (player == null) return;
+        if (player == null){
+            GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+            if (playerGO != null)
+            {
+                player = playerGO.GetComponent<Player>();
+            }
+            if (player == null) return;
+        }
 
         // Flip Sprite
-        bool isPlayerToTheRight = player.position.x > transform.position.x;
+        bool isPlayerToTheRight = player.transform.position.x > transform.position.x;
         if (spriteFacesRightByDefault) spriteRenderer.flipX = !isPlayerToTheRight;
         else spriteRenderer.flipX = isPlayerToTheRight;
         spriteRenderer.flipY = false;
 
         // IA DE COMBAT
-        float distance = Vector2.Distance(transform.position, player.position);
+        float distance = Vector2.Distance(transform.position, player.transform.position);
 
         if (!isAttacking && Time.time >= lastAttackTime + attackCooldown) {
             
@@ -147,7 +154,7 @@ public class MiniBossController : Entity {
     }
 
     void MovePhysicallyTowardsPlayer() {
-        Vector2 targetPosition = Vector2.MoveTowards(rb.position, player.position, moveSpeed * Time.fixedDeltaTime);
+        Vector2 targetPosition = Vector2.MoveTowards(rb.position, player.transform.position, moveSpeed * Time.fixedDeltaTime);
         rb.MovePosition(targetPosition);
         if(animator) animator.Play("Walk");
     }
@@ -185,6 +192,7 @@ public class MiniBossController : Entity {
                 // Exemple :
                 // var health = hit.GetComponent<PlayerHealth>();
                 // if(health) health.TakeDamage(dmg);
+                player.dealDammage(dmg);
             }
         }
     }
@@ -303,7 +311,7 @@ public class MiniBossController : Entity {
             useSlashUpNext = !useSlashUpNext; 
 
             if (selectedVFX != null) {
-                Vector2 direction = (player.position.x > transform.position.x) ? Vector2.right : Vector2.left;
+                Vector2 direction = (player.transform.position.x > transform.position.x) ? Vector2.right : Vector2.left;
                 Vector3 spawnPos = transform.position + (Vector3)(direction * slashSpawnOffset);
                 Instantiate(selectedVFX, spawnPos, Quaternion.identity);
             }
@@ -329,7 +337,7 @@ public class MiniBossController : Entity {
         spriteRenderer.color = Color.cyan; 
         yield return new WaitForSeconds(isPhaseTwo ? 0.2f : 0.4f);
         
-        Vector2 direction = (player.position - transform.position).normalized;
+        Vector2 direction = (player.transform.position - transform.position).normalized;
         
         float dashSpeed = isPhaseTwo ? 35f : 20f; 
         float dashDuration = isPhaseTwo ? 0.2f : 0.3f;
@@ -368,7 +376,7 @@ public class MiniBossController : Entity {
             
             Vector2 offset = Vector2.zero;
             if (isPhaseTwo && i < jumpCount - 1) offset = Random.insideUnitCircle * 3.0f;
-            Vector3 targetPos = player.position + (Vector3)offset;
+            Vector3 targetPos = player.transform.position + (Vector3)offset;
 
             yield return new WaitForSeconds(0.2f / speedMult); 
             

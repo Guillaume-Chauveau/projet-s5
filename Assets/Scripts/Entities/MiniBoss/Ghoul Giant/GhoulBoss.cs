@@ -5,7 +5,7 @@ public class GhoulBoss : Entity
 {
     [Header("Configuration Ghoul")]
     public Animator animator;
-    public Transform player;
+    public Player player;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
 
@@ -88,10 +88,17 @@ public class GhoulBoss : Entity
             return; 
         }
 
-        if (player == null) return;
+        if (player == null){
+            GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+            if (playerGO != null)
+            {
+                player = playerGO.GetComponent<Player>();
+            }
+            if (player == null) return;
+        }
 
         // --- IA & LOGIQUE ---
-        float dist = Vector2.Distance(transform.position, player.position);
+        float dist = Vector2.Distance(transform.position, player.transform.position);
         float currentSpeed = isPhaseTwo ? speedP2 : speedP1;
         float currentSpellCD = isPhaseTwo ? spellCooldownP2 : spellCooldownP1;
 
@@ -111,13 +118,13 @@ public class GhoulBoss : Entity
             if (!isPhaseTwo)
             {
                 // Phase 1 : Chasing (Suit le joueur)
-                MoveTowards(player.position, currentSpeed);
+                MoveTowards(player.transform.position, currentSpeed);
             }
             else
             {
                 // Phase 2 : Mouvement libre + Charge si proche
                 if (dist < 5f) 
-                    MoveTowards(player.position, currentSpeed);
+                    MoveTowards(player.transform.position, currentSpeed);
                 else
                 {
                     MoveTowards(wanderTarget, currentSpeed);
@@ -221,7 +228,7 @@ public class GhoulBoss : Entity
     // Event sur anim "Cast"
     public void AE_SpawnSpell()
     {
-        if (!isPhaseTwo) Instantiate(spellPrefab, player.position, Quaternion.identity);
+        if (!isPhaseTwo) Instantiate(spellPrefab, player.transform.position, Quaternion.identity);
         else 
         {
             for (int i = 0; i < multiSpellCount; i++) SpawnSpellRandomly();
@@ -231,9 +238,9 @@ public class GhoulBoss : Entity
     // Event sur anim "Attack"
     public void AE_MeleeHit()
     {
-        if(Vector2.Distance(transform.position, player.position) <= attackRange)
+        if(Vector2.Distance(transform.position, player.transform.position) <= attackRange)
         {
-            if(player.GetComponent<Entity>()) player.GetComponent<Entity>().dealDammage(15);
+            player.dealDammage(15);
         }
     }
 

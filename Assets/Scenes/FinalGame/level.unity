@@ -367,6 +367,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelManager
       objectReference: {fileID: 0}
+    - target: {fileID: 1901954578845003905, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
+      propertyPath: waveDuration
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 7183130879441025587, guid: 823ae31cd3f00f940b510c5dc22688e8, type: 3}
       propertyPath: waveDuration
       value: 60
@@ -485,6 +489,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1054372259931239806, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054372259931239806, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054372259931239806, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054372259931239806, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054372259931239806, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054372259931239806, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1364453120073408465, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: weapon1Button
       value: 
@@ -625,6 +653,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f59935bac08a00d4a849c3a17769ba9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelUpGestionnaireScript
+--- !u!1001 &2097417024
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.41031
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.92254
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783760431330982218, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 933466575441464812, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: m_Name
+      value: MeteoManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 4477126945460807416, guid: 21700905b84c01d47847601333feb4f2, type: 3}
+      propertyPath: rainPrefab
+      value: 
+      objectReference: {fileID: 8927686964820776549, guid: b08bc3531d282c042886ac35411472d6, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21700905b84c01d47847601333feb4f2, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -634,3 +723,4 @@ SceneRoots:
   - {fileID: 819271407}
   - {fileID: 328052969}
   - {fileID: 1664813591}
+  - {fileID: 2097417024}

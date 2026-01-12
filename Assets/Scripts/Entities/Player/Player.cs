@@ -1,6 +1,6 @@
 /**
  * -------------------------------------------------------------
- * Auteur : Antoine Benjamin Pierrot
+ * Auteur : Ethan Guillot
  * -------------------------------------------------------------
  */
 
@@ -17,6 +17,7 @@ public class Player : Entity
     public Animator animator;
     public SpriteRenderer sprite;
     public StaminaBar staminaBar;
+    public CameraShake camShake;
 
     public float lastDash = 0;
     public float dashCoolDown = 0.25f;
@@ -114,6 +115,7 @@ public class Player : Entity
                     GameObject weaponInstance = Instantiate(weaponPrefab, weapons.transform);
                     weaponInstance.transform.localPosition = Vector3.zero;
                     weaponInstance.transform.localScale = GameSession.Instance.selectedWeapon.spawnScale;
+                    
                 }
                 else
                 {
@@ -131,6 +133,10 @@ public class Player : Entity
         }
 
         PositionnerEnCercle();
+
+        if (playerExperience != null) playerExperience.SetExp(expActuel);
+        if (playerExperience != null) playerExperience.SetExpToLevel(expMax);
+        if (playerExperience != null) playerExperience.SetLevel(niveauActuel);
     }
 
     public override void dealDammage(int dammage)
@@ -141,6 +147,11 @@ public class Player : Entity
             {
                 GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
             }
+        }
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.10f, 0.1f);
         }
     }
 
@@ -159,6 +170,24 @@ public class Player : Entity
         if (GetComponent<PlayerHealth>() != null)
         {
             GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.10f, 0.1f);
+        }
+    }
+
+    public override void dealPoisonDammage(int dammage)
+    {
+        if (!invincibility){
+            base.dealPoisonDammage(dammage);
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+        Debug.Log("shake");
+        if (camShake != null)
+        {
+            camShake.TriggerShake(0.10f, 0.1f);
         }
     }
     public override void addDef(int bonusDef)
@@ -287,29 +316,30 @@ public class Player : Entity
             //temp loot systeme
             //LootWeapon();
             UILevelUp.Activate();
+            if (playerExperience != null) playerExperience.SetExp(expActuel);
+            if (playerExperience != null) playerExperience.SetExpToLevel(expMax);
+            if (playerExperience != null) playerExperience.SetLevel(niveauActuel);
 
         } else {
             expActuel += expRecup;
+            if (playerExperience != null) playerExperience.SetExp(expActuel);
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collider) {
         if (collider.GetComponent<LootItem>() != null){
             if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
-                if (playerExperience != null) playerExperience.GainExperience(10);
-                else recupExp(10);
+                recupExp(10);
                 Destroy(collider.gameObject);
             }   
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
-                if (playerExperience != null) playerExperience.GainExperience(20);
-                else recupExp(20);
+                recupExp(20);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
-                if (playerExperience != null) playerExperience.GainExperience(30);
-                else recupExp(30);
+                recupExp(30);
                 Destroy(collider.gameObject);
             }
 
@@ -458,7 +488,7 @@ public class Player : Entity
     void PositionnerEnCercle()
     {
 
-        float rayon = 1f;
+        float rayon = 0.3f;
         int nombreFils = weapons.transform.childCount;
         float angleStep = 360f / nombreFils;
 

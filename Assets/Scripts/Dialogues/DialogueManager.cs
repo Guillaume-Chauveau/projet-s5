@@ -25,6 +25,9 @@ public class DialogueManager : MonoBehaviour
     public Animator animatorForgue;
     public Animator animatorInventoryButton;
 
+    [Header("Audio Settings")]
+    public AudioSource shopAudioSource;
+    public AudioClip purchaseSound;
 
     private const int maxNbItems = 5;
 
@@ -111,6 +114,14 @@ public class DialogueManager : MonoBehaviour
             buttonScript.nbItem.text = nbItermsForThisLevel[i].ToString() ;
             buttonScript.indexNbItem = i;
             buttonScript.item = currentItem;
+            
+            // Configuration de l'audio
+            if (shopAudioSource != null && purchaseSound != null)
+            {
+                buttonScript.audioSource = shopAudioSource;
+                buttonScript.purchaseSound = purchaseSound;
+            }
+            
             button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.BuyItem(item); });
         }
     }

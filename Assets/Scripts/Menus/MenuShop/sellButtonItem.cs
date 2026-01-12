@@ -15,6 +15,10 @@ public class sellButtonItem : MonoBehaviour
 
     public DialogueManager manag;
 
+    [Header("Audio Settings")]
+    public AudioSource audioSource;
+    public AudioClip purchaseSound;
+
     public void BuyItem(Items[] items)
     {
         
@@ -31,6 +35,12 @@ public class sellButtonItem : MonoBehaviour
 
             inventory.content.Add(item);
             inventory.money -= item.prix ;
+            
+            if (audioSource != null && purchaseSound != null)
+            {
+                audioSource.PlayOneShot(purchaseSound);
+            }
+            
             inventory.UpdateTextMoney();
             shop.nbItermsForThisLevel[indexNbItem] -= 1;
             shop.itemSold(items);

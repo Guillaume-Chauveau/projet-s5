@@ -227,6 +227,8 @@ MonoBehaviour:
   itemSprite: {fileID: 4305057260346762845}
   item: {fileID: 0}
   manag: {fileID: 0}
+  audioSource: {fileID: 0}
+  purchaseSound: {fileID: 0}
 --- !u!1 &1242861191479013041
 GameObject:
   m_ObjectHideFlags: 0

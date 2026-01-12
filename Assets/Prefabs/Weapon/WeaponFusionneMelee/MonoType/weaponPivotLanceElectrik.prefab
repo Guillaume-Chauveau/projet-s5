@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1760320160012267082}
   - component: {fileID: 1314171862723983219}
   - component: {fileID: 6642229968336968199}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ElectrikSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1016210436518918567}
   - component: {fileID: 1038237716302961016}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLanceElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

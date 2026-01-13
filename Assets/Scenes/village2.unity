@@ -202883,11 +202883,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2855947120721432884, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: -982
       objectReference: {fileID: 0}
     - target: {fileID: 2855947120721432884, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 673
       objectReference: {fileID: 0}
     - target: {fileID: 2912855721918444134, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_SizeDelta.x

@@ -160,7 +160,7 @@ MonoBehaviour:
   distanceDetection: 0
   nom: 
   monAudioSource: {fileID: 5189977092897584125}
-  sonDeMort: {fileID: 0}
+  sonDeMort: {fileID: 8300000, guid: c89e20ff7d619da4c99a7b17140c11ec, type: 3}
   bulletPrefab: {fileID: 0}
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0

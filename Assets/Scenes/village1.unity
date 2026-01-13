@@ -207244,6 +207244,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 990572929}
+    - target: {fileID: 8621316263032293523, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 717240104}
+    - target: {fileID: 8621316263032293523, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: fusion
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2635041687851914102, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}

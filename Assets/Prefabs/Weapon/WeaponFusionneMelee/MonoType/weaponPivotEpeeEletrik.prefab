@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7566850177920795849}
   - component: {fileID: 3390032270009002803}
   - component: {fileID: 1284448638980631940}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ElectrikSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,13 +204,13 @@ GameObject:
   m_Component:
   - component: {fileID: 8810272993493748855}
   - component: {fileID: 733269256804467606}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeEletrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8810272993493748855
 Transform:
   m_ObjectHideFlags: 0
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

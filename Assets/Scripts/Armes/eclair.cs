@@ -45,7 +45,7 @@ public class Eclair : Bullet
         if (collision.gameObject.CompareTag("Enemy"))
         {
 
-            Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
+            Entity Ennemi = collision.gameObject.GetComponent<Entity>();
             if (Ennemi != null)
             {
                 Debug.Log("Collision avec un ennemi !");

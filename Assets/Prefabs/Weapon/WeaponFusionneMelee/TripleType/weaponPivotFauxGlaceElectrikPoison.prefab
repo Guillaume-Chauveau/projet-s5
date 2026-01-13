@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 772787987904399795}
   - component: {fileID: 1275608205917076495}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotFauxGlaceElectrikPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 6246580829600158009}
   - component: {fileID: 1498172174741868102}
   - component: {fileID: 7725961027795118105}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceElectrikPoisonScythe
   m_TagString: Untagged
   m_Icon: {fileID: 0}

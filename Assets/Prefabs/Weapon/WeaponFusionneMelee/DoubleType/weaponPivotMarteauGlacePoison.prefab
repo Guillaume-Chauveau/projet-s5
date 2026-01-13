@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1731057491062208126}
   - component: {fileID: 164415546157823183}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauGlacePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -73,7 +74,7 @@ GameObject:
   - component: {fileID: 8753756241095854749}
   - component: {fileID: 6875281091449929538}
   - component: {fileID: 8591776286652552986}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IcePoisonHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

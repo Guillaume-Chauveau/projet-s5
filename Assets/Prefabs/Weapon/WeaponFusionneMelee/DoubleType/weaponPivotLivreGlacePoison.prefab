@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 2446286079499605756}
   - component: {fileID: 1066784969084469225}
   - component: {fileID: 5216319796871315889}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowPoisonBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5027,7 +5027,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2598761933521143751}
   - component: {fileID: 3093457066935191642}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLivreGlacePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5069,6 +5069,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

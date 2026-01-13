@@ -11,7 +11,7 @@ public class CameraShake : MonoBehaviour
 {
     [SerializeField] ShakeSettings settings;
 
-    public void TriggerShake(float duration, float magnitude = 1f)
+    public void TriggerShake(float duration, float magnitude = 0f)
     {
         // magnitude = intensité de base fournie par l'évènement
         float baseMagnitude = magnitude >= 0f ? magnitude : 0.4f;
@@ -19,7 +19,7 @@ public class CameraShake : MonoBehaviour
 
         // settings.shakeStrength agit comme un multiplicateur choisi par le joueur
         if (settings == null){
-            multiplier = 1f;
+            multiplier = 0f;
         }else{
             multiplier = settings.shakeStrength;
         }

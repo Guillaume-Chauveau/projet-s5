@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2937289186285271771}
   - component: {fileID: 4661226507512876785}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeOrGeant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 6365276745032030860}
   - component: {fileID: 2709153056933867405}
   - component: {fileID: 7494406683803990173}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: GiantGoldenSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}

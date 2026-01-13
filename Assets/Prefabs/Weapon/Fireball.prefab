@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9198814802512793558}
   - component: {fileID: 3492050926358178811}
   - component: {fileID: -8162523665867998478}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Fireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203,6 +203,7 @@ MonoBehaviour:
   effectStacks: 1
   rebondsRestants: 0
   bulletDistance: 0
+  useBulletDistance: 0
   nextCible: {fileID: 0}
   actualCible: {fileID: 0}
   c1: {fileID: 0}

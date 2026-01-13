@@ -360,7 +360,7 @@ MonoBehaviour:
   dashCoolDown: 0.25
   saveData: {fileID: 11400000, guid: cefc60c36de31dd429c4c29cb5315d4f, type: 2}
   expActuel: 0
-  expMax: 0
+  expMax: 50
   niveauActuel: 0
   invincibility: 0
   UILevelUp: {fileID: 8982122768008122909}

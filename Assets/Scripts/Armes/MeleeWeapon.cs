@@ -70,6 +70,7 @@ public class MeleeWeapon : Weapon
         // Le -90 qui fonctionne : il tourne le Pivot pour que son Axe Y Local pointe vers le curseur
         transform.rotation = Quaternion.Euler(0, 0, angle); 
     }
+    
     bool CanAttack()
     {
         // Si on attaque déjà OU si le cooldown n'est pas fini OU s'il n'y a pas d'animator

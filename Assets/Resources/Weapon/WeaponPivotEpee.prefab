@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 10
-  cooldown: 0
+  cooldown: 5
   range: 0
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
@@ -57,6 +57,7 @@ MonoBehaviour:
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
 --- !u!1001 &2000140190943377487
@@ -114,6 +115,10 @@ PrefabInstance:
     - target: {fileID: 1813534107323782509, guid: c879daec238961444a55f7528e1dcabe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2349804769437981761, guid: c879daec238961444a55f7528e1dcabe, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4516981625147200035, guid: c879daec238961444a55f7528e1dcabe, type: 3}
       propertyPath: m_Name

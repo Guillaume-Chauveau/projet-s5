@@ -23,11 +23,7 @@ public class effet_poison : Ieffet
             var entity = target.GetComponent<Entity>();
             if (entity != null)
             {
-                entity.pv_max = entity.pv_max - réduction_de_vie;
-                if (entity.pv > entity.pv_max)
-                {
-                    entity.pv = entity.pv_max;
-                }
+                entity.dealPoisonDamage((réduction_de_vie+tickAccumulator)*stacks);
             }
             active = true;
         }

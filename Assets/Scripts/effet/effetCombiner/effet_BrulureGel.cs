@@ -1,73 +1,50 @@
 using UnityEngine;
+
 // Effet combiné résultant de Brulure + Gel.
-// Comportement : fait une explosion de glace.
+// Comportement : applique un dégât instantané proportionnel aux stacks puis laisse
+// un petit effet résiduel (durée). Peut être configuré depuis l'inspecteur.
 public class effet_BrulureGel : Ieffet
 {
-    private Entity entityCible;
+    // Dégâts instantanés par stack à l'application
+    public float burstDamagePerStack = 5f;
 
-    [Header("Paramètres Combat")]
-    public int degats = 20;         // Dégâts de base
-    public float rayon = 3.0f;      // Rayon de l'explosion
+    // Ralentissement additionnel (ex: vapeur peut étouffer légèrement)
+    public float ralentissementSupplementaire = 0.2f;
+
+    private Entity entityCible;
+    private float vitesseOriginale;
+    private bool appliedBurst = false;
 
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        Exploser();
-    }
-    void Exploser()
-    {
-        /* Visuel 
-        if (effetVisuel != null)
+
+        entityCible = gameObject.GetComponent<Entity>();
+        if (entityCible != null)
         {
-            Instantiate(effetVisuel, transform.position, Quaternion.identity);
-        }*/
-
-        // Détection de zone
-        Collider2D[] touches = Physics2D.OverlapCircleAll(transform.position, rayon);
-
-        foreach (Collider2D hit in touches)
-        {
-            // On cherche le composant parent "Entity" 
-            Entity ennemi = hit.GetComponent<Entity>();
-
-            if (ennemi != null)
-            {
-                // Appliquer les dégâts
-                ennemi.dealDammage(degats);
-
-                // Appliquer la Paralysie
-                ApplyGel(ennemi);
-            }
+            vitesseOriginale = entityCible.speed;
+            entityCible.speed = Mathf.Max(0f, vitesseOriginale * (1f - ralentissementSupplementaire * stacks));
         }
-
-        // Détruire l'objet explosion après un court instant
-        Destroy(gameObject, 0.1f);
-    }
-
-    void ApplyGel(Entity cible)
-    {
-        // On vérifie si l'ennemi est déjà paralysé
-        effet_Gel script = cible.GetComponent<effet_Gel>();
-
-        // Si non, on l'ajoute
-        if (script == null)
-        {
-            script = cible.gameObject.AddComponent<effet_Gel>();
-        }
-
-        // On lance la paralysie avec la durée définie dans l'explosion
-        script.Initialize();
-    }
-
-    // Dessine le cercle rouge dans l'éditeur pour t'aider à régler la taille
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, rayon);
+        appliedBurst = false;
     }
 
     public override bool Tick(float deltaTime, GameObject target)
     {
+        // Appliquer le burst une seule fois lors du premier Tick
+        if (!appliedBurst)
+        {
+            appliedBurst = true;
+            if (entityCible != null)
+            {
+                int dmg = Mathf.FloorToInt(entityCible.pv_max * 0.5f);
+                if (dmg > 0)
+                {
+                    entityCible.dealDammage(dmg);
+                    Debug.Log($"{target.name} perd instantanément la moitié de sa vie max ({dmg} PV) (effet Brulure+Gel)");
+                }
+            }
+        }
+
         // réduire durée
         remainingDuration -= deltaTime;
         return remainingDuration <= 0f;
@@ -75,6 +52,10 @@ public class effet_BrulureGel : Ieffet
 
     public override void OnEnd(GameObject target)
     {
-
+        // restaurer la vitesse
+        if (entityCible != null)
+        {
+            entityCible.speed = vitesseOriginale;
+        }
     }
 }

@@ -1,4 +1,10 @@
-﻿using UnityEngine;
+﻿/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan et Guillaume
+ * -------------------------------------------------------------
+ */
+
+using UnityEngine;
 
 public class Ennemi : Entity
 {
@@ -14,14 +20,19 @@ public class Ennemi : Entity
     public float distanceDetection = 500000;
     public string nom = "";
     
+    public AudioSource monAudioSource;
+    public AudioClip sonDeMort;
+
     public GameObject bulletPrefab; 
 
+    /*
     [Header("Centralized Stats")]
     [SerializeField]
     private EnemyStats enemyStatsDefinition;
 
     [SerializeField]
     private bool applyEnemyStatsOnStart;
+    */
     
     private Animator animator;
     private SpriteRenderer sprite;
@@ -42,11 +53,12 @@ public class Ennemi : Entity
         {
             ApplyLegacyEnemyData(legacyData, true);
         }
-
+        /*
         if (applyEnemyStatsOnStart && enemyStatsDefinition != null)
         {
             ApplyCharacterStats(enemyStatsDefinition, true);
         }
+        */
 
         RefreshRuntimeStats();
 
@@ -160,11 +172,25 @@ public class Ennemi : Entity
 
     public void death()
     {
-        Debug.Log("death");
-        GetComponent<LootBag>().InstantiateLoot(transform.position);
-        Destroy(gameObject);
+    GetComponent<LootBag>().InstantiateLoot(transform.position);
+
+    if (monAudioSource != null && sonDeMort != null)
+    {
+        monAudioSource.PlayOneShot(sonDeMort);
     }
 
+    if (sprite != null) sprite.enabled = false;
+    if (GetComponent<Collider2D>() != null) GetComponent<Collider2D>().enabled = false;
+    
+    if (healthBar != null) healthBar.gameObject.SetActive(false);
+
+    etatActuel = null;
+
+    float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
+    Destroy(gameObject, delaiDestruction);
+    }
+
+    /*
 
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
     {
@@ -221,6 +247,8 @@ public class Ennemi : Entity
         RefreshRuntimeStats();
     }
 
+    */
+
     private void ApplyLegacyEnemyData(EnnemiData legacyData, bool overwriteExisting)
     {
         if (legacyData == null)
@@ -272,6 +300,8 @@ public class Ennemi : Entity
         porteeFuite = porteeFuite_base;
     }
 
+/*
+
 #if UNITY_EDITOR
     [ContextMenu("Apply Centralized Enemy Stats (Editor)")]
     private void ApplyEnemyStatsFromContext()
@@ -282,6 +312,6 @@ public class Ennemi : Entity
         }
     }
 #endif
-
+*/
 
 }

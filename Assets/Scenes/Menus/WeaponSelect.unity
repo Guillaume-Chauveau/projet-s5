@@ -441,10 +441,10 @@ RectTransform:
   - {fileID: 1209775937}
   m_Father: {fileID: 844149372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.1887207, y: -346.7226}
-  m_SizeDelta: {x: -1542.8483, y: -982.6426}
+  m_SizeDelta: {x: 377.15173, y: 97.35742}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &680615162
 MonoBehaviour:
@@ -842,7 +842,7 @@ MonoBehaviour:
   selectedWeaponDescription: {fileID: 0}
   weapon1Data: {fileID: 11400000, guid: e1008fd2895240c469cb41873f5c78b0, type: 2}
   weapon2Data: {fileID: 11400000, guid: 0b02750d58830da47969c64b4c67f1e1, type: 2}
-  gameSceneName: village
+  gameSceneName: village1
 --- !u!4 &1068644012
 Transform:
   m_ObjectHideFlags: 0
@@ -1089,10 +1089,10 @@ RectTransform:
   - {fileID: 760142906}
   m_Father: {fileID: 2139006712}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 850}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1387893631
 GameObject:
@@ -1439,10 +1439,10 @@ RectTransform:
   - {fileID: 1387893632}
   m_Father: {fileID: 844149372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -7.3427124, y: 439.3609}
-  m_SizeDelta: {x: -563.8854, y: -971.4082}
+  m_SizeDelta: {x: 1412.1146, y: 108.5918}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1681562274
 MonoBehaviour:

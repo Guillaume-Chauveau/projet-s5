@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4352780719310939959}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,10 +41,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6815641218881675668}
   - component: {fileID: 4277095695680214732}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: EclairShooter
   m_TagString: Untagged
-  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -84,7 +84,12 @@ MonoBehaviour:
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   bulletSpeed: 5
+  effectOnHitPrefab: {fileID: 5382207030721749186, guid: 806054fb6e36b3e4b9c135f2fd836bad, type: 3}
+  effectStacks: 1
+  nbRebonds: 0
+  useBulletDistance: 0
+  bulletDistance: 0
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 4636140335551379869, guid: 8c752966e9d01894b963a8cd6c1b38ec, type: 3}
   defaultAngleAjustment: 0
   bulletDefaultAngleAjustment: 0

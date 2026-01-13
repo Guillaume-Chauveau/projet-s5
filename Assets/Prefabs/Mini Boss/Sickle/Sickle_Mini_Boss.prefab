@@ -34,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.07, y: 0.96, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 6, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -216,8 +216,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0561eabc31bd00542823b895eccef7eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniBossController
-  pv: 50
-  pv_max: 50
+  pv: 150
+  pv_max: 150
   pc: 0
   pc_max: 0
   speed: 1
@@ -240,9 +240,18 @@ MonoBehaviour:
   dashRange: 5
   jumpRange: 8
   contactDamage: 5
-  attackDamage: 10
-  damageMultiplier: 1
+  attackDamage: 50
+  slashRadius: 2.5
+  slashDistanceOffset: 3.3
+  slashHeightOffset: 2
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  slashVfxUp: {fileID: 3244874490307477242, guid: 2b126ae85f90e1d4786847aba685ae29, type: 3}
+  slashVfxDown: {fileID: 2788178526957575033, guid: 42620a28105eb3a4dad026c8c3eaecfc, type: 3}
+  slashSpawnOffset: 2
   deathParticlesPrefab: {fileID: 2236425591100211102, guid: 7a2da5356f6731e4985c8d0a35f382fc, type: 3}
+  particleOffsetY: 1
 --- !u!114 &1966808205251131083
 MonoBehaviour:
   m_ObjectHideFlags: 0

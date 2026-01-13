@@ -18,7 +18,7 @@ MonoBehaviour:
   def: 0
   luck: 0
   stamina_max: 0
-  degats_base: 10
+  degats_base: 0
   porteeAttaque_base: 60
   porteeFuite_base: 10
   delaiAttaque_base: 5

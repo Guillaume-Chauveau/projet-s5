@@ -1,13 +1,14 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+// Code de Damien JEGOU
 public class VaguePoison : Bullet
 {
-    [Header("Effet à appliquer au contact (optionnel)")]
-    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    /*[Header("Effet ï¿½ appliquer au contact (optionnel)")]
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dï¿½rivant de Ieffet (ex: effet_Brulure)
     public int effectStacks = 1;
     public int bulletDistance;
-    private Vector3 startPosition;
+    private Vector3 startPosition;*/
 
     private void Start()
     {
@@ -38,12 +39,12 @@ public class VaguePoison : Bullet
             {
                 Debug.Log("Collision avec un ennemi !");
                 Ennemi.dealDammage(damage); // applique les degats
-                // applique un effet (ex: brulure) si configuré
+                // applique un effet (ex: brulure) si configurï¿½
                 var manager = collision.gameObject.GetComponent<effetManager>();
                 if (manager != null && effectOnHitPrefab != null)
                 {
                     manager.AddEffect(effectOnHitPrefab, effectStacks);
-                    Debug.Log(collision.gameObject.name + " reçoit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
+                    Debug.Log(collision.gameObject.name + " reï¿½oit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
                 }
 
                 Destroy(gameObject);

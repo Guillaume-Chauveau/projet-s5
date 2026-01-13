@@ -1,60 +1,56 @@
 using UnityEngine;
 
-// Ce script gère l'effet de zone et le système de particules pour le Snowbook.
-public class SnowBook : MonoBehaviour
-{
-    // --- PARAMÈTRES SPÉCIFIQUES ---
-    
-    // Référence au système de particules à déclencher
-    public ParticleSystem areaEffectParticles;
-    
-    // Rayon de dégâts (configurable dans l'Inspector)
-    public float damageRadius; 
-    
-    // Couche des ennemis à cibler
-    public LayerMask enemyLayer; 
+/////////////////////////////////
+// Auteur : Simon LESIRE-OGREL //
+/////////////////////////////////
 
-    // --- DONNÉES DE DÉGÂTS (Transférées par le Parent) ---
-    
-    [HideInInspector] public int damageValue; // Valeur des dégâts transférée depuis MeleeWeapon
+// Ce script gère l'effet de zone et le système de particules pour les armes de type livre magique (livre de glace, livre de glaceFeu, etc).
+public class SnowBook : WeaponEffect
+{
+    public ParticleSystem areaEffectParticles; 
+    public float damageRadius; // Les degats qui vont être inflige dans l'AOE definit.
+    public LayerMask enemyLayer; 
+    [HideInInspector] CircleCollider2D collCircleDmg;
 
     void Start()
     {
-        areaEffectParticles = GetComponent<ParticleSystem>();
+        areaEffectParticles = GetComponent<ParticleSystem>(); // Récupère les effets de particules.
     }
 
-    // Fonction appelée par le script Parent (MeleeWeapon) pour lancer l'attaque
-    public void LaunchImpact()
+    // Définit le centre de l'impact (cela utilise la position de l'objet sur lequel le script est attaché).
+    public override void LaunchImpact()
     {
-        // 1. Déclenche le système de particules
-        if (areaEffectParticles != null)
-        {
-            // S'assure que le système de particules est joué.
-            // Si le système a été configuré pour avoir une durée de vie courte (Burst), cela lance l'effet.
-            areaEffectParticles.Play();
-        }
-
-        // 2. Définition de la zone de dégâts
+        // Définition de la zone de dégâts
         // La zone est centrée sur la position du Snowbook.
-        Vector2 impactCenter = transform.position;
+        Vector2 impactCenter = transform.position; 
+        collCircleDmg = gameObject.GetComponent<CircleCollider2D>();
+        collCircleDmg.radius = damageRadius/2;
 
-        // 3. Détection de zone (OverlapCircleAll)
+        // Détection de zone.
+        // Physics2D.OverlapCircleAll crée un cercle invisible instantané.
+        // - defCenterRadiusImpact : Le centre.
+        // - damageRadius : Le rayon du cercle.
         Collider2D[] enemyHit = Physics2D.OverlapCircleAll(impactCenter, damageRadius, enemyLayer);
 
-        // 4. Application des dégâts
+        // On applique des dégâts.
         foreach(Collider2D hit in enemyHit)
         {
-            // Nous n'avons besoin que de taper l'ennemi une fois par impact
             Ennemi ennemie = hit.GetComponent<Ennemi>();
-            
-            if(ennemie) // Si le script Ennemi est bien trouvé
-            {
-                // Applique les dégâts à l'ennemi touché
+            if(ennemie != null)
                 ennemie.dealDammage(damageValue);
-            }
         }
     }
 
+    public void SpellLaunched()
+    {
+        // Déclenche le système de particules
+        if (areaEffectParticles)
+        {
+            // S'assure que le système de particules est joué.
+            areaEffectParticles.Play();
+        }
+    }
+    
     // Aide visuelle pour le développement (Gizmos)
     private void OnDrawGizmosSelected()
     {
@@ -63,5 +59,5 @@ public class SnowBook : MonoBehaviour
 
         // Dessine la zone de dégâts
         Gizmos.DrawWireSphere(impactCenter, damageRadius);
-    }
+    }    
 }

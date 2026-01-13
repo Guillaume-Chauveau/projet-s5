@@ -54,7 +54,7 @@ public class EnnemiAttackState : EnnemiState
 
                 }
                 else{
-                    Debug.Log("Ennemi attaque le joueur et inflige " + ennemi.degats + " degats !");
+                    Debug.Log("Ennemi "+ ennemi.nom +" attaque le joueur et inflige " + ennemi.degats + " degats !");
                     
                     // Vérifier que le joueur existe avant d'appliquer les dégâts
                     if (ennemi.joueur != null)

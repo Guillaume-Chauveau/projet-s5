@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Antoine Benjamin Pierrot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
@@ -31,5 +37,19 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = player.pv;
         healthBar.SetHealth(currentHealth);
+    }
+
+    public void HealDamage(int heal)
+    {
+        currentHealth = player.pv;
+        if (currentHealth + heal > maxHealth)
+        {
+            healthBar.SetHealth(maxHealth);
+        }
+        else
+        {
+            healthBar.SetHealth(currentHealth+heal);
+        }
+        
     }
 }

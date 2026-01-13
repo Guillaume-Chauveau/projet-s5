@@ -13,7 +13,9 @@ public abstract class Entity : MonoBehaviour
     public float stamina;
     public float stamina_max;
 
-    
+    public int poisonReduction = 1;
+
+    /*
     [Header("Centralized Stats")]
     [SerializeField]
     private CharacterStats statsDefinition;
@@ -21,7 +23,7 @@ public abstract class Entity : MonoBehaviour
     [SerializeField]
     private bool applyStatsOnStart;
 
-    
+    */
 
     public EntityData data;
     public Vector2 direction;
@@ -53,11 +55,12 @@ public abstract class Entity : MonoBehaviour
             effetManager = gameObject.AddComponent<effetManager>();
         }
 
-        
+        /*
         if (applyStatsOnStart && statsDefinition != null)
         {
             ApplyCharacterStats(statsDefinition, true);
         }
+        */
         
 
     }
@@ -80,6 +83,66 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
+    public virtual void dealPoisonDammage(int dammage)
+    {
+        int damageTaken = dammage/poisonReduction;
+        pv -= damageTaken;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void healDammage(int heal)
+    {
+        if (pv + heal < pv_max)
+        {
+            pv += heal;
+        }
+        else
+        {
+            pv = pv_max;
+        }
+    }
+
+    public virtual void dealDammageMalus(int damage)
+    {
+        pv -= damage;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void addDef(int bonusDef)
+    {
+        def += bonusDef;
+    }
+
+    public virtual void addSpeed (float bonusSpeed)
+    {
+        speed += bonusSpeed;
+    }
+
+    public virtual void replenishStamina(float bonusStamina)
+    {
+        if (stamina + bonusStamina < stamina_max)
+        {
+            stamina += bonusStamina;
+        }
+        else
+        {
+            stamina = stamina_max;
+        }
+    }
+
+    public virtual void addLuck(int bonusLuck)
+    {
+        luck += bonusLuck;
+    }
+
     public virtual void death()
     {
         // retire les effet a la mort
@@ -96,7 +159,7 @@ public abstract class Entity : MonoBehaviour
     }
 
 
-
+    /*
     public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
     {
         if (stats == null)
@@ -185,6 +248,8 @@ public abstract class Entity : MonoBehaviour
         }
     }
 #endif
+
+*/
 
 
 }

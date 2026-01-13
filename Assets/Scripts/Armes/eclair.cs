@@ -6,12 +6,12 @@ using UnityEngine.Tilemaps;
 public class Eclair : Bullet
 {
     private Animator animator;
-    [Header("Effet à appliquer au contact (optionnel)")]
-    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    /*[Header("Effet ï¿½ appliquer au contact (optionnel)")]
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dï¿½rivant de Ieffet (ex: effet_Brulure)
     public int effectStacks = 1;
     public GameObject nextCible;
     public GameObject actualCible;
-    public int rebondsRestants = 3;
+    public int rebondsRestants = 3;*/
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,18 +45,18 @@ public class Eclair : Bullet
         if (collision.gameObject.CompareTag("Enemy"))
         {
 
-            Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
+            Entity Ennemi = collision.gameObject.GetComponent<Entity>();
             if (Ennemi != null)
             {
                 Debug.Log("Collision avec un ennemi !");
                 actualCible = collision.gameObject;
                 Ennemi.dealDammage(damage); // applique les degats
-                // applique un effet (ex: brulure) si configuré
+                // applique un effet (ex: brulure) si configurï¿½
                 var manager = collision.gameObject.GetComponent<effetManager>();
                 if (manager != null && effectOnHitPrefab != null)
                 {
                     manager.AddEffect(effectOnHitPrefab, effectStacks);
-                    Debug.Log(collision.gameObject.name + " reçoit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
+                    Debug.Log(collision.gameObject.name + " reï¿½oit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
                 }
                 if(rebondsRestants > 0)
                 {
@@ -82,32 +82,29 @@ public class Eclair : Bullet
     {
         // Renvoie un tableau contenant tous les objets actifs avec le tag "Enemy"
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-
-        if(enemies.Length == 0)
+        if (enemies == null || enemies.Length == 0) // Aucun ennemi trouvÃ©
         {
-            Debug.Log("Aucun ennemi trouvé.");
+            Debug.Log("Aucun ennemi trouvÃ©.");
             return null;
         }
 
-        if(enemies.Length == 0)
+        if(enemies.Length == 0) // Un seul ennemi trouvÃ©
         {
-            return null;
+            if (enemies[0] == actualCible) return null; // Si c'est l'ennemi actuel, on ne peut pas rebondir dessus
+            return enemies[0];
         }
-        if(enemies[0] == actualCible && enemies.Length == 1)
-        {
-            return null;
-        }else if(enemies[0] == actualCible)
-        {
-            enemies[0] = enemies[1];
-        }
-        GameObject closestEnemy = enemies[0];
 
-        for (int i = 1; i < enemies.Length; i++)
+        // Cherche l'ennemi le plus proche qui n'est pas la cible actuelle
+        GameObject closestEnemy = null;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < enemies.Length; i++)
         {
-            float currentDistance = Vector3.Distance(transform.position, closestEnemy.transform.position);
-            float newDistance = Vector3.Distance(transform.position, enemies[i].transform.position);
-            if (newDistance < currentDistance & enemies[i] != actualCible)
+            if (enemies[i] == actualCible) continue;
+            if (enemies[i] == null) continue;
+            float d = Vector3.Distance(transform.position, enemies[i].transform.position);
+            if (d < bestDistance)
             {
+                bestDistance = d;
                 closestEnemy = enemies[i];
             }
         }
@@ -116,13 +113,13 @@ public class Eclair : Bullet
     }
 
     private void rebond() {
-        // TO DO chercher l'ennemi le plus proche et envoyer l'eclair vers lui
+        // GÃ¨re le rebond vers la prochaine cible
         nextCible = EnnemisPlusProche();
-        if (nextCible == null)
+        if (nextCible == null) // Pas de cible trouvÃ©e
         {
             Destroy(gameObject);
             return;
         }
-        rebondsRestants -= 1;
+        rebondsRestants -= 1; // DÃ©crÃ©mente le nombre de rebonds restants
     }
 }

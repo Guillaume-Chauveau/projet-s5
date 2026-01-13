@@ -29,11 +29,15 @@ public class GhoulSpell : MonoBehaviour
         
         if (hit != null)
         {
-            // On récupère le component Entity du joueur pour lui mettre les dégâts
-            Entity playerEntity = hit.GetComponent<Entity>();
-            if (playerEntity != null)
+            // --- MODIFICATION : On récupère spécifiquement le script Player ---
+            Player targetPlayer = hit.GetComponent<Player>();
+            
+            if (targetPlayer != null)
             {
-                playerEntity.dealDammage(damageAmount);
+                // Application des dégâts
+                targetPlayer.dealDammage(damageAmount);
+                
+                Debug.Log("GHOUL SPELL a touché le joueur ! -" + damageAmount);
                 hasHit = true;
             }
         }

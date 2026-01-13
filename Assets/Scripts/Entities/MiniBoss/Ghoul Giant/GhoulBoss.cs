@@ -5,9 +5,11 @@ public class GhoulBoss : Entity
 {
     [Header("Configuration Ghoul")]
     public Animator animator;
-    public Player player;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
+    
+    // Changement : On garde une référence au Script Player, pas juste au Transform
+    [SerializeField] private Player player;
 
     [Header("Configuration Arène")]
     public float arenaMinX = -8f;
@@ -70,8 +72,14 @@ public class GhoulBoss : Entity
             rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
 
+        // Note : J'utilise ici un scale fixe de 8 comme dans ton code précédent, 
+        // mais tu pourrais vouloir utiliser une variable publique.
         transform.localScale = new Vector3(8, 8, 1);
+        
         PickNewWanderTarget();
+
+        // RECHERCHE INITIALE DU PLAYER
+        FindPlayerReference();
     }
 
     public override void Update() 
@@ -88,12 +96,9 @@ public class GhoulBoss : Entity
             return; 
         }
 
-        if (player == null){
-            GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
-            if (playerGO != null)
-            {
-                player = playerGO.GetComponent<Player>();
-            }
+        // SECURITE : Recherche continue du joueur
+        if (player == null) {
+            FindPlayerReference();
             if (player == null) return;
         }
 
@@ -135,6 +140,14 @@ public class GhoulBoss : Entity
         }
     }
 
+    // Fonction utilitaire pour trouver le joueur
+    void FindPlayerReference() {
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null) {
+            player = playerGO.GetComponent<Player>();
+        }
+    }
+
     // ===================================================================================
     // GESTION ANIMATION (PLAY)
     // ===================================================================================
@@ -165,7 +178,6 @@ public class GhoulBoss : Entity
 
         // GESTION DU FLIP (INVERSÉE)
         // Si dir.x est négatif (gauche) -> Flip False (ou True selon ton sprite de base)
-        // J'ai inversé ici par rapport au code précédent.
         if (dir.x < -0.1f) 
         {
             spriteRenderer.flipX = false; 
@@ -228,6 +240,8 @@ public class GhoulBoss : Entity
     // Event sur anim "Cast"
     public void AE_SpawnSpell()
     {
+        if (player == null) return; // Sécurité
+
         if (!isPhaseTwo) Instantiate(spellPrefab, player.transform.position, Quaternion.identity);
         else 
         {
@@ -238,6 +252,8 @@ public class GhoulBoss : Entity
     // Event sur anim "Attack"
     public void AE_MeleeHit()
     {
+        if (player == null) return; // Sécurité
+
         if(Vector2.Distance(transform.position, player.transform.position) <= attackRange)
         {
             player.dealDammage(15);

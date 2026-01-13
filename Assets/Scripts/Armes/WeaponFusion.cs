@@ -141,6 +141,10 @@ public class WeaponFusion : MonoBehaviour
             "Prefabs/Weapon/" + result,
             "Prefabs/Weapon/WeaponFusionne/" + result,
             "Weapon/WeaponFusionne/" + result,
+            "Weapon/WeaponFusionneMelee/MonoType/" + result,
+            "Weapon/WeaponFusionneMelee/DoubleType/" + result,
+            "Weapon/WeaponFusionneMelee/TripleType/" + result,
+            "Weapon/WeaponFusionneMelee/QuadraType/" + result,
             "Weapon/" + result,
             result
         };

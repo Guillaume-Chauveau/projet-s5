@@ -15,5 +15,5 @@ MonoBehaviour:
   weaponName: Spear
   description: 
   icon: {fileID: 5246391465637107475, guid: 1220bf3a9b583af408d8b5f42b15b33a, type: 3}
-  weaponPrefab: {fileID: 6424697926739426126, guid: 132334c81761f0a458eeb74e752975c1, type: 3}
+  weaponPrefab: {fileID: 8068987179290777728, guid: d58944275dd5c0f47bfbb02b2f595469, type: 3}
   spawnScale: {x: 1, y: 1, z: 1}

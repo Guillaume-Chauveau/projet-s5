@@ -4912,12 +4912,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dcf0f6fa23f04247bde13ff7cad2a5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowBook
+  damageValue: 0
   areaEffectParticles: {fileID: 0}
   damageRadius: 3
   enemyLayer:
     serializedVersion: 2
     m_Bits: 4294967295
-  damageValue: 0
 --- !u!114 &5883225307194022321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5044,16 +5044,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 6718069857162759135}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 1
+  damage: 0
   cooldown: 0
-  range: 0
+  range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

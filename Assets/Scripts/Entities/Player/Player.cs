@@ -394,6 +394,8 @@ public class Player : Entity
         nouvelEnfant.transform.position = tr.position;
         nouvelEnfant.transform.rotation = tr.rotation;
 
+        nouvelEnfant.transform.localScale = loot.transform.localScale;
+
         PositionnerEnCercle();
 
     }

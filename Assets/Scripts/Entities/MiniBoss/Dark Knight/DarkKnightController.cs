@@ -146,7 +146,7 @@ public class DarkKnightController : Entity
                 // Sinon le boss va super vite quand il est loin
                 Vector2 dir = (target - (Vector2)rb.position).normalized;
                 
-                rb.linearVelocity = dir;
+                rb.linearVelocity = dir * speed;
                 animator.Play("Run");
             }
             else

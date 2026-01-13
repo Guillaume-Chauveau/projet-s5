@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5891853534357026480}
   - component: {fileID: 736981829955322945}
   - component: {fileID: 2728715036400904867}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceElectrikPoisonGuandao
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3476428469933607899}
   - component: {fileID: 3292851282138307662}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotGuandaoGlaceElectrikPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -240,15 +240,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 50
-  cooldown: 0
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

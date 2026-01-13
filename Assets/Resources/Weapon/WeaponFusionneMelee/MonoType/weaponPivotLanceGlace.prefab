@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 632873664584615854}
   - component: {fileID: 4052716550563440500}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLanceGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 31623201676180725}
   - component: {fileID: 1991664966134683455}
   - component: {fileID: 51693633319650786}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}

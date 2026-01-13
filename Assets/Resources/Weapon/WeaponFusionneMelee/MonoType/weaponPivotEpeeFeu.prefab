@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8184062606429468170}
   - component: {fileID: 7383853345372355477}
   - component: {fileID: 6920946928027379682}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -343,7 +343,7 @@ GameObject:
   m_Component:
   - component: {fileID: 753489636617184248}
   - component: {fileID: 2822530837599509032}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -1,3 +1,4 @@
+//Ambre Viau
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -25,7 +26,7 @@ public class perlin : MonoBehaviour{
 
     public int mapWidth =100;
     public int mapHeight = 100;
-    public int radiusOstacleFreeZone = 5; //rayon de la zone au centre de la map qui ne contiendra pas d'obstacle
+    public int radiusOstacleFreeZone = 5; //Rayon de la zone au centre de la map qui ne contiendra pas d'obstacle
     int mapCenterWidth;
     int mapCenterHeight;
 
@@ -36,12 +37,11 @@ public class perlin : MonoBehaviour{
     public int biomeID;
     public static List<string> Biomes = new List<string>{"Summer", "Spring", "Fall", "Winter"};
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ChooseBiome();
-        CreateTileset();
-        CreateObstacleList();
+        ChooseBiome(); //Choisi aléatoirement le biome du niveau
+        CreateTileset(); //Instancie une liste des différents types de tiles
+        CreateObstacleList();//Instancie une liste des différents types d'obstacles
         GenerateMap();
         GenerateWallsandDecorativeWater();
 
@@ -53,7 +53,9 @@ public class perlin : MonoBehaviour{
         AstarPath.active.Scan();
     }
 
-    void ChooseBiome(){
+    void ChooseBiome()
+    //Choisi aléatoirement le biome du niveau
+    {
         biomeID = UnityEngine.Random.Range(0,4);
         water = waterBiomeList[biomeID];
         grass = grassBiomeList[biomeID];
@@ -63,7 +65,7 @@ public class perlin : MonoBehaviour{
 
     }
     void CreateTileset()
-    //Create a list of the different type of tiles 
+    //Instancie une liste des différents types de tiles   
     { 
         tileList = new List<TileBase>();
         tileList.Add(water);
@@ -75,7 +77,7 @@ public class perlin : MonoBehaviour{
 
 
     void CreateObstacleList()
-    //Create a list of the different type of obstacles 
+    //Instancie une liste des différents types d'obstacles    
     { 
         obstacleList = new List<TileBase>();
         obstacleList.Add(obstacle1);
@@ -83,13 +85,18 @@ public class perlin : MonoBehaviour{
         obstacleList.Add(obstacle3);
     }
 
-    bool isInCleanZone(int x,int y){
+    bool isInCleanZone(int x,int y)
+    //Retourne True si les coordonnées sont dans la zone centrale dans laquelle aucun type d'obstacle ne peut etre placé, et False sinon
+    {
         return (((x-mapCenterWidth <= radiusOstacleFreeZone) 
             && (x-mapCenterWidth >= -radiusOstacleFreeZone))
             &&((y-mapCenterHeight <= radiusOstacleFreeZone) 
             &&( y-mapCenterHeight >= -radiusOstacleFreeZone)));
     }
-    bool canPutObstacleHere(int x, int y){
+
+    bool canPutObstacleHere(int x, int y)
+    //Retourne True si un obstacle, mis à part de l'eau, peut etre placé dans cette zone, et False sinon
+    {
         return (!tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0))
         && !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight+1,0))
         && !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth+1,y-mapCenterHeight,0))
@@ -102,41 +109,39 @@ public class perlin : MonoBehaviour{
         );
     }
     void GenerateMap(){
+        //Nettoyage de la map et instanciation des variables
         tileMapGround.ClearAllTiles();
         tileMapObstacles.ClearAllTiles();
         tileMapWater.ClearAllTiles();
         mapCenterWidth =(int)Math.Round((float)mapWidth/2);
         mapCenterHeight =(int)Math.Round((float)mapHeight/2);
 
+        //Génération de la map
         for(int x = 0; x < mapWidth; x++)
         {
             for(int y = 0; y < mapHeight; y++)
             {
                 if((!tileMapGround.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))){
+                    //Si une tile n'est pas placée, en génère une et la place
                     int tile_id = GetIdFromPerlinMap(x, y);
                     if(isInCleanZone(x,y)){
-                        tile_id=1;
+                        tile_id=1;//Si nous sommes dans la zone centrale, la tile sera forcément de l'herbe
+
                     }
                     TileBase current_tile = tileList[tile_id];
                     tileMapGround.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_tile); 
+                    //Si la tile est de l'eau
                     if(tile_id==0){
                         tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_tile);
                         ChangeWaterShape(x,y); //Agrandis le point d'eau
                     }
                     else if(!isInCleanZone(x,y)){
+                        //Si la tile n'as pas d'obstacles, en génère potentiellement un et le place
                         int obstacleId = GetIdFromPerlinObstacle(x, y);
                         if(obstacleId<obstacleList.Count){
                             TileBase current_obstacle = obstacleList[obstacleId];
-                            //if((!tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))){
-                            //if((tileMapGround.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0)))&& !tileMapWater.HasTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0))){
                             if (canPutObstacleHere(x,y)){
-
                                 tileMapObstacles.SetTile(new Vector3Int(x-mapCenterWidth,y-mapCenterHeight,0),current_obstacle);
-                            }
-                            else{
-                                Debug.Log("Maps obstacle position : ");
-                                Debug.Log("Maps : " + (x));
-                                Debug.Log("Maps : " + (y));
                             }
                         }
                     }
@@ -162,7 +167,6 @@ public class perlin : MonoBehaviour{
     }
     
     void GenerateWallsandDecorativeWater(){
-
         int nb_couche_eau =20;
 
         for(int i=0; i < mapWidth+(nb_couche_eau*2)-2; i++){
@@ -170,7 +174,7 @@ public class perlin : MonoBehaviour{
                 tileMapDecorativeWater.SetTile(new Vector3Int(i-mapCenterWidth-nb_couche_eau+1,j-mapCenterHeight-nb_couche_eau+1,0),water);
             }
         }
-        for (int i=0;i<nb_couche_eau;i++){ //Nombre de couche d'eau sur les cotés et au dessus de la map
+        for (int i=0;i<nb_couche_eau;i++){ //Nombre de couche d'eau sur les cotés de la map
             for(int x = 0; x < mapWidth+(nb_couche_eau*2)-2; x++){ //Ajout d'une couche d'eau en haut et en bas de la map
                 tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau+1,mapCenterHeight+i-1,0),water);
                 tileMapWater.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau+1,-mapCenterHeight-i,0),water);
@@ -183,27 +187,14 @@ public class perlin : MonoBehaviour{
                 tileMapWater.SetTile(new Vector3Int(-mapCenterWidth-i,y-mapCenterHeight-1,0),water);
             }
         }
-        for(int x = 0; x < mapWidth+(nb_couche_eau*2); x++){ //Ajout de murs invisibles
+        for(int x = 0; x < mapWidth+(nb_couche_eau*2); x++){ //Ajout de murs invisibles en haut et en bas de la map
                 tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,mapCenterHeight+nb_couche_eau-1,0),grass);
                 tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth-nb_couche_eau,-mapCenterHeight-nb_couche_eau,0),grass);
             }
-        for(int y = 0; y < mapHeight+(nb_couche_eau*2); y++){ //Ajout de murs invisibles
+        for(int y = 0; y < mapHeight+(nb_couche_eau*2); y++){ //Ajout de murs invisibles sur les cotés de la map
                 tileMapInvisibleWalls.SetTile(new Vector3Int(mapCenterWidth+nb_couche_eau-1,y-mapCenterHeight-nb_couche_eau,0),grass);
                 tileMapInvisibleWalls.SetTile(new Vector3Int(-mapCenterWidth-nb_couche_eau,y-mapCenterHeight-nb_couche_eau,0),grass);
             }
-
-        /*
-        for(int x = 0; x < mapWidth+(nb_couche_eau)*2-4; x++){ //Ajout d'une couche d'eau en haut et en bas de la map
-            tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth+nb_couche_eau+1,mapCenterHeight,0),grass); //en haut, y au bon endroit
-            tileMapInvisibleWalls.SetTile(new Vector3Int(x-mapCenterWidth+nb_couche_eau+1,-mapCenterHeight-nb_couche_eau-2,0),grass); //en bas, y au bon endroit
-
-        }
-        for(int y = 0; y < mapHeight+nb_couche_eau+2; y++){ //Ajout d'une couche d'eau sur les cotés de la map
-            tileMapInvisibleWalls.SetTile(new Vector3Int(mapCenterWidth+nb_couche_eau+nb_couche_eau+1,y-mapCenterHeight-nb_couche_eau-1,0),grass);// à droite, x au bon endroit
-            tileMapInvisibleWalls.SetTile(new Vector3Int(-mapCenterWidth+nb_couche_eau,y-mapCenterHeight-nb_couche_eau-1,0),grass);//à gauche, x au bon endroit
-        }
-        */
-
     }
 
     int GetIdFromPerlinObstacle(int x,int y){
@@ -228,6 +219,7 @@ public class perlin : MonoBehaviour{
     
 
     void ChangeWaterShape(int x,int y){
+        //Agrandis les points d'eau
         TileBase current_tile = water;
         tileMapGround.SetTile(new Vector3Int(x+1-mapCenterWidth,y-mapCenterHeight,0),grass);
         tileMapGround.SetTile(new Vector3Int(x-mapCenterWidth,y+1-mapCenterHeight,0),grass);

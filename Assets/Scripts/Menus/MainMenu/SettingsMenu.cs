@@ -1,6 +1,8 @@
 /**
  * -------------------------------------------------------------
  * Auteur : Antoine Benjamin Pierrot
+ *
+ * SetShakeForce & InitializeShakeForce : Clément Gelin
  * -------------------------------------------------------------
  */
 

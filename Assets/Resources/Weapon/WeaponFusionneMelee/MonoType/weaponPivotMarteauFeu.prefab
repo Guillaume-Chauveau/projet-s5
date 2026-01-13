@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8900813432352721556}
   - component: {fileID: 4753572804337072297}
   - component: {fileID: 4844001767119410063}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4098947811071376738}
   - component: {fileID: 3971173955537207300}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -258,15 +258,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 15
-  cooldown: 0
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

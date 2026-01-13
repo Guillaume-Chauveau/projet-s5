@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4366190331746670820}
   - component: {fileID: 3858994365018632851}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotGlaceElectrikFeuHallebarde
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 636823999416211160}
   - component: {fileID: 4526769759774513884}
   - component: {fileID: 7825684022222660154}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceElectrikFireHalberd
   m_TagString: Untagged
   m_Icon: {fileID: 0}

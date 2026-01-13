@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2927142792152019335}
   - component: {fileID: 7088807769444128726}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLivreGlaceFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 1
-  cooldown: 0
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 1750277636509837247}
   - component: {fileID: 4875459968695949193}
   - component: {fileID: 6278074718744228277}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowFireBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}

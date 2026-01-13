@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3355023969424112148}
   - component: {fileID: 511819094635347701}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,16 +46,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 9
-  cooldown: 0
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
 --- !u!1 &7520504037401609430
@@ -73,7 +75,7 @@ GameObject:
   - component: {fileID: 8244473809023639040}
   - component: {fileID: 7435433906641703756}
   - component: {fileID: 8396331771000417868}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

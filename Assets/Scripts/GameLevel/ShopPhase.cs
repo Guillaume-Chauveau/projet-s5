@@ -22,21 +22,20 @@ public class ShopPhase : Phase
         chooseVillage();
         SceneManager.LoadScene(nScene);
     }
+
     public void chooseVillage(){
         int numShop = manager.numShop;
-        if(numShop==1){
-            nScene= "village1";
+
+        int rand = UnityEngine.Random.Range(0,2);
+        if(1 <= rand){
+            nScene="village1";
         }
         else{
-            int rand = UnityEngine.Random.Range(0,50);
-            if(numShop < rand){
-                nScene="village1";
-            }
-            else{
-                nScene="village2";
-            }
+            nScene="village2";
         }
+        
     }
+    
     public override void Update() { 
    
     }

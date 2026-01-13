@@ -15,9 +15,8 @@ GameObject:
   - component: {fileID: 8347722217883075193}
   - component: {fileID: 5883225307194022321}
   - component: {fileID: 3677208430884016327}
-  - component: {fileID: 3848237472494077531}
   - component: {fileID: 6065345517553115702}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4912,12 +4911,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dcf0f6fa23f04247bde13ff7cad2a5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowBook
+  damageValue: 0
   areaEffectParticles: {fileID: 0}
   damageRadius: 3
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
-  damageValue: 0
+    m_Bits: 4096
 --- !u!114 &5883225307194022321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4952,42 +4951,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!58 &3848237472494077531
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1078416680403304365}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.5
 --- !u!114 &6065345517553115702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5012,7 +4975,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5198681361542170979}
   - component: {fileID: 689196524610542216}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: WeaponPivotLivreGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5048,15 +5011,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 1
-  cooldown: 0
+  cooldown: 5
   range: 0
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

@@ -47,6 +47,10 @@ public class DialogueManager : MonoBehaviour
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
 
+    // Son pour l'achat d'items
+    public AudioSource audioSource;
+    public AudioClip purchaseSound;
+
 
     // pour la fusion
     public List<GameObject> weaponsToFuse = new List<GameObject>();
@@ -153,6 +157,14 @@ public class DialogueManager : MonoBehaviour
     public void notEnoughMoney()
     {
         shopSentence.text = "Vous n'avez pas assez d'argent désolé";
+    }
+
+    public void PlayPurchaseSound()
+    {
+        if (audioSource != null && purchaseSound != null)
+        {
+            audioSource.PlayOneShot(purchaseSound);
+        }
     }
 
 //Guillaume Chauveau

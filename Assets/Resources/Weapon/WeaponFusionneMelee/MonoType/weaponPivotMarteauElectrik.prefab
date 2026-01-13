@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8434373431694742204}
   - component: {fileID: 756930359884163645}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,16 +46,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 50
-  cooldown: 0
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
 --- !u!1 &8524060814018055650
@@ -73,7 +75,7 @@ GameObject:
   - component: {fileID: 4616627129600209460}
   - component: {fileID: 2217524382412609640}
   - component: {fileID: 741461782517788991}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ElectrikHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

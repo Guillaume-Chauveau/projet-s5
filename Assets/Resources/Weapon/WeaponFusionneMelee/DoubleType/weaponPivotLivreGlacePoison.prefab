@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 2446286079499605756}
   - component: {fileID: 1066784969084469225}
   - component: {fileID: 5216319796871315889}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowPoisonBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5027,13 +5027,13 @@ GameObject:
   m_Component:
   - component: {fileID: 2598761933521143751}
   - component: {fileID: 3093457066935191642}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLivreGlacePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2598761933521143751
 Transform:
   m_ObjectHideFlags: 0

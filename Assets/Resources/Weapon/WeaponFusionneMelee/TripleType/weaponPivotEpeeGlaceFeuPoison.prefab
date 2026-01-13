@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3385941815615633954}
   - component: {fileID: 1847863303095258264}
   - component: {fileID: 8791553258926494291}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceFirePoisonSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 487187205190207996}
   - component: {fileID: 2742488994723116350}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeGlaceFeuPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}

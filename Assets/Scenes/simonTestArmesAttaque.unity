@@ -4051,7 +4051,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5478600402474521635, guid: cd9f3b408ec90ef468353a341792216f, type: 3}
       propertyPath: cooldown
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5478600402474521635, guid: cd9f3b408ec90ef468353a341792216f, type: 3}
       propertyPath: attackCooldown

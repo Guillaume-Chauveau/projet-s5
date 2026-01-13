@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 /////////////////////////////////
 // Auteur : Simon LESIRE-OGREL //
@@ -8,19 +9,26 @@ using UnityEngine.InputSystem;
 public class MeleeWeapon : Weapon
 {
     public float attackRange;
-    public LayerMask EnnemiLayer;
+    public LayerMask EnnemiLayer;   
     private float lastAttackTime;
+    public float nextTimeAttack;
     private WeaponEffect specialWeaponEffet;
     public Animator equippedWeaponAnimator; 
     public Camera camera;
     private float angle;
     private Vector2 direction;
     private PolygonCollider2D weaponCollider; 
+
+    // NOUVEAU : Le verrou de sécurité
+    private bool isAttacking = false;
     
     private void Start()
     {
         camera = Camera.main;
-        
+        lastAttackTime = Time.time;
+        nextTimeAttack = 0;
+        // lastAttackTime = -cooldown; // Astuce : permet d'attaquer dès le début du jeu        
+
         // Trouver le Collider sur le GameObject enfant.
         // GetComponentInChildren cherche le composant dans les enfants du Pivot.
         specialWeaponEffet = GetComponentInChildren<WeaponEffect>(); 
@@ -38,7 +46,13 @@ public class MeleeWeapon : Weapon
     void Update()
     {
         updateOrientation();
-        // Attack();
+
+        // On sépare la logique : Attaque automatique OU clic
+        // Ici je garde votre logique automatique (appelé à chaque frame)
+        if (CanAttack()) 
+        {
+            StartCoroutine(Attack());
+        }
     }
 
     // Cette fonction fait pointer l'arme sur la fonction.
@@ -56,16 +70,63 @@ public class MeleeWeapon : Weapon
         // Le -90 qui fonctionne : il tourne le Pivot pour que son Axe Y Local pointe vers le curseur
         transform.rotation = Quaternion.Euler(0, 0, angle); 
     }
+    bool CanAttack()
+    {
+        // Si on attaque déjà OU si le cooldown n'est pas fini OU s'il n'y a pas d'animator
+        if (isAttacking || Time.time < nextTimeAttack || equippedWeaponAnimator == null)
+        {
+            return false;
+        }
+        return true;
+    }
+
+    IEnumerator Attack()
+    {
+        // Utilisation du cooldown du Pivot
+        // if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
+        // lastAttackTime = Time.time;
+
+        // // Lance l'animation via l'Animator de l'ENFANT
+        // equippedWeaponAnimator.SetTrigger("attack");
+
+        // VERIFICATION 1 : Si on est déjà en train d'attaquer (animation en cours), on arrête tout de suite.
+        //if (isAttacking) yield break;
+
+        // VERIFICATION 2 : Gestion du temps de recharge
+        if (Time.time < nextTimeAttack || equippedWeaponAnimator == null) yield break;
+        
+        // ON LANCE L'ATTAQUE
+        // 1. On verrouille : interdiction de relancer une attaque tant que celle-ci n'est pas finie
+        isAttacking = true;
+
+        // 2. On lance l'animation
+        equippedWeaponAnimator.SetTrigger("attack");
+
+        yield return null;
+
+        float animDuration = equippedWeaponAnimator.GetCurrentAnimatorStateInfo(0).length;
+
+        float totalWaitTime = animDuration + cooldown;
+
+        nextTimeAttack = Time.time + totalWaitTime;
+        yield return new WaitForSeconds(animDuration);
+        isAttacking = false;
 
 
-    // void Attack()
+    }
+
+    // public void Cooldown()
     // {
-    //     // Utilisation du cooldown du Pivot
-    //     if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
-    //     lastAttackTime = Time.time;
+    //     // lastAttackTime = Time.time;
 
-    //     // Lance l'animation via l'Animator de l'ENFANT
-    //     equippedWeaponAnimator.SetTrigger("Attack");
+    //     // Debug.log("cooldown");
+
+    //     // 1. On enregistre l'heure de fin
+    //     n = Time.time;
+        
+    //     // 2. IMPORTANT : On déverrouille le système. 
+    //     // L'animation est finie, on a le droit d'attaquer à nouveau (après le délai du cooldown)
+    //     isAttacking = false;
     // }
 
     public void DoDamage()

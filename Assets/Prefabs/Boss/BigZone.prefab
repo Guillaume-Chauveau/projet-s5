@@ -168,4 +168,4 @@ MonoBehaviour:
   damage: 30
   warningSprite: {fileID: 0}
   damageSprite: {fileID: 0}
-  damageCollider: {fileID: 0}
+  damageCollider: {fileID: 3526348800774053986}

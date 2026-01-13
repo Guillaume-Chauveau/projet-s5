@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1286638584120693384}
   - component: {fileID: 8921897312225966261}
   - component: {fileID: 3212106854956772283}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireballPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}

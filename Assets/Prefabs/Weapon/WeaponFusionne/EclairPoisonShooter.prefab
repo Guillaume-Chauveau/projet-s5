@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 343520480873827391}
   - component: {fileID: 6660095952108940720}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: EclairPoisonShooter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,7 +59,7 @@ MonoBehaviour:
   useBulletDistance: 1
   bulletDistance: 3
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 1684799159999295380, guid: 40aad5863e22dc041ac26bf95b1191d9, type: 3}
   defaultAngleAjustment: 0
   bulletDefaultAngleAjustment: 0
 --- !u!1 &8425053819785550041
@@ -71,7 +71,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1929825597648663852}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

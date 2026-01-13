@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3091580216620017078}
   - component: {fileID: 1931937717980326996}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 209231548550039505}
   - component: {fileID: 53301174076662875}
   - component: {fileID: 1340831681905513730}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}

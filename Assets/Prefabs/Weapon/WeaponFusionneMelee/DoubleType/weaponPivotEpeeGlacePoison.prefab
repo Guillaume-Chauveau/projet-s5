@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 784529554912431622}
   - component: {fileID: 7728992294495717817}
   - component: {fileID: 3061791447031638446}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IcePoisonSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8248590756672250780}
   - component: {fileID: 8434079327925439549}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeGlacePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

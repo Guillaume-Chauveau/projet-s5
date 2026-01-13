@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7631510476695818066}
   - component: {fileID: 3321724844048294763}
   - component: {fileID: 7814886575013640493}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireballPoisonEclair
   m_TagString: Untagged
   m_Icon: {fileID: 0}

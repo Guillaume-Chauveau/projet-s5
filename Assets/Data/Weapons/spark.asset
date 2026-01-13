@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: spark
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
   weaponName: Spark
-  description: Epee
+  description: 
   icon: {fileID: -400130723843321065, guid: 6d5a8706b03ad1249b70adcca79c2a24, type: 3}
   weaponPrefab: {fileID: 4837986364564049478, guid: 4438cea6fd68bc941b0f9492f76702ea, type: 3}
   spawnScale: {x: 1, y: 1, z: 1}

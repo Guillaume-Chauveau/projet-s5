@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 459ea1b762ff9144babf077d5d2d3a48, type: 3}
   m_Name: ShakeSettings
   m_EditorClassIdentifier: Assembly-CSharp::ShakeSettings
-  shakeStrength: -80
+  shakeStrength: 0

@@ -96,11 +96,12 @@ public class Meteor : MonoBehaviour
         
         HashSet<Ennemi> damagedEntities = new HashSet<Ennemi>();
         HashSet<Player> damagedPlayers = new HashSet<Player>();
+        HashSet<Entity> damagedEntitiesGeneral = new HashSet<Entity>();
 
         foreach (Collider2D hit in hits)
         {
             // On essaie de récupérer le script Entity sur l'objet touché
-            Ennemi ennemi = hit.gameObject.GetComponent<Ennemi>();
+            /*Ennemi ennemi = hit.gameObject.GetComponent<Ennemi>();
 
             // SI c'est une entité ET qu'on ne l'a pas encore blessée dans cette boucle
             if (ennemi != null && !damagedEntities.Contains(ennemi))
@@ -126,6 +127,18 @@ public class Meteor : MonoBehaviour
 
                 // On l'ajoute à la liste "Déjà touché"
                 damagedPlayers.Add(player);
+            }*/
+            Entity entity = hit.gameObject.GetComponent<Entity>();
+            // SI c'est une entité ET qu'on ne l'a pas encore blessée dans cette boucle
+            if (entity != null && !damagedEntitiesGeneral.Contains(entity))
+            {
+                // On applique les dégâts
+                entity.dealDammage(damage);
+                
+                
+
+                // On l'ajoute à la liste "Déjà touché"
+                damagedEntitiesGeneral.Add(entity);
             }
         }
     }

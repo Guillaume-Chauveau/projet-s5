@@ -21,7 +21,6 @@ public class DarkKnightController : Entity
     public float arenaMaxY = 4f;
 
     [Header("Stats & Mouvement")]
-    public float moveSpeed = 6.0f; 
     public float attackRange = 2.0f;
     public float detectionRange = 10f;
     public int dammage = 15;
@@ -229,7 +228,7 @@ public class DarkKnightController : Entity
         }
         yield return new WaitForSeconds(0.5f); 
 
-        moveSpeed *= phaseTwoSpeedMulti;
+        speed *= phaseTwoSpeedMulti;
         animator.speed = phaseTwoAnimSpeed;
 
         // DESACTIVE SHIELD + RETOUR OPACITÉ

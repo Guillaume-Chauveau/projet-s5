@@ -60,6 +60,9 @@ public class BossController : Entity {
     // Variable pour traquer le VFX de soin
     private GameObject activeHealVFX;
 
+    private float freezeTimer = 0f;
+    private float storedAnimSpeed = 1f;
+
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
     private Collider2D col;
@@ -114,6 +117,17 @@ public class BossController : Entity {
     }
 
     public override void Update() { 
+        if (freezeTimer > 0) {
+            freezeTimer -= Time.deltaTime;
+            if (freezeTimer <= 0) {
+                // Unfreeze
+                animator.speed = storedAnimSpeed;
+                if(rb) rb.simulated = true;
+            } else {
+                return; // Stop other update logic
+            }
+        }
+
         if (isDead) return;
         if (isHidden) return;
 
@@ -140,6 +154,26 @@ public class BossController : Entity {
     // ===================================================================================
     // GESTION DÉGÂTS & PHASE 2
     // ===================================================================================
+
+    public void Freeze(float duration) {
+        if (isDead) return;
+        if (freezeTimer <= 0) {
+             storedAnimSpeed = animator.speed;
+             animator.speed = 0f;
+             if(rb) rb.simulated = false; 
+        }
+        freezeTimer = duration; 
+    }
+
+    IEnumerator SmartWait(float duration) {
+        float t = 0;
+        while(t < duration) {
+            if(freezeTimer <= 0) { 
+                t += Time.deltaTime;
+            }
+            yield return null;
+        }
+    }
 
     public override void dealDammage(int dammage) {
         if (isInvincible || isTeleporting || isDead || isHidden) return;
@@ -177,7 +211,7 @@ public class BossController : Entity {
                 BossController bc = c.GetComponent<BossController>();
                 if(bc) activeClonesScripts.Add(bc);
             }
-            yield return new WaitForSeconds(0.1f);
+            yield return SmartWait(0.1f);
         }
 
         yield return PlayAnimRoutine("Agis_Teleport_Out", 1.5f);
@@ -189,7 +223,7 @@ public class BossController : Entity {
 
         while (activeClonesScripts.Count > 0) {
             activeClonesScripts.RemoveAll(clone => clone == null || clone.isDead);
-            yield return new WaitForSeconds(0.2f); 
+            yield return SmartWait(0.2f); 
         }
 
         Debug.Log("--- PHASE 2 : LE RETOUR DU ROI ---");
@@ -248,13 +282,13 @@ public class BossController : Entity {
     // ===================================================================================
 
     IEnumerator CombatLoop() {
-        yield return new WaitForSeconds(0.5f);
+        yield return SmartWait(0.5f);
 
         while (!isDead) {
             if (isTeleporting || isHidden) { yield return null; continue; }
 
             float waitTime = isPhaseTwo ? timeBetweenAttacksP2 : timeBetweenAttacks;
-            yield return new WaitForSeconds(waitTime);
+            yield return SmartWait(waitTime);
 
             if (isTeleporting || isDead || isHidden) continue;
 
@@ -366,7 +400,7 @@ public class BossController : Entity {
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                 proj.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
             }
-            if (i < shotCount - 1) yield return new WaitForSeconds(burstDelay);
+            if (i < shotCount - 1) yield return SmartWait(burstDelay);
         }
     }
 
@@ -387,7 +421,7 @@ public class BossController : Entity {
                 BossZone zoneScript = zone.GetComponent<BossZone>();
                 if(zoneScript) zoneScript.SetDamage(Mathf.RoundToInt(25 * damageMultiplier));
             }
-            yield return new WaitForSeconds(delay);
+            yield return SmartWait(delay);
         }
     }
 
@@ -407,7 +441,7 @@ public class BossController : Entity {
             yield return PlayAnimRoutine("Agis_Teleport_In", animSpeed);
 
             float pause = isPhaseTwo ? 0.05f : 0.2f;
-            if (i < teleportCount - 1) yield return new WaitForSeconds(pause);
+            if (i < teleportCount - 1) yield return SmartWait(pause);
         }
         
         ResetCombatState();
@@ -418,20 +452,20 @@ public class BossController : Entity {
             isActionInProgress = true;
             animator.speed = speedMultiplier;
             animator.Play(stateName, 0, 0f);
-            yield return new WaitForSeconds(0.05f); 
+            yield return SmartWait(0.05f); 
 
             AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
             float rawDuration = stateInfo.length;
             if (rawDuration < 0.1f) rawDuration = 0.5f; 
             float adjustedDuration = rawDuration / speedMultiplier;
 
-            yield return new WaitForSeconds(adjustedDuration);
+            yield return SmartWait(adjustedDuration);
             
             animator.speed = 1.0f; 
             isActionInProgress = false;
         }
         else {
-            yield return new WaitForSeconds(0.5f);
+            yield return SmartWait(0.5f);
         }
     }
 

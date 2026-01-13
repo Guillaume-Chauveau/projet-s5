@@ -240,15 +240,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 300
-  cooldown: 0
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

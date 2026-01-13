@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+// Code fait par Damien JEGOU
 public class Bullet : MonoBehaviour
 {
     public float speed;
@@ -12,9 +13,9 @@ public class Bullet : MonoBehaviour
     public int rebondsRestants;
     public int bulletDistance;
     public bool useBulletDistance;
-    public GameObject nextCible;
-    public GameObject actualCible;
-    protected Vector3 startPosition;
+    public GameObject nextCible; // La prochaine cible pour le rebond
+    public GameObject actualCible; // La cible avant le rebond
+    protected Vector3 startPosition; // Position de départ pour le calcul de distance
 
     public PolygonCollider2D c1;
     public Rigidbody2D rb;
@@ -24,27 +25,28 @@ public class Bullet : MonoBehaviour
     {
         c1 = GetComponent<PolygonCollider2D>();
         rb = GetComponent<Rigidbody2D>();
-        startPosition = transform.position;
+        startPosition = transform.position; // Enregistre la position de départ
 
     }
 
     void Update()
     {
-        if (nextCible == null)
+        if (nextCible == null) // Pas de cible pour le rebond, tir droit
         {
             rb.linearVelocity = direction.normalized * speed;
         }
-        else
+        else // Rebond vers la prochaine cible
         {
+            // Calcul de la direction vers la cible
             Vector2 directionToCible = (nextCible.transform.position - transform.position).normalized;
             rb.linearVelocity = directionToCible * speed;
             float angle = Mathf.Atan2(directionToCible.y, directionToCible.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         }
-        if (useBulletDistance && Vector2.Distance(transform.position, startPosition) >= bulletDistance)
+        if (useBulletDistance && Vector2.Distance(transform.position, startPosition) >= bulletDistance) // Vérifie la distance maximale
         {
             Debug.Log("[BULLET] Distance maximale atteinte - projectile détruit");
-            Destroy(gameObject);
+            Destroy(gameObject); // Détruit le projectile
         }
     }
 
@@ -59,6 +61,10 @@ public class Bullet : MonoBehaviour
             Debug.Log("[BULLET] Collision avec le joueur - ignorée");
             return; // Ignorer la collision avec le joueur
         }
+        if (actualCible != null && collision.gameObject == actualCible) 
+        {
+            return;
+        }
         
         // Vérifie si l'objet a le tag "Enemy" et le composant Ennemi
         if (collision.gameObject.CompareTag("Enemy"))
@@ -67,27 +73,27 @@ public class Bullet : MonoBehaviour
             if (ennemi != null)
             {
                 Debug.Log($"[BULLET] Dégâts appliqués à l'ennemi {collision.gameObject.name}: {damage} points");
-                ennemi.dealDammage(damage);
+                ennemi.dealDammage(damage); // Applique les dégâts
                 if (effectOnHitPrefab != null)
                 {
                     var manager = collision.gameObject.GetComponent<effetManager>();
                     if (manager != null)
                     {
-                        manager.AddEffect(effectOnHitPrefab, effectStacks);
+                        manager.AddEffect(effectOnHitPrefab, effectStacks); // Applique l'effet
                         Debug.Log($"[BULLET] {collision.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
                     }
                 }
-                if (rebondsRestants > 0)
+                if (rebondsRestants > 0) // Gère les rebonds
                 {
-                    actualCible = collision.gameObject;
+                    actualCible = collision.gameObject; // Met à jour la cible actuelle
                     rebond();
                     Debug.Log($"[BULLET] Rebond restant: {rebondsRestants}");
                     return;
                 }
-                else
+                else // Pas de rebond restant, détruit le projectile
                 {
                     Debug.Log("[BULLET] Projectile détruit après impact");
-                    Destroy(gameObject);
+                    Destroy(gameObject); // Détruit le projectile après impact
                     return;
                 }
             }
@@ -151,13 +157,13 @@ public class Bullet : MonoBehaviour
 
     private void rebond()
     {
-        // TO DO chercher l'ennemi le plus proche et envoyer l'eclair vers lui
+        // Gère le rebond vers la prochaine cible
         if(useBulletDistance)
         {
             if (bulletDistance > 0)
             {
-                bulletDistance -= (int)Vector2.Distance(startPosition, actualCible.transform.position);
-                startPosition = actualCible.transform.position;
+                bulletDistance -= (int)Vector2.Distance(startPosition, actualCible.transform.position); // Réduit la distance restante
+                startPosition = actualCible.transform.position; // Met à jour la position de départ après le rebond
             }
             if (bulletDistance <= 0)
             {
@@ -165,12 +171,12 @@ public class Bullet : MonoBehaviour
                 return;
             }
         }
-        nextCible = EnnemisPlusProche();
-        if (nextCible == null)
+        nextCible = EnnemisPlusProche(); // Trouve la prochaine cible
+        if (nextCible == null) // Pas de cible trouvée, détruit le projectile
         {
             Destroy(gameObject);
             return;
         }
-        rebondsRestants -= 1;
+        rebondsRestants -= 1; // Décrémente le nombre de rebonds restants
     }
 }

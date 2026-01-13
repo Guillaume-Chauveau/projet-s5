@@ -13,6 +13,8 @@ using System.Linq;
 // Classe SettingsMenu : gère le menu des paramètres du jeu (audio, affichage, plein écran)
 public class SettingsMenu : MonoBehaviour
 {
+    const string ShakeStrengthKey = "ShakeStrength";
+
     // Référence au mixeur audio pour gérer le volume général
     public AudioMixer audioMixer;
 
@@ -21,6 +23,9 @@ public class SettingsMenu : MonoBehaviour
 
     // Tableau contenant toutes les résolutions disponibles
     Resolution[] resolutions;
+
+    [SerializeField] ShakeSettings shakeSettings;
+    [SerializeField] Slider shakeForceSlider;
 
     // Méthode appelée à l'initialisation du script (avant Start, même si le GameObject est désactivé)
     private void Awake()
@@ -35,6 +40,16 @@ public class SettingsMenu : MonoBehaviour
         if (resolutions == null || resolutions.Length == 0)
         {
             InitializeResolutions();
+        }
+
+        InitializeShakeForce();
+    }
+
+    private void OnDisable()
+    {
+        if (shakeForceSlider != null)
+        {
+            shakeForceSlider.onValueChanged.RemoveListener(SetShakeForce);
         }
     }
 
@@ -87,6 +102,33 @@ public class SettingsMenu : MonoBehaviour
 
         // Active le mode plein écran par défaut au lancement
         Screen.fullScreen = true;
+    }
+
+    public void SetShakeForce(float value)
+    {
+        if (shakeSettings != null)
+        {
+            shakeSettings.shakeStrength = value;
+            PlayerPrefs.SetFloat(ShakeStrengthKey, value);
+            PlayerPrefs.Save();
+        }
+    }
+
+    // Initialise le slider de force de tremblement et charge la dernière valeur sauvegardée
+    private void InitializeShakeForce()
+    {
+        if (shakeForceSlider == null || shakeSettings == null)
+        {
+            return;
+        }
+
+        if (PlayerPrefs.HasKey(ShakeStrengthKey))
+        {
+            shakeSettings.shakeStrength = PlayerPrefs.GetFloat(ShakeStrengthKey);
+        }
+
+        shakeForceSlider.SetValueWithoutNotify(shakeSettings.shakeStrength);
+        shakeForceSlider.onValueChanged.AddListener(SetShakeForce);
     }
 
     // Méthode appelée pour ajuster le volume via le mixeur audio

@@ -1,33 +1,22 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/////////////////////////////////
+// Auteur : Simon LESIRE-OGREL //
+/////////////////////////////////
+
 public class MeleeWeapon : Weapon
 {
-    // --- Paramètres de l'arme ---
     public float attackRange;
     public LayerMask EnnemiLayer;
     private float lastAttackTime;
-    // private HammerImpact hammerImpactScript;
-    // private SnowBook snowBookScript;
     private WeaponEffect specialWeaponEffet;
-    
     public Animator equippedWeaponAnimator; 
-    
-    // --- Partie arme qui suit le cursor ---
     public Camera camera;
     private float angle;
     private Vector2 direction;
     private PolygonCollider2D weaponCollider; 
     
-    // public MeleeWeapon(string name, int level, int damage, int cooldown, float critical)
-    // {
-    //     this.name = name;
-    //     this.level = level;
-    //     this.damage = damage;
-    //     this.cooldown = cooldown;
-    //     this.critical = critical;
-    // }
-
     private void Start()
     {
         camera = Camera.main;
@@ -42,25 +31,17 @@ public class MeleeWeapon : Weapon
         if (weaponCollider != null)
         {
             weaponCollider.isTrigger = true;
-            weaponCollider.enabled = false; // désactivé par défaut
+            weaponCollider.enabled = false; // désactivé par défaut.
         }
     }
-
 
     void Update()
     {
         updateOrientation();
-        Attack();
+        // Attack();
     }
 
-    public override void addCooldown(float puissance)
-    {
-        // Permet d'attaquer immédiatement
-        cooldown +=puissance;
-    }
-
-
-    // Cette fonction fait tourner le PIVOT (correct)
+    // Cette fonction fait pointer l'arme sur la fonction.
     void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
@@ -77,41 +58,41 @@ public class MeleeWeapon : Weapon
     }
 
 
-void Attack()
-{
-    // Utilisation du cooldown du Pivot
-    if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
-    lastAttackTime = Time.time;
+    // void Attack()
+    // {
+    //     // Utilisation du cooldown du Pivot
+    //     if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
+    //     lastAttackTime = Time.time;
 
-    // Lance l'animation via l'Animator de l'ENFANT
-    equippedWeaponAnimator.SetTrigger("Attack");
-}
+    //     // Lance l'animation via l'Animator de l'ENFANT
+    //     equippedWeaponAnimator.SetTrigger("Attack");
+    // }
 
-public void DoDamage()
-{
-    if (specialWeaponEffet != null)
+    public void DoDamage()
     {
-        specialWeaponEffet.damageValue = damage; // Récupère les dégâts
-        specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont seront fait les dégâts
-        
-        // La zone d'impact est instantanée, le collider de mêlée est inutile/doit être désactivé
-        if (weaponCollider) weaponCollider.enabled = false; 
-        return;
-    }
+        if (specialWeaponEffet != null)
+        {
+            specialWeaponEffet.damageValue = damage; // Récupère les dégâts.
+            specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont seront fait les dégâts.
+            
+            // La zone d'impact est instantanée, le collider de mêlée est inutile/doit être désactivé.
+            if (weaponCollider) weaponCollider.enabled = false; 
+            return;
+        }
 
-    if (weaponCollider != null) weaponCollider.enabled = true;
-}
+        if (weaponCollider != null) weaponCollider.enabled = true;
+    }
 
     public void EndDamage()
     {
-        // Désactive le collider sur l'enfant
+        // Désactive le collider sur l'enfant.
         if (weaponCollider != null)
         {
             weaponCollider.enabled = false;
         }
     }
 
-    // Le OnTriggerEnter2D doit rester ici pour gérer les dégâts 
+    // Le OnTriggerEnter2D doit rester ici pour gérer les dégâts.
     // lorsque le collider de l'enfant touche un ennemi.
     public void OnTriggerEnter2D(Collider2D collision)
     {
@@ -120,10 +101,6 @@ public void DoDamage()
         {  
             // On essaie de récupérer le script Ennemi
             Ennemi ennemi = collision.gameObject.GetComponent<Ennemi>();
-            
-            /*
-            Ici et plus tard if ennemi == null alors ennemi.ennemi = collision.gameObject.GetComponent<Boss>();
-            */
             
             // Si on arrive a récupéré le script 'ennemie.cs' du gameobject des ennemies
             if (ennemi != null)

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5147815335541418412}
   - component: {fileID: 2775161562088801220}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMacuahuitl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 7071545167579788682}
   - component: {fileID: 392279968610353272}
   - component: {fileID: 7942972983819724528}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Macuahuitl
   m_TagString: Untagged
   m_Icon: {fileID: 0}

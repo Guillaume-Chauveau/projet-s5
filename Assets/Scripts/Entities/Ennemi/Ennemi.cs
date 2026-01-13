@@ -1,6 +1,6 @@
 ﻿/**
  * -------------------------------------------------------------
- * Auteur : Antoine Benjamin Pierrot
+ * Auteur : Ethan et Guillaume
  * -------------------------------------------------------------
  */
 
@@ -25,12 +25,14 @@ public class Ennemi : Entity
 
     public GameObject bulletPrefab; 
 
+    /*
     [Header("Centralized Stats")]
     [SerializeField]
     private EnemyStats enemyStatsDefinition;
 
     [SerializeField]
     private bool applyEnemyStatsOnStart;
+    */
     
     private Animator animator;
     private SpriteRenderer sprite;
@@ -51,11 +53,12 @@ public class Ennemi : Entity
         {
             ApplyLegacyEnemyData(legacyData, true);
         }
-
+        /*
         if (applyEnemyStatsOnStart && enemyStatsDefinition != null)
         {
             ApplyCharacterStats(enemyStatsDefinition, true);
         }
+        */
 
         RefreshRuntimeStats();
 
@@ -181,10 +184,13 @@ public class Ennemi : Entity
     
     if (healthBar != null) healthBar.gameObject.SetActive(false);
 
+    etatActuel = null;
+
     float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
     Destroy(gameObject, delaiDestruction);
     }
 
+    /*
 
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
     {
@@ -241,6 +247,8 @@ public class Ennemi : Entity
         RefreshRuntimeStats();
     }
 
+    */
+
     private void ApplyLegacyEnemyData(EnnemiData legacyData, bool overwriteExisting)
     {
         if (legacyData == null)
@@ -292,6 +300,8 @@ public class Ennemi : Entity
         porteeFuite = porteeFuite_base;
     }
 
+/*
+
 #if UNITY_EDITOR
     [ContextMenu("Apply Centralized Enemy Stats (Editor)")]
     private void ApplyEnemyStatsFromContext()
@@ -302,6 +312,6 @@ public class Ennemi : Entity
         }
     }
 #endif
-
+*/
 
 }

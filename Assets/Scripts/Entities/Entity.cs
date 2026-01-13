@@ -13,7 +13,9 @@ public abstract class Entity : MonoBehaviour
     public float stamina;
     public float stamina_max;
 
-    
+    public int poisonReduction = 1;
+
+    /*
     [Header("Centralized Stats")]
     [SerializeField]
     private CharacterStats statsDefinition;
@@ -21,7 +23,7 @@ public abstract class Entity : MonoBehaviour
     [SerializeField]
     private bool applyStatsOnStart;
 
-    
+    */
 
     public EntityData data;
     public Vector2 direction;
@@ -53,11 +55,12 @@ public abstract class Entity : MonoBehaviour
             effetManager = gameObject.AddComponent<effetManager>();
         }
 
-        
+        /*
         if (applyStatsOnStart && statsDefinition != null)
         {
             ApplyCharacterStats(statsDefinition, true);
         }
+        */
         
 
     }
@@ -72,6 +75,17 @@ public abstract class Entity : MonoBehaviour
     {
         // Calculate damage after defense
         int damageTaken = Mathf.Max(1, dammage - def);
+        pv -= damageTaken;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void dealPoisonDammage(int dammage)
+    {
+        int damageTaken = dammage/poisonReduction;
         pv -= damageTaken;
 
         if (pv <= 0)
@@ -148,6 +162,8 @@ public abstract class Entity : MonoBehaviour
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);
     }
 
+
+    /*
     public void ApplyCharacterStats(CharacterStats stats, bool overwriteExisting = true)
     {
         if (stats == null)
@@ -236,6 +252,8 @@ public abstract class Entity : MonoBehaviour
         }
     }
 #endif
+
+*/
 
 
 }

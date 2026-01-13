@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4528157213125285111}
   - component: {fileID: 5247900883244291567}
   m_Layer: 0
-  m_Name: Shield_Vfx
+  m_Name: Shield_vfx
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

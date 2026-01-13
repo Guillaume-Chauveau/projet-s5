@@ -196,11 +196,12 @@ MonoBehaviour:
   pv_max: 250
   pc: 0
   pc_max: 0
-  speed: 10
+  speed: 5
   def: 0
   luck: 0
   stamina: 0
   stamina_max: 0
+  poisonReduction: 1
   statsDefinition: {fileID: 0}
   applyStatsOnStart: 0
   data: {fileID: 0}
@@ -218,6 +219,7 @@ MonoBehaviour:
   moveSpeed: 6
   attackRange: 4
   detectionRange: 15
+  dammage: 15
   shieldVfxObject: {fileID: 1566722889139269532, guid: fd21d87857fa746478f3e51c36ab1aa9, type: 3}
   shieldSortingOffset: 1
   shieldModeOpacity: 0.5

@@ -17,8 +17,8 @@ MonoBehaviour:
   description: "Le patrimoine fran\xE7ais"
   image: {fileID: -9099671916906620117, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 10
-  prix: 30
-  speedBonus: 3
+  prix: 20
+  speedBonus: 1
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0

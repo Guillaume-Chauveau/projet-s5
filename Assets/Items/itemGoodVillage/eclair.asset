@@ -18,7 +18,7 @@ MonoBehaviour:
   image: {fileID: 6365241346470474108, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 5
   prix: 24
-  speedBonus: 20
+  speedBonus: 5
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0

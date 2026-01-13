@@ -21,7 +21,7 @@ MonoBehaviour:
   speedBonus: 0
   damageMalus: 0
   staminaBonus: 0
-  defBonus: 20
+  defBonus: 5
   luckBonus: 0
   poisonNulifie: 0
   value: 20

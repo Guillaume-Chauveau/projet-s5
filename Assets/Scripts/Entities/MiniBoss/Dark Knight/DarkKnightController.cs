@@ -19,7 +19,6 @@ public class DarkKnightController : Entity
     public float arenaMaxY = 4f;
 
     [Header("Stats & Mouvement")]
-    public float moveSpeed = 6.0f; 
     public float attackRange = 2.0f;
     public float detectionRange = 10f;
     public int dammage = 15;
@@ -136,9 +135,9 @@ public class DarkKnightController : Entity
             else if (dist > attackRange)
             {
                 Vector2 target = player.transform.position;
-                //Vector2 newPos = Vector2.MoveTowards(rb.position, target, moveSpeed * Time.deltaTime);
+                //Vector2 newPos = Vector2.MoveTowards(rb.position, target, speed * Time.deltaTime);
                 Vector2 dir = (Vector2)(target - rb.position);
-                rb.linearVelocity = dir * moveSpeed;
+                rb.linearVelocity = dir.normalized * speed;
                 //rb.MovePosition(newPos);
                 animator.Play("Run");
             }
@@ -215,7 +214,7 @@ public class DarkKnightController : Entity
         }
         yield return new WaitForSeconds(0.5f); 
 
-        moveSpeed *= phaseTwoSpeedMulti;
+        speed *= phaseTwoSpeedMulti;
         animator.speed = phaseTwoAnimSpeed;
 
         // DESACTIVE SHIELD + RETOUR OPACITÉ

@@ -21,7 +21,7 @@ GameObject:
   - component: {fileID: -4084990408575391070}
   - component: {fileID: 5189977092897584125}
   m_Layer: 12
-  m_Name: Orc_0
+  m_Name: Grand_Orc
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -145,7 +145,7 @@ MonoBehaviour:
   stamina: 0
   stamina_max: 0
   poisonReduction: 1
-  data: {fileID: 11400000, guid: 7910e811e3908024bbeeba7c2f1dd926, type: 2}
+  data: {fileID: 11400000, guid: ee258eaf74214294e853a148a85e85c9, type: 2}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
   degats_base: 25

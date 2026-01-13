@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class effet_asfici : Ieffet
+public class effet_poison : Ieffet
 {
     [SerializeField]
     public int réduction_de_vie = 10;

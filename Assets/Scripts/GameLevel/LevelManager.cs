@@ -118,6 +118,12 @@ public class LevelManager : MonoBehaviour
                 ChangeState(boss2);
                 break;
 
+            case 3:
+                // Instructions
+                BossPhase boss3 = new BossPhase("BossFinale", this);
+                ChangeState(boss3);
+                break;
+
             default:
                 // Instructions si aucune valeur ne correspond
                 break;

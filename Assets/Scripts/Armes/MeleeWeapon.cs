@@ -18,8 +18,6 @@ public class MeleeWeapon : Weapon
     private float angle;
     private Vector2 direction;
     private PolygonCollider2D weaponCollider; 
-
-    // NOUVEAU : Le verrou de sécurité
     private bool isAttacking = false;
     
     private void Start()
@@ -53,6 +51,8 @@ public class MeleeWeapon : Weapon
         {
             StartCoroutine(Attack());
         }
+
+        updateOrientation();
     }
 
     // Cette fonction fait pointer l'arme sur la fonction.
@@ -70,10 +70,10 @@ public class MeleeWeapon : Weapon
         // Le -90 qui fonctionne : il tourne le Pivot pour que son Axe Y Local pointe vers le curseur
         transform.rotation = Quaternion.Euler(0, 0, angle); 
     }
-    
+
     bool CanAttack()
     {
-        // Si on attaque déjà OU si le cooldown n'est pas fini OU s'il n'y a pas d'animator
+        // Si on attaque déjà OU si le cooldown n'est pas fini OU s'il n'y a pas d'animator.
         if (isAttacking || Time.time < nextTimeAttack || equippedWeaponAnimator == null)
         {
             return false;
@@ -90,17 +90,16 @@ public class MeleeWeapon : Weapon
         // // Lance l'animation via l'Animator de l'ENFANT
         // equippedWeaponAnimator.SetTrigger("attack");
 
-        // VERIFICATION 1 : Si on est déjà en train d'attaquer (animation en cours), on arrête tout de suite.
+        // Vsi on est déjà en train d'attaquer on arrête tout de suite.
         //if (isAttacking) yield break;
 
-        // VERIFICATION 2 : Gestion du temps de recharge
+        // Gestion du temps de recharge.
         if (Time.time < nextTimeAttack || equippedWeaponAnimator == null) yield break;
         
-        // ON LANCE L'ATTAQUE
-        // 1. On verrouille : interdiction de relancer une attaque tant que celle-ci n'est pas finie
+        // Empeche de relancer une attaque tant que celle-ci n'est pas finie
         isAttacking = true;
 
-        // 2. On lance l'animation
+        // On lance l'animation
         equippedWeaponAnimator.SetTrigger("attack");
 
         yield return null;
@@ -113,22 +112,7 @@ public class MeleeWeapon : Weapon
         yield return new WaitForSeconds(animDuration);
         isAttacking = false;
 
-
     }
-
-    // public void Cooldown()
-    // {
-    //     // lastAttackTime = Time.time;
-
-    //     // Debug.log("cooldown");
-
-    //     // 1. On enregistre l'heure de fin
-    //     n = Time.time;
-        
-    //     // 2. IMPORTANT : On déverrouille le système. 
-    //     // L'animation est finie, on a le droit d'attaquer à nouveau (après le délai du cooldown)
-    //     isAttacking = false;
-    // }
 
     public void DoDamage()
     {
@@ -171,6 +155,12 @@ public class MeleeWeapon : Weapon
                 ennemi.dealDammage(damage); 
                 Debug.Log($"Coup porté sur {ennemi.name}! Dégâts infligés: {damage}");
             }
+        }
+
+        // Une exception pour les ennemies de type Boids.
+        if (collision.gameObject.TryGetComponent(out Boid lesBoids))
+        {
+            lesBoids.dealDammage(damage); 
         }
     }
 }

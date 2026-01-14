@@ -16,7 +16,6 @@ GameObject:
   - component: {fileID: 8363877465238525984}
   - component: {fileID: 5680847924556648799}
   - component: {fileID: 2446286079499605756}
-  - component: {fileID: 1066784969084469225}
   - component: {fileID: 5216319796871315889}
   m_Layer: 14
   m_Name: SnowPoisonBook
@@ -4950,6 +4949,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowBook
   damageValue: 0
+  effectPrefab: {fileID: 0}
+  effectStacks: 0
   areaEffectParticles: {fileID: 0}
   damageRadius: 3
   enemyLayer:
@@ -4989,7 +4990,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1066784969084469225
+--- !u!114 &5216319796871315889
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5001,21 +5002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 8249565887705516415, guid: e0d578636a518b54c8fc413da3de4f99, type: 3}
-  stacks: 1
---- !u!114 &5216319796871315889
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2587416100736256377}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 9049421805847170020, guid: aa43f9ce73061df4db663f5bcdcda18e, type: 3}
   stacks: 1
 --- !u!1 &9065497816626039214
 GameObject:
@@ -5077,3 +5064,5 @@ MonoBehaviour:
   nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
+  effectOnHitPrefab: {fileID: 9049421805847170020, guid: aa43f9ce73061df4db663f5bcdcda18e, type: 3}
+  effectStacks: 1

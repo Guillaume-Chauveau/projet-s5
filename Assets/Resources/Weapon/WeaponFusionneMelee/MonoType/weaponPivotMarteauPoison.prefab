@@ -181,7 +181,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: 2221278269457768385, guid: f2663fff10379f141aba1a0f6b44ab07, type: 3}
   stacks: 1
 --- !u!114 &4600837428273786700
 MonoBehaviour:
@@ -195,6 +195,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fa076d22fad2f4a986be3b6571a912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
+  effectOnHitPrefab: {fileID: 0}
+  effectStacks: 1
 --- !u!114 &5848033028552121689
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,7 +223,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6318197826430113473}
-  - component: {fileID: 3661460998782411545}
+  - component: {fileID: 3933120795385473183}
   m_Layer: 14
   m_Name: weaponPivotMarteauPoison
   m_TagString: Untagged
@@ -245,7 +247,7 @@ Transform:
   - {fileID: 3365764688674975810}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3661460998782411545
+--- !u!114 &3933120795385473183
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -254,7 +256,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7849480394364000490}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1894951ff756794c98bb0bddf493b43, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 10
@@ -265,3 +267,12 @@ MonoBehaviour:
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
+  attackRange: 0
+  EnnemiLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  nextTimeAttack: 0
+  equippedWeaponAnimator: {fileID: 0}
+  camera: {fileID: 0}
+  effectOnHitPrefab: {fileID: 2221278269457768385, guid: f2663fff10379f141aba1a0f6b44ab07, type: 3}
+  effectStacks: 1

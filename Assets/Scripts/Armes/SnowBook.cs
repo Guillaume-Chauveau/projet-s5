@@ -35,6 +35,9 @@ public class SnowBook : WeaponEffect
         // On applique des dégâts.
         foreach(Collider2D hit in enemyHit)
         {
+            // Au cas où Unity bug et attaque le player avec sa propre arme...
+            if (hit.CompareTag("Player")) continue;
+
             Ennemi ennemie = hit.GetComponent<Ennemi>();
             if(ennemie)
                 ennemie.dealDammage(damageValue);
@@ -46,6 +49,19 @@ public class SnowBook : WeaponEffect
             else if (hit.TryGetComponent(out BoidManager leSpawner))
             {
                 leSpawner.dealDammage(damageValue); 
+            }
+            // Si l'arme possede un effet elemntaire on applique.
+            if (effectPrefab != null)
+            {
+                // On cherche le manager d'effets sur la cible
+                var manager = hit.GetComponent<effetManager>();
+                
+                // Si le manager n'est pas sur l'objet touche, on regarde sur le parent
+                if (manager == null) manager = hit.GetComponentInParent<effetManager>();
+                if (manager != null)
+                {
+                    manager.AddEffect(effectPrefab, effectStacks);
+                }
             }
         }
     }

@@ -66,6 +66,9 @@ public class DarkKnightController : Entity
     private Coroutine flashCoroutine;
     private Color defaultColor;
 
+    [Header("TP")]
+    public GameObject tp_object; 
+
     protected void Start() 
     {
         base.Start(); 
@@ -286,6 +289,11 @@ public class DarkKnightController : Entity
         isAttacking = false;
     }
 
+    public override void death()
+    {
+        DeathSequenceWithFade();
+    }
+
     // --- ATTAQUE ELECTRIQUE AVEC TRANSPARENCE ---
     IEnumerator PerformElectricZoneAttack() {
         isAttacking = true;
@@ -352,6 +360,7 @@ public class DarkKnightController : Entity
             yield return null; 
         }
         if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position);
+        tp_object.SetActive(true);
         Destroy(gameObject);
     }
 

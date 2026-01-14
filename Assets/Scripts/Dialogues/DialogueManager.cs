@@ -97,15 +97,7 @@ public class DialogueManager : MonoBehaviour
 
             }
             alreadyHaveItems.Add(currentItem);
-            if (currentItem.maxNbItem == 1)
-            {
-                nbItermsForThisLevel.Add(currentItem.maxNbItem);
-            }
-            else
-            {
-                nbItermsForThisLevel.Add(Random.Range(1, currentItem.maxNbItem));
-            }
-            
+            nbItermsForThisLevel.Add(Random.Range(1, maxNbItems));
         }
         itemsForThisLevel = alreadyHaveItems;
         isShopInitialize = true;

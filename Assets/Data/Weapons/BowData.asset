@@ -15,5 +15,5 @@ MonoBehaviour:
   weaponName: Bow
   description: Bow
   icon: {fileID: -59068387446107051, guid: a36e2f7f9a1545c49a24c42eccd26a89, type: 3}
-  weaponPrefab: {fileID: 1098185638465966183, guid: fbab7e6a8b31f3c4f922b97434a806e4, type: 3}
+  weaponPrefab: {fileID: 1098185638465966183, guid: f605a31ee2a7688449b7cea94a882602, type: 3}
   spawnScale: {x: 0.5, y: 0.5, z: 0.5}

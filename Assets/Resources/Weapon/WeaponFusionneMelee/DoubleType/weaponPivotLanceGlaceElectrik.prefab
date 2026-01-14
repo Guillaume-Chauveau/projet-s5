@@ -80,8 +80,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -1245762142184681489, guid: 3c7a48ca30f069440af451e71973a051, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -236,10 +236,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 7652817238934989642}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 5
+  damage: 10
   cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}

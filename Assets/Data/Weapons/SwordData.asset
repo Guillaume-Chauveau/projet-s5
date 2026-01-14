@@ -15,5 +15,5 @@ MonoBehaviour:
   weaponName: Epee
   description: Epee
   icon: {fileID: -8084491408370824473, guid: 1220bf3a9b583af408d8b5f42b15b33a, type: 3}
-  weaponPrefab: {fileID: 2070858689188453834, guid: eea1e3107014c7345b1319b47e1bfb53, type: 3}
+  weaponPrefab: {fileID: 2070858689188453834, guid: bdf048a70eb33ff4592fe7b98e904640, type: 3}
   spawnScale: {x: 5, y: 5, z: 5}

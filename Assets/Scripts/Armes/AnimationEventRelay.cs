@@ -55,7 +55,7 @@ public class AnimationEventRelay : MonoBehaviour
     // Quand l'arme a fini d'attaquer, il passe en "cooldown" et devient invisible.
     public void MakeItInvisible()
     {
-        gameObject.GetComponentInChildren<Renderer>().enabled = false;
+        //gameObject.GetComponentInChildren<Renderer>().enabled = false;
     }
 
     public void OnTriggerEnter2D(Collider2D collision)

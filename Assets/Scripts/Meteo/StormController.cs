@@ -71,16 +71,4 @@ public class StormController : MonoBehaviour
         Instantiate(lightningPrefabs[randomIndex], spawnPos, Quaternion.identity);
     }
     
-    // Pour visualiser la zone caméra dans l'éditeur (cadre bleu)
-    void OnDrawGizmos()
-    {
-        if (cam != null)
-        {
-            float h = cam.orthographicSize * 2f - (edgePadding * 2);
-            float w = h * cam.aspect; // Note: aspect peut ne pas être précis en mode édition sans Play
-            
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawWireCube(cam.transform.position, new Vector3(w, h, 0));
-        }
-    }
 }

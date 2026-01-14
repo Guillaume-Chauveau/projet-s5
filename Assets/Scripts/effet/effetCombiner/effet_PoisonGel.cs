@@ -20,7 +20,7 @@ public class effet_PoisonGel : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        
+        Debug.LogWarning("Effet PoisonGel initialisé");
         targetObject = gameObject;
         entityCible = targetObject.GetComponent<Entity>();
 

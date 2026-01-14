@@ -12,6 +12,7 @@ public class effet_poison : Ieffet
 		base.Initialize(initialStacks);
 		tickAccumulator = 0f;
         active = false;
+        Debug.LogWarning("Effet poison initialisé");
     }
 
 	public override bool Tick(float deltaTime, GameObject target)

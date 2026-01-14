@@ -18,7 +18,7 @@ public class effet_BrulureGel : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-
+        Debug.LogWarning("Effet BrulureGel initialisé");
         entityCible = gameObject.GetComponent<Entity>();
         if (entityCible != null)
         {

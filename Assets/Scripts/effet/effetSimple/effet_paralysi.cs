@@ -11,7 +11,7 @@ public class effet_paralysi : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-
+        Debug.LogWarning("Effet paralysi initialisé");
         targetObject = gameObject;
         //vérifi si la cible a le tag "Enemy"
         if (targetObject.tag == "Enemy")

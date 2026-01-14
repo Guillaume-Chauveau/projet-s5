@@ -13,6 +13,7 @@ public class effet_BrulurePoison : Ieffet
     {
         base.Initialize(initialStacks);
         Exploser();
+        Debug.LogWarning("Effet BrulurePoison initialisé");
     }
     void Exploser()
     {

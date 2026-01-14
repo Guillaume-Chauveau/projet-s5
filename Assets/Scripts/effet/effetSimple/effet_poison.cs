@@ -23,7 +23,8 @@ public class effet_poison : Ieffet
             var entity = target.GetComponent<Entity>();
             if (entity != null)
             {
-                entity.dealPoisonDamage((réduction_de_vie+tickAccumulator)*stacks);
+                int damage = Mathf.RoundToInt((réduction_de_vie + tickAccumulator) * stacks);
+                entity.dealPoisonDammage(damage);
             }
             active = true;
         }

@@ -16,5 +16,6 @@ public class Items : ScriptableObject
     public int defBonus;
     public int luckBonus;
     public int poisonNulifie;
+    public int maxNbItem;
     public int value;
 }

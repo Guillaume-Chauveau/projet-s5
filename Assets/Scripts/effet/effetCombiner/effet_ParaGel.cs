@@ -18,7 +18,7 @@ public class effet_ParaGel : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        
+        Debug.LogWarning("Effet ParaGel initialisé");
         targetObject = gameObject;
         entityCible = targetObject.GetComponent<Entity>();
 

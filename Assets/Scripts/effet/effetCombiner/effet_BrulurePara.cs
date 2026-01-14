@@ -13,6 +13,7 @@ public class effet_BrulurePara : Ieffet
     {
         base.Initialize(initialStacks);
         Exploser();
+        Debug.LogWarning("Effet BrulurePara initialisé");
     }
     void Exploser()
     {

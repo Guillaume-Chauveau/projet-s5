@@ -14,6 +14,7 @@ public class effet_AffaiblisemantFatale : Ieffet
         base.Initialize(initialStacks);
         entityCible = gameObject.GetComponent<Entity>();
         remainingDuration = duration;
+        Debug.LogWarning("Effet affaiblissement fatal initialisé");
     }
 
     public override bool Tick(float deltaTime, GameObject target)

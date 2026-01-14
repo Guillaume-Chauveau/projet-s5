@@ -14,7 +14,7 @@ public class effet_ParaPoison : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        
+        Debug.LogWarning("Effet ParaPoison initialisé");
         // On récupère l'entité sur laquelle l'effet est attaché
         targetEntity = GetComponent<Entity>();
         

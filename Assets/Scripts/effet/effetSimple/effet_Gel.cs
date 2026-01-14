@@ -13,7 +13,7 @@ public class effet_Gel : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        
+        Debug.LogWarning("Effet gel initialisé");
         targetObject = gameObject;
         // Capture la vitesse originale pour la restaurer plus tard
         entityCible = targetObject.GetComponent<Entity>();

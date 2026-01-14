@@ -137,13 +137,11 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 0}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
   animator: {fileID: 6296858684376668078}
-  player: {fileID: 0}
   spriteRenderer: {fileID: 3242754862262190572}
   rb: {fileID: 1839829044317981283}
   arenaMinX: -24.2
@@ -157,8 +155,8 @@ MonoBehaviour:
   speedP2: 4.5
   spellCooldownP2: 3
   multiSpellCount: 6
-  phaseTwoSpeedMulti: 1.5
   spellPrefab: {fileID: 2323189714476573874, guid: d46069bd47c671d4097abee03f77dd66, type: 3}
+  spellSpawnHeight: 3.5
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   fadeOutDuration: 1.5
 --- !u!70 &1442972950369938261
@@ -191,7 +189,7 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0

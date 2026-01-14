@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1285738294221672251}
   - component: {fileID: 1193782032826545553}
   - component: {fileID: 7620176621066676406}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: VaguePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}

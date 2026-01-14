@@ -21,7 +21,7 @@ public class Weapon : MonoBehaviour
     public FusionData fusionData;
 
     // Instance of the visual model (if any)
-    private GameObject modelInstance;
+    public GameObject modelInstance;
 
     protected virtual void Awake()
     {
@@ -108,14 +108,11 @@ public class Weapon : MonoBehaviour
 
         ApplySpecializedWeaponStats(stats, overwriteExisting);
     }
-
+    
+    // A été override par les classes enfants
     public void attack()
     {
         return;
-    }
-    public void levelup()
-    {
-        level++;
     }
 
     public virtual void addCooldown(float puissance)

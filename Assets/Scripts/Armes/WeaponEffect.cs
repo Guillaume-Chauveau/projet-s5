@@ -1,8 +1,14 @@
 using UnityEngine;
 
+/////////////////////////////////
+// Auteur : Simon LESIRE-OGREL //
+/////////////////////////////////
+
 public abstract class WeaponEffect : MonoBehaviour
 {
-    // variable de passage entre le script des armes speciaux et meleeWeapon
+    // Elle sert à recevoir les dégâts envoyés par le script MeleeWeapon.
     [HideInInspector] public int damageValue;
+
+    // Les scripts qui héritent cette fonction l'utilisent pour appeller la méthode faisant les dégâts.
     public abstract void LaunchImpact();
 }

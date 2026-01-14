@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6337981405581396273}
   - component: {fileID: 3832625833642722101}
   - component: {fileID: 4887545382023720686}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ArrowFire
   m_TagString: Untagged
   m_Icon: {fileID: 0}

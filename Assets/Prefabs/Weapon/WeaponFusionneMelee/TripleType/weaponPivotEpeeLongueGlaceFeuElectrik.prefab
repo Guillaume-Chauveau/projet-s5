@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3404124302450330779}
   - component: {fileID: 5056963007405747479}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeLongueGlaceFeuElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -72,7 +73,7 @@ GameObject:
   - component: {fileID: 739815792059916539}
   - component: {fileID: 9212438628811359279}
   - component: {fileID: 4133113182443096098}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceFireElectrikLongSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}

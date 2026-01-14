@@ -10,13 +10,13 @@ GameObject:
   m_Component:
   - component: {fileID: 2927142792152019335}
   - component: {fileID: 7088807769444128726}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLivreGlaceFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2927142792152019335
 Transform:
   m_ObjectHideFlags: 0
@@ -52,6 +52,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
@@ -76,7 +77,7 @@ GameObject:
   - component: {fileID: 1750277636509837247}
   - component: {fileID: 4875459968695949193}
   - component: {fileID: 6278074718744228277}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowFireBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}

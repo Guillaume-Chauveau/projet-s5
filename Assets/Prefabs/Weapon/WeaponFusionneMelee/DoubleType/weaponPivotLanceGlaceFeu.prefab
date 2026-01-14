@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2512629251978739079}
   - component: {fileID: 3458534217509808775}
   - component: {fileID: 2380728451393983690}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceFireSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 864163885167177500}
   - component: {fileID: 2643673266209708936}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLanceGlaceFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -246,6 +246,7 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2

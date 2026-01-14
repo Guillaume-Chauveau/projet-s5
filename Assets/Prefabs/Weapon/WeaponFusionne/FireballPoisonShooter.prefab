@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3078399988764243245}
   - component: {fileID: 5886651194582016964}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireballPoisonShooter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,7 +59,7 @@ MonoBehaviour:
   useBulletDistance: 1
   bulletDistance: 3
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 0}
+  bulletPrefab: {fileID: 2166595057774866489, guid: f2e4877978013bc42af059139e008a25, type: 3}
   defaultAngleAjustment: 0
   bulletDefaultAngleAjustment: 0
 --- !u!1 &8503948337004144260
@@ -71,7 +71,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4196226189637568380}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: shootPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

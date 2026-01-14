@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1177734163623057072}
   - component: {fileID: 4942487519223913858}
   - component: {fileID: 5060351212894678147}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ArrowFirePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -42,11 +42,12 @@ public class LightningBolt : MonoBehaviour
         // (Utile si un ennemi a 2 colliders, ex: corps + tête, pour ne pas prendre 2x les dégâts)
         HashSet<Ennemi> damagedEntities = new HashSet<Ennemi>();
         HashSet<Player> damagedPlayers = new HashSet<Player>();
+        HashSet<Entity> damagedEntitiesGeneral = new HashSet<Entity>();
 
         foreach (Collider2D hit in hits)
         {
             // On essaie de récupérer le script Entity sur l'objet touché
-            Ennemi ennemi = hit.gameObject.GetComponent<Ennemi>();
+            /*Ennemi ennemi = hit.gameObject.GetComponent<Ennemi>();
 
             // SI c'est une entité ET qu'on ne l'a pas encore blessée dans cette boucle
             if (ennemi != null && !damagedEntities.Contains(ennemi))
@@ -88,6 +89,28 @@ public class LightningBolt : MonoBehaviour
 
                 // On l'ajoute à la liste "Déjà touché"
                 damagedPlayers.Add(player);
+            }*/
+
+            // On essaie de récupérer le script Entity sur l'objet touché
+            Entity entity = hit.gameObject.GetComponent<Entity>();
+            // SI c'est une entité ET qu'on ne l'a pas encore blessée dans cette boucle
+            if (entity != null && !damagedEntitiesGeneral.Contains(entity))
+            {
+                // On applique les dégâts
+                entity.dealDammage(damage);
+                
+                if (effectOnHitPrefab != null)
+                {
+                    var manager = entity.gameObject.GetComponent<effetManager>();
+                    if (manager != null)
+                    {
+                        manager.AddEffect(effectOnHitPrefab, effectStacks);
+                        Debug.Log($"[BULLET] {entity.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
+                    }
+                }
+
+                // On l'ajoute à la liste "Déjà touché"
+                damagedEntitiesGeneral.Add(entity);
             }
         }
     }

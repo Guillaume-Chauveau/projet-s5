@@ -13,10 +13,10 @@ GameObject:
   - component: {fileID: 888903101899000550}
   - component: {fileID: 706942879707469371}
   - component: {fileID: 665335860461858123}
-  - component: {fileID: 6202802608436959660}
   - component: {fileID: 1966808205251131083}
   - component: {fileID: 3685073603337196772}
   - component: {fileID: 4437431721644090036}
+  - component: {fileID: 8330126113756013215}
   m_Layer: 0
   m_Name: Sickle_Mini_Boss
   m_TagString: Untagged
@@ -204,54 +204,6 @@ PolygonCollider2D:
       - {x: -0.08, y: 0.21}
       - {x: -0.08, y: 0.22}
   m_UseDelaunayMesh: 0
---- !u!114 &6202802608436959660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4583627901812095430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0561eabc31bd00542823b895eccef7eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MiniBossController
-  pv: 150
-  pv_max: 150
-  pc: 0
-  pc_max: 0
-  speed: 1
-  def: 0
-  luck: 0
-  stamina: 0
-  stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
-  data: {fileID: 0}
-  direction: {x: 0, y: 0}
-  effetManager: {fileID: 0}
-  animator: {fileID: 888903101899000550}
-  player: {fileID: 0}
-  spriteRenderer: {fileID: 3466853636833900751}
-  spriteFacesRightByDefault: 1
-  moveSpeed: 2.5
-  stopDistance: 1.2
-  attackCooldown: 2
-  dashRange: 5
-  jumpRange: 8
-  contactDamage: 5
-  attackDamage: 50
-  slashRadius: 2.5
-  slashDistanceOffset: 3.3
-  slashHeightOffset: 2
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  slashVfxUp: {fileID: 3244874490307477242, guid: 2b126ae85f90e1d4786847aba685ae29, type: 3}
-  slashVfxDown: {fileID: 2788178526957575033, guid: 42620a28105eb3a4dad026c8c3eaecfc, type: 3}
-  slashSpawnOffset: 2
-  deathParticlesPrefab: {fileID: 2236425591100211102, guid: 7a2da5356f6731e4985c8d0a35f382fc, type: 3}
-  particleOffsetY: 1
 --- !u!114 &1966808205251131083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -337,3 +289,49 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 1
   whenCloseToDestination: 0
   constrainInsideGraph: 0
+--- !u!114 &8330126113756013215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4583627901812095430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da200771c26dba749a65b4b93993bf76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiniBossController
+  pv: 200
+  pv_max: 200
+  pc: 0
+  pc_max: 0
+  speed: 1
+  def: 0
+  luck: 0
+  stamina: 0
+  stamina_max: 0
+  poisonReduction: 1
+  data: {fileID: 0}
+  direction: {x: 0, y: 0}
+  effetManager: {fileID: 0}
+  animator: {fileID: 888903101899000550}
+  spriteRenderer: {fileID: 3466853636833900751}
+  spriteFacesRightByDefault: 1
+  moveSpeed: 4
+  stopDistance: 1.8
+  attackCooldown: 1.5
+  dashRange: 6
+  jumpRange: 9
+  contactDamage: 10
+  attackDamage: 10
+  slashRadius: 2.5
+  slashDistanceOffset: 2.5
+  slashHeightOffset: 1
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  slashVfxUp: {fileID: 3244874490307477242, guid: 2b126ae85f90e1d4786847aba685ae29, type: 3}
+  slashVfxDown: {fileID: 2788178526957575033, guid: 42620a28105eb3a4dad026c8c3eaecfc, type: 3}
+  slashSpawnOffset: 2
+  deathParticlesPrefab: {fileID: 2236425591100211102, guid: 7a2da5356f6731e4985c8d0a35f382fc, type: 3}
+  particleOffsetY: 0.5

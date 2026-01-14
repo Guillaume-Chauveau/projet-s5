@@ -105,6 +105,28 @@ public class Bullet : MonoBehaviour
         {
             Debug.Log($"[BULLET] Dégâts appliqués à l'entité {collision.gameObject.name}: {damage} points");
             entity.dealDammage(damage);
+            if (effectOnHitPrefab != null)
+                {
+                    var manager = collision.gameObject.GetComponent<effetManager>();
+                    if (manager != null)
+                    {
+                        manager.AddEffect(effectOnHitPrefab, effectStacks); // Applique l'effet
+                        Debug.Log($"[BULLET] {collision.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
+                    }
+                }
+                if (rebondsRestants > 0) // Gère les rebonds
+                {
+                    actualCible = collision.gameObject; // Met à jour la cible actuelle
+                    rebond();
+                    Debug.Log($"[BULLET] Rebond restant: {rebondsRestants}");
+                    return;
+                }
+                else // Pas de rebond restant, détruit le projectile
+                {
+                    Debug.Log("[BULLET] Projectile détruit après impact");
+                    Destroy(gameObject); // Détruit le projectile après impact
+                    return;
+                }
             Destroy(gameObject);
             return;
         }

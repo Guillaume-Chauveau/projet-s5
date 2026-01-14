@@ -1,3 +1,5 @@
+//Sobieszuk Adam - 2026
+
 using System.Collections;
 using UnityEngine;
 
@@ -7,9 +9,7 @@ public class SpeedBossController : Entity
     public Animator animator;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
-    
-    // Changement : On garde une référence au Script Player, pas juste au Transform
-    [SerializeField] private Player player;
+    // PLUS DE VARIABLE PLAYER
 
     [Header("Mouvement & Dash")]
     public float runSpeed = 8.0f;       
@@ -27,11 +27,7 @@ public class SpeedBossController : Entity
 
     [Header("Réglages Attaque (Double Slash)")]
     public int attackDamage = 20;
-    
-    // IMPORTANT : Mets X à 16 ou 18 dans l'inspecteur pour couvrir gauche + centre + droite !
     public Vector2 attackBoxSize = new Vector2(16f, 6f); 
-    
-    // Distance visuelle des slashs (ne change plus la hitbox de dégâts)
     public float attackDistance = 5f; 
     public LayerMask playerLayer; 
     public GameObject slashVfxPrefab; 
@@ -59,7 +55,7 @@ public class SpeedBossController : Entity
     private float lastDashTime;
     private float lastAttackTime;
     private float lastBodyHitTime; 
-    private float attackCooldownInternal = 1.5f; // J'ai renommé pour éviter conflit nom variable/header
+    private float attackCooldownInternal = 1.5f; 
 
     private Coroutine flashCoroutine;
     private Color defaultColor;
@@ -67,22 +63,14 @@ public class SpeedBossController : Entity
 
     protected void Start() {
         base.Start(); 
-
         if (!animator) animator = GetComponent<Animator>();
         if (!rb) rb = GetComponent<Rigidbody2D>();
         if (spriteRenderer) defaultColor = spriteRenderer.color;
+        if (rb) { rb.gravityScale = 0f; rb.constraints = RigidbodyConstraints2D.FreezeRotation; }
 
-        // Pas de gravité
-        if (rb) {
-            rb.gravityScale = 0f; 
-            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
-        }
-
-        // --- CORRECTION SHIELD ---
         if (shieldVfxObject) {
             shieldVfxObject.SetActive(false);
             shieldVfxObject.transform.localPosition = new Vector3(0, 0, -1f);
-
             Renderer[] renderers = shieldVfxObject.GetComponentsInChildren<Renderer>();
             foreach(Renderer r in renderers) {
                 if(spriteRenderer) {
@@ -91,14 +79,9 @@ public class SpeedBossController : Entity
                 }
             }
         }
-        
         if (damageAuraObject) damageAuraObject.SetActive(false);
-
         initialScale = transform.localScale;
         initialScale.x = Mathf.Abs(initialScale.x);
-
-        // RECHERCHE INITIALE DU PLAYER
-        FindPlayerReference();
     }
 
     public override void Update() {
@@ -107,102 +90,62 @@ public class SpeedBossController : Entity
             return;
         }
 
-        // SECURITE : Recherche continue du joueur
-        if (player == null) {
-            FindPlayerReference();
-            if (player == null) return;
-        }
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj == null) return;
 
-        float dist = Vector2.Distance(transform.position, player.transform.position);
+        float dist = Vector2.Distance(transform.position, playerObj.transform.position);
 
-        // Orientation
-        float direction = (player.transform.position.x > transform.position.x) ? 1f : -1f;
+        float direction = (playerObj.transform.position.x > transform.position.x) ? 1f : -1f;
         transform.localScale = new Vector3(direction * initialScale.x, initialScale.y, initialScale.z);
 
-        // IA
         if (dist <= attackRange && Time.time >= lastAttackTime + attackCooldownInternal) {
             StartCoroutine(PerformAttackSequence());
         }
         else if (dist >= triggerDashRange && Time.time >= lastDashTime + dashCooldown) {
-            StartCoroutine(PerformDashSequence());
+            StartCoroutine(PerformDashSequence(playerObj.transform));
         }
         else {
-            Vector2 target = player.transform.position;
-            Vector2 newPos = Vector2.MoveTowards(rb.position, target, runSpeed * Time.deltaTime);
+            Vector2 newPos = Vector2.MoveTowards(rb.position, playerObj.transform.position, runSpeed * Time.deltaTime);
             rb.MovePosition(newPos);
             animator.Play("Run");
         }
     }
 
-    // Fonction utilitaire pour trouver le joueur
-    void FindPlayerReference() {
-        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
-        if (playerGO != null) {
-            player = playerGO.GetComponent<Player>();
-        }
-    }
-
-    // ===================================================================================
-    // HITBOX & VFX (CORRIGÉS ET SÉCURISÉS)
-    // ===================================================================================
     public void CheckAttackHit() 
     {
-        // 1. VISUEL : Création des deux slashs
-        if (slashVfxPrefab != null)
-        {
-            // Slash Droite (Visuel Gauche)
+        if (slashVfxPrefab != null) {
             Vector2 rightPos = (Vector2)transform.position + (Vector2.left * attackDistance);
             GameObject slashRight = Instantiate(slashVfxPrefab, rightPos, Quaternion.identity);
             slashRight.transform.position = new Vector3(rightPos.x, rightPos.y, -1f);
             Destroy(slashRight, 1.0f);
 
-            // Slash Gauche (Visuel Droite)
             Vector2 leftPos = (Vector2)transform.position + (Vector2.right * attackDistance);
             GameObject slashLeft = Instantiate(slashVfxPrefab, leftPos, Quaternion.identity);
             slashLeft.transform.position = new Vector3(leftPos.x, leftPos.y, -1f);
-            
-            // Flip
             Vector3 scale = slashLeft.transform.localScale;
             scale.x *= -1; 
             slashLeft.transform.localScale = scale;
-            
             Destroy(slashLeft, 1.0f);
         }
 
-        // 2. DEGATS : Zone centrée sur le BOSS
         Collider2D[] hits = Physics2D.OverlapBoxAll(transform.position, attackBoxSize, 0f, playerLayer);
-
         foreach (Collider2D hit in hits) 
         {
-            // --- MODIFICATION ICI : On cherche spécifiquement le Player ---
             Player targetPlayer = hit.GetComponent<Player>();
-            
-            if (targetPlayer != null) 
-            {
-                Debug.Log("BOSS SPEED TOUCHE : " + targetPlayer.name);
+            if (targetPlayer != null) {
                 targetPlayer.dealDammage(attackDamage);
             }
         }
     }
 
-    // ===================================================================================
-    // SEQUENCES DE COMBAT
-    // ===================================================================================
+    IEnumerator PerformDashSequence(Transform target) {
+        isBusy = true; lastDashTime = Time.time; rb.linearVelocity = Vector2.zero;
+        animator.Play("Idle"); spriteRenderer.color = Color.cyan; 
+        yield return new WaitForSeconds(0.3f); spriteRenderer.color = defaultColor;
 
-    IEnumerator PerformDashSequence() {
-        isBusy = true;
-        lastDashTime = Time.time;
-        rb.linearVelocity = Vector2.zero;
+        if (target == null) { isBusy = false; yield break; }
 
-        animator.Play("Idle");
-        spriteRenderer.color = Color.cyan; 
-        yield return new WaitForSeconds(0.3f);
-        spriteRenderer.color = defaultColor;
-
-        if (player == null) { isBusy = false; yield break; }
-
-        Vector2 dashDir = (player.transform.position - transform.position).normalized;
-
+        Vector2 dashDir = (target.position - transform.position).normalized;
         animator.Play("Dash");
         float startTime = Time.time;
         while(Time.time < startTime + dashDuration) {
@@ -211,34 +154,26 @@ public class SpeedBossController : Entity
         }
         rb.linearVelocity = Vector2.zero;
         
-        // Sécurité si le joueur a disparu pendant le dash
-        if(player != null) {
-            float distAfterDash = Vector2.Distance(transform.position, player.transform.position);
+        // Re-vérif après dash
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if(p != null) {
+            float distAfterDash = Vector2.Distance(transform.position, p.transform.position);
             if (distAfterDash <= attackRange + 1.0f) {
                 yield return StartCoroutine(PerformAttackSequence());
             } else {
-                yield return new WaitForSeconds(0.2f); 
-                isBusy = false;
+                yield return new WaitForSeconds(0.2f); isBusy = false;
             }
-        } else {
-            isBusy = false;
-        }
+        } else { isBusy = false; }
     }
 
     IEnumerator PerformAttackSequence() {
-        isBusy = true;
-        lastAttackTime = Time.time;
-        rb.linearVelocity = Vector2.zero;
-
+        isBusy = true; lastAttackTime = Time.time; rb.linearVelocity = Vector2.zero;
         bool isAttack1 = (Random.value > 0.5f);
         string animName = isAttack1 ? "Attack1" : "Attack2";
         float currentDuration = isAttack1 ? attack1Duration : attack2Duration;
-
         if (isPhaseTwo) ToggleShield(true);
-
         animator.Play(animName);
         yield return new WaitForSeconds(currentDuration / animator.speed); 
-
         if (isPhaseTwo) ToggleShield(false);
         isBusy = false;
     }
@@ -248,19 +183,11 @@ public class SpeedBossController : Entity
         if (shieldVfxObject) shieldVfxObject.SetActive(state);
     }
 
-    // ===================================================================================
-    // DÉGÂTS CONTACT (Corps à Corps passif)
-    // ===================================================================================
-
     private void OnCollisionStay2D(Collision2D collision) {
         if (isDead) return;
-        
         if (collision.gameObject.CompareTag("Player")) {
             if (Time.time >= lastBodyHitTime + contactDamageRate) {
-                
-                // --- MODIFICATION ICI : On cherche spécifiquement le Player ---
                 Player targetPlayer = collision.gameObject.GetComponent<Player>();
-                
                 if (targetPlayer != null) {
                     targetPlayer.dealDammage(contactDamage);
                     lastBodyHitTime = Time.time; 
@@ -269,81 +196,29 @@ public class SpeedBossController : Entity
         }
     }
 
-    // ===================================================================================
-    // GESTION VIE & PHASE 2
-    // ===================================================================================
-
+    // (Méthodes dealDammage, HitFlashRoutine, ActivatePhaseTwo, Die, DeathSequence, OnDrawGizmosSelected identiques mais remises pour compilation)
     public override void dealDammage(int damage) {
-        if (isDead) return;
-        if (isInvincible) return; 
-
+        if (isDead) return; if (isInvincible) return; 
         base.dealDammage(damage); 
-
         if (spriteRenderer && gameObject.activeInHierarchy && pv > 0) {
             if (flashCoroutine != null) StopCoroutine(flashCoroutine);
             flashCoroutine = StartCoroutine(HitFlashRoutine());
         }
-
         if (!isPhaseTwo && pv <= pv_max * 0.5f) StartCoroutine(ActivatePhaseTwo());
         if (pv <= 0 && !isDead) Die();
     }
-
-    IEnumerator HitFlashRoutine() {
-        spriteRenderer.color = hitFlashColor;
-        yield return new WaitForSeconds(0.1f);
-        spriteRenderer.color = defaultColor;
-    }
-
+    IEnumerator HitFlashRoutine() { spriteRenderer.color = hitFlashColor; yield return new WaitForSeconds(0.1f); spriteRenderer.color = defaultColor; }
     IEnumerator ActivatePhaseTwo() {
-        isPhaseTwo = true;
-        isBusy = true; 
-        rb.linearVelocity = Vector2.zero;
-        animator.Play("Idle"); 
-        for(int i=0; i<3; i++) {
-            spriteRenderer.color = Color.red;
-            yield return new WaitForSeconds(0.1f);
-            spriteRenderer.color = defaultColor;
-            yield return new WaitForSeconds(0.1f);
-        }
-        runSpeed *= p2SpeedMultiplier;
-        dashSpeed *= p2SpeedMultiplier;
-        animator.speed = p2AnimSpeed;
-        if (damageAuraObject) damageAuraObject.SetActive(true);
-        isBusy = false;
+        isPhaseTwo = true; isBusy = true; rb.linearVelocity = Vector2.zero; animator.Play("Idle"); 
+        for(int i=0; i<3; i++) { spriteRenderer.color = Color.red; yield return new WaitForSeconds(0.1f); spriteRenderer.color = defaultColor; yield return new WaitForSeconds(0.1f); }
+        runSpeed *= p2SpeedMultiplier; dashSpeed *= p2SpeedMultiplier; animator.speed = p2AnimSpeed;
+        if (damageAuraObject) damageAuraObject.SetActive(true); isBusy = false;
     }
-
-    void Die() {
-        isDead = true;
-        rb.linearVelocity = Vector2.zero;
-        if (shieldVfxObject) shieldVfxObject.SetActive(false);
-        if (damageAuraObject) damageAuraObject.SetActive(false);
-        spriteRenderer.color = defaultColor; 
-        StartCoroutine(DeathSequence());
-    }
-
+    void Die() { isDead = true; rb.linearVelocity = Vector2.zero; if (shieldVfxObject) shieldVfxObject.SetActive(false); if (damageAuraObject) damageAuraObject.SetActive(false); spriteRenderer.color = defaultColor; StartCoroutine(DeathSequence()); }
     IEnumerator DeathSequence() {
-        animator.Play("Death");
-        yield return new WaitForSeconds(1.0f);
-        float elapsed = 0f;
-        Color startColor = spriteRenderer.color;
-        while (elapsed < fadeOutDuration) {
-            elapsed += Time.deltaTime;
-            float newAlpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration);
-            spriteRenderer.color = new Color(startColor.r, startColor.g, startColor.b, newAlpha);
-            yield return null;
-        }
-        if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position);
-        Destroy(gameObject);
+        animator.Play("Death"); yield return new WaitForSeconds(1.0f); float elapsed = 0f; Color startColor = spriteRenderer.color;
+        while (elapsed < fadeOutDuration) { elapsed += Time.deltaTime; float newAlpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration); spriteRenderer.color = new Color(startColor.r, startColor.g, startColor.b, newAlpha); yield return null; }
+        if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position); Destroy(gameObject);
     }
-
-    void OnDrawGizmosSelected() {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, triggerDashRange);
-
-        // Visualisation de la Hitbox (Centrée sur le boss)
-        Gizmos.color = Color.blue; 
-        Gizmos.DrawWireCube(transform.position, attackBoxSize);
-    }
+    void OnDrawGizmosSelected() { Gizmos.color = Color.red; Gizmos.DrawWireSphere(transform.position, attackRange); Gizmos.color = Color.yellow; Gizmos.DrawWireSphere(transform.position, triggerDashRange); Gizmos.color = Color.blue; Gizmos.DrawWireCube(transform.position, attackBoxSize); }
 }

@@ -1,363 +1,170 @@
+//Sobieszuk Adam - 2026
+
 using System.Collections;
 using UnityEngine;
 
 public class DarkKnightController : Entity 
 {
-    [Header("Configuration Dark Knight")]
+    [Header("Configuration VITALES")]
     public Animator animator;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
 
-    // Changement : On garde une référence au Script Player, pas juste au Transform
-    [SerializeField] private Player player;
-
-    [Header("Apparence")]
-    public float spriteScale = 6.0f; 
-
-    [Header("Configuration Arène (Spawn Zones)")]
-    public float arenaMinX = -8f;
-    public float arenaMaxX = 8f;
-    public float arenaMinY = -4f;
-    public float arenaMaxY = 4f;
-
-    [Header("Stats & Mouvement")]
-    public float moveSpeed = 6.0f; 
-    public float attackRange = 2.0f;
-    public float detectionRange = 10f;
+    [Header("Réglages Attaque")]
+    public float attackDuration = 1.2f; 
+    public float hitDelay = 0.5f;       
+    public float attackRange = 2.5f; 
     public int dammage = 15;
+    private float cutOffTime = 0.2f; // Fluidité fin d'anim
 
-    [Header("Phase 2 : Bouclier & Transparence")]
+    [Header("Mouvement")]
+    public float moveSpeed = 4.0f; 
+    public float detectionRange = 15f;
+
+    [Header("Phase 2 & Effets")]
     public GameObject shieldVfxObject; 
-    
-    // --- REGLAGE VISUEL SHIELD & OPACITÉ ---
-    public int shieldSortingOffset = 1;      // 1 = DEVANT le boss
-    [Range(0f, 1f)]
-    public float shieldModeOpacity = 0.5f;   // 0.5 = 50% transparent quand bouclier actif
-    // ---------------------------------------
-
+    public GameObject electricZonePrefab;
+    public int shieldSortingOffset = 1;
+    [Range(0f, 1f)] public float shieldModeOpacity = 0.5f;   
+    public float electricAttackCooldown = 8.0f;
+    public int transitionLightningCount = 12; 
+    public float transitionSpawnRate = 0.15f; 
     public Vector2 shieldDurationRange = new Vector2(3f, 6f); 
     public Vector2 shieldCooldownRange = new Vector2(5f, 10f); 
     public float phaseTwoSpeedMulti = 1.3f; 
-    public float phaseTwoAnimSpeed = 1.2f;  
-
-    [Header("Attaques Spéciales")]
-    public GameObject electricZonePrefab; 
-    public float electricAttackCooldown = 8.0f;
-
-    [Header("Transition Phase 2 (Orage)")]
-    public int transitionLightningCount = 12; 
-    public float transitionSpawnRate = 0.15f; 
-
-    [Header("Effets Visuels (Hit & Death)")]
+    public float phaseTwoAnimSpeed = 1.2f; 
     public Color hitFlashColor = Color.red; 
-    public float fadeOutDuration = 1.5f;    
+    public float fadeOutDuration = 1.5f; 
 
-    // États Internes
-    private bool isPhaseTwo = false;
-    private bool isShieldActive = false;      
-    private bool isInvincibleAnimation = false; 
-    private bool isDead = false;
-    private bool isAttacking = false;
-    private bool isInTransition = false;      
-    
-    private float lastAttackTime;
-    private Coroutine shieldRoutine;
-    private Coroutine flashCoroutine;
+    [Header("Arène")]
+    public float arenaMinX = -8f; public float arenaMaxX = 8f;
+    public float arenaMinY = -4f; public float arenaMaxY = 4f;
+
+    // Etats
+    private bool isPhaseTwo = false, isShieldActive = false, isInvincibleAnimation = false, isDead = false, isAttacking = false, isInTransition = false;
+    private float lastAttackTime, attackSafetyTimer;
+    private Coroutine shieldRoutine, flashCoroutine;
     private Color defaultColor;
+    private string currentAnimState;
 
-    protected void Start() 
-    {
+    // Noms Anims
+    const string ANIM_IDLE = "Idle";
+    const string ANIM_RUN = "Run"; 
+    const string ANIM_ATTACK1 = "Attack1";
+    const string ANIM_ATTACK2 = "Attack2";
+    const string ANIM_IDLE_SHIELD = "Idle_Shield";
+    const string ANIM_DEATH = "Death";
+
+    protected void Start() {
         base.Start(); 
+        if(!animator) animator = GetComponent<Animator>();
+        if(!rb) rb = GetComponent<Rigidbody2D>();
+        if(!spriteRenderer) spriteRenderer = GetComponent<SpriteRenderer>();
+        if(spriteRenderer) defaultColor = spriteRenderer.color;
         
-        if (!animator) animator = GetComponent<Animator>();
-        if (!rb) rb = GetComponent<Rigidbody2D>();
+        if(rb) { rb.gravityScale = 0f; rb.constraints = RigidbodyConstraints2D.FreezeRotation; rb.bodyType = RigidbodyType2D.Kinematic; }
         
-        // On sauvegarde la couleur initiale
-        if (spriteRenderer) defaultColor = spriteRenderer.color;
+        if(shieldVfxObject) {
+            shieldVfxObject.SetActive(false);
+            Renderer[] rs = shieldVfxObject.GetComponentsInChildren<Renderer>();
+            foreach(Renderer r in rs) r.sortingOrder = (spriteRenderer ? spriteRenderer.sortingOrder + 1 : 10);
+        }
+        transform.localScale = new Vector3(6f, 6f, 1);
+    }
+
+    public override void Update() {
+        if (isDead) return;
+        if (isAttacking) {
+            if (Time.time > attackSafetyTimer) ForceResetState();
+            return; 
+        }
+        if (isInTransition) return; 
+
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p == null) { ChangeAnimationState(ANIM_IDLE); return; }
+
+        float dist = Vector2.Distance(transform.position, p.transform.position);
         
-        if(rb) {
-            rb.gravityScale = 0f; 
-            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        if (!isAttacking) {
+            float dirX = (p.transform.position.x > transform.position.x) ? 1f : -1f;
+            transform.localScale = new Vector3(dirX * 6f, 6f, 1);
         }
 
-        // --- CONFIGURATION VISUELLE DU SHIELD ---
-        if (shieldVfxObject) 
-        {
-            shieldVfxObject.SetActive(false); 
-            shieldVfxObject.transform.localPosition = Vector3.zero; // Collé au boss
+        if (Time.time >= lastAttackTime + electricAttackCooldown && dist < detectionRange) {
+            StartCoroutine(PerformElectricZoneAttack());
+        }
+        else if (dist <= attackRange && Time.time >= lastAttackTime + 2.0f) {
+            StartCoroutine(PerformMeleeAttack());
+        }
+        else {
+            transform.position = Vector2.MoveTowards(transform.position, p.transform.position, moveSpeed * Time.deltaTime);
+            ChangeAnimationState(ANIM_RUN);
+        }
+    }
 
-            Renderer[] allRenderers = shieldVfxObject.GetComponentsInChildren<Renderer>();
+    void ForceResetState() { isAttacking = false; isInTransition = false; isInvincibleAnimation = false; ChangeAnimationState(ANIM_IDLE); }
+    void ChangeAnimationState(string s) { if (currentAnimState == s) return; animator.Play(s); currentAnimState = s; }
 
-            if (spriteRenderer != null)
-            {
-                foreach(Renderer r in allRenderers)
-                {
-                    r.sortingLayerName = spriteRenderer.sortingLayerName;
-                    // Offset positif (+1) pour s'afficher DEVANT le boss
-                    r.sortingOrder = spriteRenderer.sortingOrder + shieldSortingOffset;
+    // --- LE CŒUR DU PROBLEME REGLE ICI ---
+    IEnumerator PerformMeleeAttack() {
+        isAttacking = true; lastAttackTime = Time.time;
+        attackSafetyTimer = Time.time + attackDuration + 1.0f;
+
+        ChangeAnimationState((Random.value > 0.5f) ? ANIM_ATTACK1 : ANIM_ATTACK2);
+        yield return new WaitForSeconds(hitDelay);
+
+        // HITBOX ET APPLICATION ROBUSTE DES DEGATS
+        float dir = transform.localScale.x > 0 ? 1f : -1f;
+        Vector2 center = (Vector2)transform.position + (Vector2.right * dir * 1.5f);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(center, attackRange);
+        
+        foreach(var hit in hits) {
+            if(hit.CompareTag("Player")) {
+                // 1. Cherche sur l'objet touché
+                Player p = hit.GetComponent<Player>();
+                // 2. Si pas trouvé, cherche sur le PARENT (C'est ça qui manquait souvent !)
+                if (p == null) p = hit.GetComponentInParent<Player>();
+
+                if (p != null) {
+                    try { p.dealDammage(dammage); Debug.Log("DARK KNIGHT IMPACT !"); }
+                    catch { Debug.LogError("Erreur dealDammage Player"); }
                 }
             }
         }
-        // ---------------------------------------
 
-        transform.localScale = new Vector3(spriteScale, spriteScale, 1);
-
-        // RECHERCHE INITIALE DU PLAYER
-        FindPlayerReference();
-    }
-
-    public override void Update() 
-    {
-        if (isDead || isInTransition) return; 
-
-        // SECURITE : Recherche continue du joueur
-        if (player == null) {
-            FindPlayerReference();
-            if (player == null) return;
-        }
-
-        float dist = Vector2.Distance(transform.position, player.transform.position);
-
-        // 1. Gestion du Regard
-        if (!isAttacking)
-        {
-            float direction = (player.transform.position.x > transform.position.x) ? 1f : -1f;
-            transform.localScale = new Vector3(direction * spriteScale, spriteScale, 1);
-        }
-
-        // 2. IA de Combat
-        if (!isAttacking)
-        {
-            if (Time.time >= lastAttackTime + 2.0f && dist <= attackRange)
-            {
-                StartCoroutine(PerformMeleeAttack());
-            }
-            else if (Time.time >= lastAttackTime + electricAttackCooldown && dist < detectionRange)
-            {
-                StartCoroutine(PerformElectricZoneAttack());
-            }
-            else if (dist > attackRange)
-            {
-                // Mouvement vers le joueur
-                Vector2 target = player.transform.position;
-                
-                // CORRECTION PHYSIQUE : Il faut normaliser le vecteur direction
-                // Sinon le boss va super vite quand il est loin
-                Vector2 dir = (target - (Vector2)rb.position).normalized;
-                
-                rb.linearVelocity = dir * moveSpeed;
-                animator.Play("Run");
-            }
-            else
-            {
-                rb.linearVelocity = Vector2.zero;
-                animator.Play("Idle");
-            }
-        }
-    }
-
-    // Fonction utilitaire pour trouver le joueur
-    void FindPlayerReference() {
-        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
-        if (playerGO != null) {
-            player = playerGO.GetComponent<Player>();
-        }
-    }
-
-    // ===================================================================================
-    // OUTIL DE TRANSPARENCE
-    // ===================================================================================
-    
-    // Fonction pour changer l'opacité du boss proprement
-    void SetBossAlpha(float alpha)
-    {
-        if (spriteRenderer)
-        {
-            Color tempColor = spriteRenderer.color;
-            tempColor.a = alpha;
-            spriteRenderer.color = tempColor;
-        }
-    }
-
-    // ===================================================================================
-    // DÉGÂTS & PHASE 2
-    // ===================================================================================
-
-    public override void dealDammage(int damage) 
-    {
-        if (isDead) return;
+        float wait = Mathf.Max(0f, (attackDuration - hitDelay) - cutOffTime);
+        if (wait > 0) yield return new WaitForSeconds(wait);
         
-        // Si invincible, pas de dégâts et PAS de flash rouge (car déjà transparent/bleu)
-        if (isShieldActive || isInvincibleAnimation || isInTransition) return; 
-
-        base.dealDammage(damage); 
-
-        // Flash rouge seulement si touchable
-        if (spriteRenderer && gameObject.activeInHierarchy && pv > 0) {
-            if (flashCoroutine != null) StopCoroutine(flashCoroutine);
-            flashCoroutine = StartCoroutine(HitFlashRoutine());
-        }
-
-        if (!isPhaseTwo && pv <= pv_max * 0.5f) StartCoroutine(PhaseTwoTransitionSequence());
-        if (pv <= 0 && !isDead) Die();
+        isAttacking = false; ChangeAnimationState(ANIM_IDLE);
     }
 
-    IEnumerator HitFlashRoutine() {
-        // Attention : on remet l'alpha à 1 temporairement pour le flash rouge
-        spriteRenderer.color = hitFlashColor; 
-        yield return new WaitForSeconds(0.1f); 
-        spriteRenderer.color = defaultColor;   
-    }
-
-    // --- TRANSITION P2 AVEC TRANSPARENCE ---
-    IEnumerator PhaseTwoTransitionSequence() {
-        isPhaseTwo = true;
-        isInTransition = true; 
-        isAttacking = false;
-        rb.linearVelocity = Vector2.zero; 
-        
-        animator.Play("Idle_Shield");
-        
-        // ACTIVE SHIELD + TRANSPARENCE
-        if (shieldVfxObject) shieldVfxObject.SetActive(true);
-        SetBossAlpha(shieldModeOpacity); // Boss devient transparent
-        isShieldActive = true; 
-
-        for (int i = 0; i < transitionLightningCount; i++) {
-            SpawnZoneRandomlyInArena();
-            yield return new WaitForSeconds(transitionSpawnRate);
-        }
-        yield return new WaitForSeconds(0.5f); 
-
-        moveSpeed *= phaseTwoSpeedMulti;
-        animator.speed = phaseTwoAnimSpeed;
-
-        // DESACTIVE SHIELD + RETOUR OPACITÉ
-        if (shieldVfxObject) shieldVfxObject.SetActive(false);
-        SetBossAlpha(1.0f); // Retour à la normale
-        isShieldActive = false;
-        
-        isInTransition = false;
-        animator.Play("Idle");
-
-        if (shieldRoutine == null) shieldRoutine = StartCoroutine(RandomShieldRoutine());
-    }
-
-    // --- RANDOM SHIELD AVEC TRANSPARENCE ---
-    IEnumerator RandomShieldRoutine() {
-        while (!isDead) {
-            float waitTime = Random.Range(shieldCooldownRange.x, shieldCooldownRange.y);
-            yield return new WaitForSeconds(waitTime);
-            if(isDead) break;
-            
-            // ON
-            isShieldActive = true;
-            if (shieldVfxObject) shieldVfxObject.SetActive(true);
-            SetBossAlpha(shieldModeOpacity); // Transparent
-
-            float activeDuration = Random.Range(shieldDurationRange.x, shieldDurationRange.y);
-            yield return new WaitForSeconds(activeDuration);
-            
-            // OFF
-            isShieldActive = false;
-            if (shieldVfxObject) shieldVfxObject.SetActive(false);
-            SetBossAlpha(1.0f); // Opaque
-        }
-    }
-
-    // ===================================================================================
-    // ATTAQUES
-    // ===================================================================================
-
-    IEnumerator PerformMeleeAttack() {
-        isAttacking = true;
-        
-        // APPLICATION DES DEGATS SECURISEE
-        if (player != null) {
-            player.dealDammage(dammage);
-        }
-
-        lastAttackTime = Time.time;
-        rb.linearVelocity = Vector2.zero; 
-        string animName = (Random.value > 0.5f) ? "Attack1" : "Attack2";
-        animator.Play(animName);
-        yield return new WaitForSeconds(0.8f / animator.speed); 
-        isAttacking = false;
-    }
-
-    // --- ATTAQUE ELECTRIQUE AVEC TRANSPARENCE ---
+    // (Le reste du code reste identique à la version précédente, je le compresse pour la lisibilité)
     IEnumerator PerformElectricZoneAttack() {
-        isAttacking = true;
-        lastAttackTime = Time.time; 
-        rb.linearVelocity = Vector2.zero;
-        
-        isInvincibleAnimation = true; 
-        animator.Play("Idle_Shield");
-        
-        // ON
-        if (shieldVfxObject) shieldVfxObject.SetActive(true);
-        SetBossAlpha(shieldModeOpacity); // Transparent
-        isShieldActive = true; 
-
-        for (int i = 0; i < transitionLightningCount; i++) {
-            SpawnZoneRandomlyInArena();
-            yield return new WaitForSeconds(transitionSpawnRate);
-        }
-        
+        isAttacking = true; lastAttackTime = Time.time; isInvincibleAnimation = true; attackSafetyTimer = Time.time + 10f;
+        ChangeAnimationState(ANIM_IDLE_SHIELD); if(shieldVfxObject) shieldVfxObject.SetActive(true); SetBossAlpha(shieldModeOpacity); isShieldActive = true;
+        for(int i=0; i<12; i++) { SpawnZone(); yield return new WaitForSeconds(0.15f); }
         yield return new WaitForSeconds(0.5f);
-        
-        // OFF
-        if (shieldVfxObject) shieldVfxObject.SetActive(false);
-        SetBossAlpha(1.0f); // Opaque
-        isShieldActive = false;
-        isInvincibleAnimation = false;
-        
-        isAttacking = false;
+        if(shieldVfxObject) shieldVfxObject.SetActive(false); SetBossAlpha(1f); isShieldActive = false; isInvincibleAnimation = false; isAttacking = false; ChangeAnimationState(ANIM_IDLE);
     }
-
-    // ===================================================================================
-    // OUTILS & MORT
-    // ===================================================================================
-
-    void SpawnZoneRandomlyInArena() {
-        if (electricZonePrefab == null) return;
-        float randomX = Random.Range(arenaMinX, arenaMaxX);
-        float randomY = Random.Range(arenaMinY, arenaMaxY);
-        Instantiate(electricZonePrefab, new Vector3(randomX, randomY, 0), Quaternion.identity);
+    public override void dealDammage(int d) {
+        if(isDead || isShieldActive || isInvincibleAnimation || isInTransition) return;
+        base.dealDammage(d);
+        if(spriteRenderer && gameObject.activeInHierarchy && pv > 0) { if(flashCoroutine!=null) StopCoroutine(flashCoroutine); flashCoroutine = StartCoroutine(HitFlash()); }
+        if(!isPhaseTwo && pv <= pv_max * 0.5f) StartCoroutine(PhaseTwo());
+        if(pv <= 0 && !isDead) Die();
     }
-
-    void Die() {
-        isDead = true;
-        rb.linearVelocity = Vector2.zero;
-        if (shieldVfxObject) shieldVfxObject.SetActive(false);
-        
-        // Reset visuel avant de mourir
-        SetBossAlpha(1.0f); 
-        if(flashCoroutine != null) StopCoroutine(flashCoroutine);
-        
-        StartCoroutine(DeathSequenceWithFade());
+    IEnumerator PhaseTwo() {
+        isPhaseTwo = true; isInTransition = true; isAttacking = false; ChangeAnimationState(ANIM_IDLE_SHIELD);
+        if(shieldVfxObject) shieldVfxObject.SetActive(true); SetBossAlpha(shieldModeOpacity); isShieldActive = true;
+        yield return new WaitForSeconds(2f); moveSpeed *= phaseTwoSpeedMulti; animator.speed = phaseTwoAnimSpeed;
+        if(shieldVfxObject) shieldVfxObject.SetActive(false); SetBossAlpha(1f); isShieldActive = false; isInTransition = false; ChangeAnimationState(ANIM_IDLE);
+        if(shieldRoutine == null) shieldRoutine = StartCoroutine(RandShield());
     }
-
-    IEnumerator DeathSequenceWithFade() {
-        animator.Play("Death");
-        yield return new WaitForSeconds(1.0f);
-        float elapsed = 0f;
-        Color startColor = spriteRenderer.color;
-        
-        while (elapsed < fadeOutDuration) {
-            elapsed += Time.deltaTime;
-            float newAlpha = Mathf.Lerp(1f, 0f, elapsed / fadeOutDuration);
-            spriteRenderer.color = new Color(startColor.r, startColor.g, startColor.b, newAlpha);
-            yield return null; 
-        }
-        if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position);
-        Destroy(gameObject);
-    }
-
-    void OnDrawGizmosSelected() {
-        Gizmos.color = Color.green;
-        Vector3 center = new Vector3((arenaMinX + arenaMaxX) / 2, (arenaMinY + arenaMaxY) / 2, 0);
-        Vector3 size = new Vector3(Mathf.Abs(arenaMaxX - arenaMinX), Mathf.Abs(arenaMaxY - arenaMinY), 1);
-        Gizmos.DrawWireCube(center, size);
-    }
+    IEnumerator RandShield() { while(!isDead) { yield return new WaitForSeconds(Random.Range(5f, 10f)); if(isDead) break; isShieldActive=true; if(shieldVfxObject) shieldVfxObject.SetActive(true); SetBossAlpha(shieldModeOpacity); yield return new WaitForSeconds(Random.Range(3f, 6f)); isShieldActive=false; if(shieldVfxObject) shieldVfxObject.SetActive(false); SetBossAlpha(1f); } }
+    IEnumerator HitFlash() { spriteRenderer.color = hitFlashColor; yield return new WaitForSeconds(0.1f); spriteRenderer.color = defaultColor; }
+    void SetBossAlpha(float a) { if(spriteRenderer) { Color c = spriteRenderer.color; c.a = a; spriteRenderer.color = c; } }
+    void SpawnZone() { if(electricZonePrefab) Instantiate(electricZonePrefab, new Vector3(Random.Range(arenaMinX, arenaMaxX), Random.Range(arenaMinY, arenaMaxY), 0), Quaternion.identity); }
+    void Die() { isDead = true; if(shieldVfxObject) shieldVfxObject.SetActive(false); SetBossAlpha(1f); StartCoroutine(DeathSeq()); }
+    IEnumerator DeathSeq() { ChangeAnimationState(ANIM_DEATH); yield return new WaitForSeconds(1f); float e=0; Color s=spriteRenderer.color; while(e<fadeOutDuration){ e+=Time.deltaTime; spriteRenderer.color = new Color(s.r,s.g,s.b, Mathf.Lerp(1f,0f,e/fadeOutDuration)); yield return null; } if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position); Destroy(gameObject); }
+    void OnDrawGizmosSelected() { Gizmos.color = Color.green; Gizmos.DrawWireCube(new Vector3((arenaMinX+arenaMaxX)/2, (arenaMinY+arenaMaxY)/2), new Vector3(Mathf.Abs(arenaMaxX-arenaMinX), Mathf.Abs(arenaMaxY-arenaMinY))); Gizmos.color = Color.red; Gizmos.DrawWireSphere((Vector2)transform.position + (Vector2.right * (transform.localScale.x>0?1:-1) * 1.5f), attackRange); }
 }

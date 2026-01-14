@@ -1,3 +1,10 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Clément Gelin
+ * -------------------------------------------------------------
+ */
+
+
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;

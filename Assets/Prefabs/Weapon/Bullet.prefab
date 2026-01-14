@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4878224487015370938}
   - component: {fileID: 8635453080393284981}
   - component: {fileID: 5701128149304886585}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,6 +180,13 @@ MonoBehaviour:
   direction: {x: 0, y: 0}
   parentCollider: {fileID: 0}
   damage: 0
+  effectOnHitPrefab: {fileID: 0}
+  effectStacks: 1
+  rebondsRestants: 0
+  bulletDistance: 0
+  useBulletDistance: 0
+  nextCible: {fileID: 0}
+  actualCible: {fileID: 0}
   c1: {fileID: 0}
   rb: {fileID: 0}
 --- !u!50 &5701128149304886585

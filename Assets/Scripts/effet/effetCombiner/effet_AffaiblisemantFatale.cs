@@ -22,10 +22,9 @@ public class effet_AffaiblisemantFatale : Ieffet
         if (!actives)
         {
             actives = true;
-            for (int i = 0; i <= typeof(Entity).GetProperties().Length; i++)
+            foreach (PropertyInfo property in typeof(Entity).GetProperties())
             {
                 // Apply the affaiblissement effect to all relevant properties
-                PropertyInfo property = typeof(Entity).GetProperties()[i];
                 if (property.CanRead && property.CanWrite)
                 {
                     object currentValue = property.GetValue(entityCible);
@@ -43,9 +42,8 @@ public class effet_AffaiblisemantFatale : Ieffet
     public override void OnEnd(GameObject target)
     {
         // restaurer les stats initiale
-        for (int i=0; i<=typeof(Entity).GetProperties().Length; i++)
+        foreach (PropertyInfo property in typeof(Entity).GetProperties())
         {
-            PropertyInfo property = typeof(Entity).GetProperties()[i];
             if (property.CanRead && property.CanWrite)
             {
                 object currentValue = property.GetValue(entityCible);

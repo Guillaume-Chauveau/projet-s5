@@ -1,3 +1,5 @@
+// Sobieszuk Adam - 2026
+
 using UnityEngine;
 
 public class GhoulSpell : MonoBehaviour

@@ -1,3 +1,5 @@
+//Sobieszuk Adam - 2026
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,7 +8,9 @@ public class BossController : Entity {
 
     [Header("Configuration VITALES")]
     public Animator animator; 
-    public Transform player;
+    
+    // Modification : On référence le script Player directement
+    [SerializeField] private Player player;
 
     [Header("Anti-Superposition")]
     public float separationRadius = 1.5f;
@@ -42,10 +46,10 @@ public class BossController : Entity {
     public GameObject bigZonePrefab;   
     public GameObject clonePrefab;     
     public GameObject healVFX;         
-    public GameObject minionPrefab;    
+    // MINION PREFAB SUPPRIMÉ ICI
 
     [Header("Paramètres Arène (Auto si 0)")]
-    public int minionCount = 4;        
+    // MINION COUNT SUPPRIMÉ ICI
     public Vector2 arenaMin;
     public Vector2 arenaMax;
 
@@ -69,8 +73,6 @@ public class BossController : Entity {
     protected void Start() {
         if (gameObject.CompareTag("Player")) {
             Debug.LogError("ATTENTION ! Script Boss sur le Joueur !");
-            Rigidbody2D r = GetComponent<Rigidbody2D>();
-            if (r) r.bodyType = RigidbodyType2D.Dynamic;
             this.enabled = false; 
             return;
         }
@@ -98,12 +100,16 @@ public class BossController : Entity {
         }
         if (spriteRenderer) spriteRenderer.color = defaultColor;
 
+        // Configuration automatique de l'arène si non définie
         if (arenaMin == Vector2.zero && arenaMax == Vector2.zero && !isClone)
         {
             float range = 12f; 
             arenaMin = (Vector2)transform.position - new Vector2(range, range);
             arenaMax = (Vector2)transform.position + new Vector2(range, range);
         }
+
+        // RECHERCHE INITIALE DU PLAYER
+        FindPlayerReference();
 
         if (isClone) {
             ResetCombatState();
@@ -117,6 +123,11 @@ public class BossController : Entity {
         if (isDead) return;
         if (isHidden) return;
 
+        // SECURITE : Recherche continue du joueur
+        if (player == null) {
+            FindPlayerReference();
+        }
+
         if (!isActionInProgress) {
             base.Update();
         }
@@ -125,11 +136,18 @@ public class BossController : Entity {
         HandleSeparation();
     }
 
+    // Fonction utilitaire pour trouver le joueur
+    void FindPlayerReference() {
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null) {
+            player = playerGO.GetComponent<Player>();
+        }
+    }
+
     // ===================================================================================
-    // OUTIL DE NETTOYAGE VFX (NOUVEAU)
+    // OUTIL DE NETTOYAGE VFX
     // ===================================================================================
     
-    // Cette fonction est appelée partout pour être sûr que le VFX ne reste jamais
     void ForceClearVFX() {
         if (activeHealVFX != null) {
             Destroy(activeHealVFX);
@@ -152,7 +170,7 @@ public class BossController : Entity {
         }
 
         if (!isClone && !isPhaseTwo && pv <= (pv_max * 0.5f)) {
-            ForceClearVFX(); // Nettoyage d'urgence avant transition
+            ForceClearVFX(); 
             StartCoroutine(EnterPhaseTwoSequence());
         }
 
@@ -218,7 +236,7 @@ public class BossController : Entity {
                 cloneAI.damageMultiplier = 0.2f; 
                 cloneAI.pv_max = Mathf.Max(1, this.pv_max / 10); 
                 cloneAI.pv = cloneAI.pv_max;
-                cloneAI.player = this.player; 
+                cloneAI.player = this.player; // Passage de la référence Player
                 cloneAI.arenaMin = this.arenaMin;
                 cloneAI.arenaMax = this.arenaMax;
                 cloneAI.obstacleLayer = this.obstacleLayer;
@@ -263,7 +281,7 @@ public class BossController : Entity {
             else tpChance = isPhaseTwo ? 0.35f : 0.25f; 
 
             if (Random.value < tpChance) {
-                ForceClearVFX(); // Sécurité avant TP
+                ForceClearVFX(); 
                 yield return TeleportSequence();
             }
             else 
@@ -280,9 +298,9 @@ public class BossController : Entity {
                     
                     case 1: 
                         // --- CAS DU SOIN ---
-                        ForceClearVFX(); // On nettoie d'anciens vfx potentiels
+                        ForceClearVFX(); 
                         yield return PlayAnimRoutine("Agis_Attack_2", currentAnimSpeed);
-                        ForceClearVFX(); // On détruit IMMÉDIATEMENT après l'anim
+                        ForceClearVFX(); 
                         break; 
                     
                     case 2: 
@@ -308,7 +326,6 @@ public class BossController : Entity {
         if(isDead || isHidden) return;
         
         if (healVFX) {
-            // SECURITE : Si un VFX existe déjà, on le vire avant d'en créer un autre
             ForceClearVFX(); 
 
             activeHealVFX = Instantiate(healVFX, transform.position, Quaternion.identity, transform);
@@ -354,13 +371,13 @@ public class BossController : Entity {
             if (zoneScript) {
                 float duration = 4.0f;
                 string effect = isPhaseTwo ? "RandomEffect" : "";
-                zoneScript.SetupTracking(player, duration, effect);
+                zoneScript.SetupTracking(player.transform, duration, effect);
                 zoneScript.SetDamage(Mathf.RoundToInt(45 * damageMultiplier));
             }
 
             Rigidbody2D projRb = proj.GetComponent<Rigidbody2D>();
             if (projRb && player != null) {
-                Vector2 dir = (player.position - transform.position).normalized;
+                Vector2 dir = (player.transform.position - transform.position).normalized;
                 float currentSpeed = isPhaseTwo ? projectileSpeedP2 : projectileSpeed;
                 projRb.linearVelocity = dir * currentSpeed;
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
@@ -392,7 +409,7 @@ public class BossController : Entity {
     }
 
     IEnumerator TeleportSequence() {
-        ForceClearVFX(); // Sécurité
+        ForceClearVFX(); 
 
         isTeleporting = true;
         isInvincible = true;
@@ -436,7 +453,7 @@ public class BossController : Entity {
     }
 
     Vector2 GetSmartSpawnPosition(bool focusOnPlayer) {
-        Vector2 centerPoint = (focusOnPlayer && player != null) ? (Vector2)player.position : (Vector2)transform.position;
+        Vector2 centerPoint = (focusOnPlayer && player != null) ? (Vector2)player.transform.position : (Vector2)transform.position;
         if (!focusOnPlayer) centerPoint = new Vector2((arenaMin.x + arenaMax.x)/2, (arenaMin.y + arenaMax.y)/2);
 
         int attempts = 10;
@@ -479,7 +496,7 @@ public class BossController : Entity {
         isDead = true;
         isInvincible = true;
         isActionInProgress = true;
-        ForceClearVFX(); // Nettoyage final
+        ForceClearVFX(); 
 
         if (col) col.enabled = false;
         if (rb) rb.simulated = false;
@@ -490,22 +507,17 @@ public class BossController : Entity {
             animator.speed = 1.0f; 
             animator.Play("Agis_Death");
 
-            // 1. Attente démarrage
             yield return new WaitForSeconds(0.1f);
 
-            // 2. Durée réelle
             AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
             float realDuration = info.length;
             if(realDuration < 0.1f) realDuration = 1.0f;
 
-            // 3. Attente fin
             yield return new WaitForSeconds(realDuration);
 
-            // 4. Gel sur dernière frame
             animator.speed = 0f; 
         }
 
-        // 5. Fade Out
         float fadeTime = 1.0f;
         float elapsed = 0f;
         float startAlpha = (spriteRenderer != null) ? spriteRenderer.color.a : 1f;
@@ -522,17 +534,6 @@ public class BossController : Entity {
         }
         
         Destroy(gameObject); 
-    }
-
-    float GetClipDuration(string clipName) {
-        if(!animator) return 2f;
-        AnimationClip[] clips = animator.runtimeAnimatorController.animationClips;
-        foreach(AnimationClip clip in clips) {
-            if(clip.name.Contains(clipName) || clip.name == clipName) {
-                return clip.length;
-            }
-        }
-        return 2f; 
     }
 
     void HandleSeparation() {

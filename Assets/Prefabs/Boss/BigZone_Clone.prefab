@@ -166,6 +166,5 @@ MonoBehaviour:
   warningDuration: 1.5
   activeDuration: 0.5
   damage: 30
-  warningSprite: {fileID: 0}
-  damageSprite: {fileID: 0}
-  damageCollider: {fileID: 0}
+  damageSprite: {fileID: 2719037469274377496}
+  damageCollider: {fileID: 3526348800774053986}

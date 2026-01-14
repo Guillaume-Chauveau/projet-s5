@@ -132,8 +132,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -59068387446107051, guid: a36e2f7f9a1545c49a24c42eccd26a89, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -173,6 +173,6 @@ MonoBehaviour:
   useBulletDistance: 0
   bulletDistance: 0
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 5011510476475469462, guid: 152642f6aa5374d4699d239cf5083a5a, type: 3}
+  bulletPrefab: {fileID: 5011510476475469462, guid: 808639f70da146f46af5bc5a785f6c7e, type: 3}
   defaultAngleAjustment: 180
   bulletDefaultAngleAjustment: 180

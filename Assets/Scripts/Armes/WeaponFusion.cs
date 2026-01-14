@@ -40,41 +40,6 @@ public class WeaponFusion : MonoBehaviour
         LoadCombinationData();
     }
 
-    public void OpenWeaponDetails(GameObject wea, int index, GameObject Weapon1DPrefab, Transform Weapon1DParent, GameObject Weapon2DPrefab, Transform Weapon2DParent)
-    {
-        DialogueManager manag = DialogueManager.instance;;
-        manag.OpenWeapon1Details();
-
-        if (weapon1 != null)
-        {
-            manag.OpenWeapon1Details();
-            Destroy(Weapon1DParent.GetChild(0).gameObject);
-
-            GameObject details = Instantiate(Weapon1DPrefab, Weapon1DParent);
-            WeaponFusion buttonScript = details.GetComponent<WeaponFusion>();
-            /*
-            buttonScript.weaponName.text = wea.name;
-            buttonScript.weaponSprite.sprite = wea.image;
-
-            */
-            buttonScript.weapon1 = wea;
-
-        }
-        else if  (weapon2 != null)
-        {
-            manag.OpenWeapon2Details();
-            Destroy(Weapon2DParent.GetChild(0).gameObject);
-
-            GameObject details = Instantiate(Weapon2DPrefab, Weapon2DParent);
-            WeaponFusion buttonScript = details.GetComponent<WeaponFusion>();
-            /*
-            buttonScript.weaponName.text = wea.name;
-            buttonScript.weaponSprite.sprite = wea.image;
-
-            */
-            buttonScript.weapon1 = wea;
-        }
-    }
 
     private void LoadCombinationData()
     {
@@ -141,6 +106,10 @@ public class WeaponFusion : MonoBehaviour
             "Prefabs/Weapon/" + result,
             "Prefabs/Weapon/WeaponFusionne/" + result,
             "Weapon/WeaponFusionne/" + result,
+            "Weapon/WeaponFusionneMelee/MonoType/" + result,
+            "Weapon/WeaponFusionneMelee/DoubleType/" + result,
+            "Weapon/WeaponFusionneMelee/TripleType/" + result,
+            "Weapon/WeaponFusionneMelee/QuadraType/" + result,
             "Weapon/" + result,
             result
         };

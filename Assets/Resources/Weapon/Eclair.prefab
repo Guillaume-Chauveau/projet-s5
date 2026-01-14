@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4758367018574335026}
   - component: {fileID: 3034074066156165954}
   - component: {fileID: 4438804987953146179}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: Eclair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -212,7 +212,7 @@ MonoBehaviour:
   direction: {x: 0, y: 0}
   parentCollider: {fileID: 0}
   damage: 1
-  effectOnHitPrefab: {fileID: 5382207030721749186, guid: 806054fb6e36b3e4b9c135f2fd836bad, type: 3}
+  effectOnHitPrefab: {fileID: 0}
   effectStacks: 1
   rebondsRestants: 3
   bulletDistance: 0

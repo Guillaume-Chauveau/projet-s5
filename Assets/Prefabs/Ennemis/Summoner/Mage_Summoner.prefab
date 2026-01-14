@@ -229,8 +229,7 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 11400000, guid: 88acc70326e073748a667d4e3c13ba57, type: 2}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
@@ -244,9 +243,8 @@ MonoBehaviour:
   delaiAttaque: 0
   distanceDetection: 0
   nom: 
+  sonDeMort: {fileID: 8300000, guid: 4364cdbaa14f4d247a0c621a75eed26d, type: 3}
   bulletPrefab: {fileID: 0}
-  enemyStatsDefinition: {fileID: 0}
-  applyEnemyStatsOnStart: 0
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}

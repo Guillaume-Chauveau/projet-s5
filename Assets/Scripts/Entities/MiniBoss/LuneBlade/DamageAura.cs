@@ -1,3 +1,5 @@
+// Sobieszuk Adam - 2026
+
 using UnityEngine;
 
 public class DamageAura : MonoBehaviour
@@ -18,36 +20,38 @@ public class DamageAura : MonoBehaviour
         {
             if (Time.time >= nextDamageTime)
             {
-                // 1. GESTION DES DÉGÂTS (Via Entity)
-                Entity playerEntity = collision.GetComponent<Entity>();
-                if (playerEntity != null)
+                // 1. GESTION DES DÉGÂTS (Via le script Player spécifique)
+                Player targetPlayer = collision.GetComponent<Player>();
+
+                if (targetPlayer != null)
                 {
-                    playerEntity.dealDammage(damageAmount);
+                    // Application des dégâts
+                    targetPlayer.dealDammage(damageAmount);
+
+                    // 2. GESTION DU RECUL (SENS DU BOSS)
+                    // On récupère le Rigidbody du joueur trouvé
+                    Rigidbody2D playerRb = targetPlayer.GetComponent<Rigidbody2D>();
+                    
+                    if (playerRb != null)
+                    {
+                        // A. On trouve le sens du boss via le Scale global de l'Aura (qui hérite du boss)
+                        // Si Scale X positif = Regarde Droite. Si Négatif = Regarde Gauche.
+                        float direction = Mathf.Sign(transform.lossyScale.x);
+
+                        // B. On crée le vecteur de force
+                        Vector2 knockbackVector = new Vector2(direction * knockbackForceX, knockbackForceY);
+
+                        // C. On applique la force
+                        // Reset de la vélocité pour un impact net (Unity 6 / 2023.3+)
+                        playerRb.linearVelocity = Vector2.zero; 
+                        playerRb.AddForce(knockbackVector, ForceMode2D.Impulse);
+
+                        Debug.Log($"AURA : Dégâts appliqués + Recul vers {(direction > 0 ? "Droite" : "Gauche")}");
+                    }
+
+                    // Reset du timer seulement si on a touché un joueur valide
+                    nextDamageTime = Time.time + damageRate;
                 }
-
-                // 2. GESTION DU RECUL (SENS DU BOSS)
-                Rigidbody2D playerRb = collision.GetComponent<Rigidbody2D>();
-                if (playerRb != null)
-                {
-                    // A. On trouve le sens du boss
-                    // lossyScale.x nous donne l'échelle globale. 
-                    // Si le boss est flippé (-6), ça vaudra négatif. S'il est normal (6), positif.
-                    // Mathf.Sign renvoie 1 si positif, -1 si négatif.
-                    float direction = Mathf.Sign(transform.lossyScale.x);
-
-                    // B. On crée le vecteur de force
-                    // On pousse en X selon la direction, et un peu en Y pour que ça "tape" vraiment
-                    Vector2 knockbackVector = new Vector2(direction * knockbackForceX, knockbackForceY);
-
-                    // C. On applique la force (Impulse = coup sec)
-                    // Optionnel : On reset la vélocité avant pour que le recul soit constant même si le joueur court contre le boss
-                    playerRb.linearVelocity = Vector2.zero; 
-                    playerRb.AddForce(knockbackVector, ForceMode2D.Impulse);
-
-                    Debug.Log($"AURA : Pousse le joueur vers {(direction > 0 ? "Droite" : "Gauche")}");
-                }
-
-                nextDamageTime = Time.time + damageRate;
             }
         }
     }

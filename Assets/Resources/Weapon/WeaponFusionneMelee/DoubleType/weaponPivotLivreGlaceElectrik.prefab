@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 8164239558341428848}
   - component: {fileID: 4109671044369933572}
   - component: {fileID: 8003405318308512943}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: SnowElectrikBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,8 +84,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 2382545457157095917, guid: 520567f3d6da2cc43a570b3f050bafa0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5027,13 +5027,13 @@ GameObject:
   m_Component:
   - component: {fileID: 8342014193453766970}
   - component: {fileID: 2358872628703318636}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLivreGlaceElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8342014193453766970
 Transform:
   m_ObjectHideFlags: 0
@@ -5059,19 +5059,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 3491150003958346975}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 1
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

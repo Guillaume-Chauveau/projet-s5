@@ -26,4 +26,8 @@ MonoBehaviour:
   - WeaponSO: {fileID: 11400000, guid: 3285b2b6e46707f48a129f3b0c87846d, type: 2}
     coef: 1
   - WeaponSO: {fileID: 11400000, guid: 5a3e44b5721349549af6a8507f6343c3, type: 2}
-    coef: 100
+    coef: 1
+  - WeaponSO: {fileID: 11400000, guid: 5633e6c3a3637014b82eb3e21dfe7b2d, type: 2}
+    coef: 2
+  - WeaponSO: {fileID: 11400000, guid: b2736839fbeb8bb4aa58bc807cb9828b, type: 2}
+    coef: 1

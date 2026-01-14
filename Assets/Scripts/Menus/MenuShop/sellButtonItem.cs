@@ -33,6 +33,7 @@ public class sellButtonItem : MonoBehaviour
             inventory.money -= item.prix ;
             inventory.UpdateTextMoney();
             shop.nbItermsForThisLevel[indexNbItem] -= 1;
+            shop.PlayPurchaseSound(); // Jouer le son d'achat
             shop.itemSold(items);
         }
         else { shop.notEnoughMoney(); }

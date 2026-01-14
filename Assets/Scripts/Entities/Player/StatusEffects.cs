@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Clément Gelin
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 public enum StatusEffectType { None, Burn, Poison, Freeze, Paralysis }

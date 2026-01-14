@@ -142,8 +142,14 @@ MonoBehaviour:
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   bulletSpeed: 5
+  effectOnHitPrefab: {fileID: 0}
+  effectStacks: 1
+  nbRebonds: 0
+  useBulletDistance: 0
+  bulletDistance: 0
   mainCamera: {fileID: 0}
-  bulletPrefab: {fileID: 3608199963089578659, guid: fd72ba6ecda47884b9d6dd8e54669e61, type: 3}
+  bulletPrefab: {fileID: 3608199963089578659, guid: 3b008c50163df7f47a4f0c7227d0b71e, type: 3}
   defaultAngleAjustment: 0
   bulletDefaultAngleAjustment: 0

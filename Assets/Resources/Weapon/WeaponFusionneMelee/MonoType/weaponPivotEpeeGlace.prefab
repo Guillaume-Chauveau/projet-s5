@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3091580216620017078}
   - component: {fileID: 1931937717980326996}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,20 +42,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 7424294095646996531}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 3
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
 --- !u!1 &8173363089076103842
@@ -72,7 +74,7 @@ GameObject:
   - component: {fileID: 209231548550039505}
   - component: {fileID: 53301174076662875}
   - component: {fileID: 1340831681905513730}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,8 +140,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -6797077682036054022, guid: 336e640d25f1c7c429285adce2e96f1f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

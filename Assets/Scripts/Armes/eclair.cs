@@ -45,22 +45,19 @@ public class Eclair : Bullet
         if (collision.gameObject.CompareTag("Enemy"))
         {
 
-            Ennemi Ennemi = collision.gameObject.GetComponent<Ennemi>();
+            Entity Ennemi = collision.gameObject.GetComponent<Entity>();
             if (Ennemi != null)
             {
-                Debug.Log("Collision avec un ennemi !");
                 actualCible = collision.gameObject;
                 Ennemi.dealDammage(damage); // applique les degats
-                // applique un effet (ex: brulure) si configur�
+                // applique un effet 
                 var manager = collision.gameObject.GetComponent<effetManager>();
                 if (manager != null && effectOnHitPrefab != null)
                 {
                     manager.AddEffect(effectOnHitPrefab, effectStacks);
-                    Debug.Log(collision.gameObject.name + " re�oit l'effet '" + effectOnHitPrefab.nom + "' x" + effectStacks + " (projectile)");
                 }
                 if(rebondsRestants > 0)
                 {
-                    Debug.Log("Rebond vers une nouvelle cible ! il y a " + rebondsRestants + " rebonds");
                     rebond();
                 }
                 else
@@ -72,7 +69,6 @@ public class Eclair : Bullet
         }
         else if (collision.GetComponent<TilemapCollider2D>() != null)
         {
-            Debug.Log("Collision avec un obstacle !");
             Destroy(gameObject); // D?truit le projectile sans appliquer de d?g?ts
         }
     }

@@ -40,54 +40,32 @@ public class LightningBolt : MonoBehaviour
 
         // Cette liste sert à se souvenir des entités déjà touchées PAR CET ÉCLAIR PRÉCIS
         // (Utile si un ennemi a 2 colliders, ex: corps + tête, pour ne pas prendre 2x les dégâts)
-        HashSet<Ennemi> damagedEntities = new HashSet<Ennemi>();
-        HashSet<Player> damagedPlayers = new HashSet<Player>();
+        HashSet<Entity> damagedEntitiesGeneral = new HashSet<Entity>();
 
         foreach (Collider2D hit in hits)
         {
+            
+
             // On essaie de récupérer le script Entity sur l'objet touché
-            Ennemi ennemi = hit.gameObject.GetComponent<Ennemi>();
-
+            Entity entity = hit.gameObject.GetComponent<Entity>();
             // SI c'est une entité ET qu'on ne l'a pas encore blessée dans cette boucle
-            if (ennemi != null && !damagedEntities.Contains(ennemi))
+            if (entity != null && !damagedEntitiesGeneral.Contains(entity))
             {
                 // On applique les dégâts
-                ennemi.dealDammage(damage);
-
-                if (effectOnHitPrefab != null)
-                {
-                    var manager = ennemi.gameObject.GetComponent<effetManager>();
-                    if (manager != null)
-                    {
-                        manager.AddEffect(effectOnHitPrefab, effectStacks);
-                        Debug.Log($"[BULLET] {ennemi.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
-                    }
-                }
-                
-                // On l'ajoute à la liste "Déjà touché"
-                damagedEntities.Add(ennemi);
-            }
-
-            // On essaie de récupérer le script Player sur l'objet touché
-            Player player = hit.gameObject.GetComponent<Player>();
-            // SI c'est le joueur ET qu'on ne l'a pas encore blessé dans cette boucle
-            if (player != null && !damagedPlayers.Contains(player))
-            {
-                // On applique les dégâts
-                player.dealDammage(damage);
+                entity.dealDammage(damage);
                 
                 if (effectOnHitPrefab != null)
                 {
-                    var manager = player.gameObject.GetComponent<effetManager>();
+                    var manager = entity.gameObject.GetComponent<effetManager>();
                     if (manager != null)
                     {
                         manager.AddEffect(effectOnHitPrefab, effectStacks);
-                        Debug.Log($"[BULLET] {player.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
+                        Debug.Log($"[BULLET] {entity.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
                     }
                 }
 
                 // On l'ajoute à la liste "Déjà touché"
-                damagedPlayers.Add(player);
+                damagedEntitiesGeneral.Add(entity);
             }
         }
     }

@@ -50,6 +50,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7543a0ad92f1d534a88b720468f056de, type: 2}
   - {fileID: 11400000, guid: d36daf4f2a2427747ab837b66cd31db2, type: 2}
   - {fileID: 11400000, guid: 576e94c1291038249a83428952bfbac3, type: 2}
+  - {fileID: 11400000, guid: 340b87be30da8be4b912ad926a0e6ee6, type: 2}
+  - {fileID: 11400000, guid: c851153d05156274e832740a60243f6f, type: 2}
   mapWidth: 100
   mapHeight: 100
   numPhase: 0

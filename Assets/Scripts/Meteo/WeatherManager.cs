@@ -90,7 +90,6 @@ public class WeatherManager : MonoBehaviour
     {
         currentWeather = newWeather;
         timer = Random.Range(minDuration, maxDuration);
-        Debug.Log($"Nouvelle Météo : {newWeather} (Durée : {timer:F1}s)");
 
         // 1. GESTION ORAGE
         if (stormController != null)
@@ -106,7 +105,6 @@ public class WeatherManager : MonoBehaviour
             // Il pleut si c'est 'Rain' OU 'Storm'
             bool isRaining = (newWeather == WeatherType.Rain || newWeather == WeatherType.Storm);
             rainController.SetRainActive(isRaining);
-            Debug.Log($"Pluie Active : {isRaining}");
         }
     }
 }

@@ -279,9 +279,9 @@ public class DialogueManager : MonoBehaviour
             DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
             if (dialogueManager.weaponsToFuse.Count != 2)
             {
-                animatorPopUP.SetBool("isOpen", true);
-                sentenceFusionError.text = "Vous devez sélectionner deux armes avant de fusionner.";
-                Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
+                //animatorPopUP.SetBool("isOpen", true);
+                //sentenceFusionError.text = "Vous devez sélectionner deux armes avant de fusionner.";
+                //Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
                 return;
             }
 
@@ -289,9 +289,9 @@ public class DialogueManager : MonoBehaviour
             WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
             if (weaponFusion == null)
             {
-                animatorPopUP.SetBool("isOpen", true);
-                sentenceFusionError.text = "Cette fusion n'existe pas";
-                Debug.LogError("WeaponFusion non trouvé dans la scène");
+                //animatorPopUP.SetBool("isOpen", true);
+                //sentenceFusionError.text = "Cette fusion n'existe pas";
+                //Debug.LogError("WeaponFusion non trouvé dans la scène");
                 return;
             }
 
@@ -305,10 +305,15 @@ public class DialogueManager : MonoBehaviour
             bool fusionResult = weaponFusion.Merge(weaponName1, weaponName2);
             if (fusionResult)
             {
-                // Détruits les deux armes
-                Destroy(dialogueManager.weaponsToFuse[0]);
-                Destroy(dialogueManager.weaponsToFuse[1]);
+                // Détruits les deux armes immédiatement pour éviter qu'elles restent affichées
+                DestroyImmediate(dialogueManager.weaponsToFuse[0]);
+                DestroyImmediate(dialogueManager.weaponsToFuse[1]);
+                
+                // Vide la liste des armes sélectionnées
+                dialogueManager.weaponsToFuse.Clear();
             }
+            
+            // Met à jour l'affichage des armes disponibles
             UpdateWeaponToFuse();
     }
 
@@ -348,6 +353,10 @@ public class DialogueManager : MonoBehaviour
         else if (isABS){
             animatorInventoryButton.SetBool("isHere", false);
             animatorForgue.SetBool("isOpen", true);
+            
+            // Vide la liste des armes sélectionnées pour éviter les problèmes
+            weaponsToFuse.Clear();
+            
             UpdateWeaponToFuse();
         }
         else {

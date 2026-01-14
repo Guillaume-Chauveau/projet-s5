@@ -14,7 +14,7 @@ GameObject:
   m_Layer: 14
   m_Name: VaguePoisonShooter
   m_TagString: Untagged
-  m_Icon: {fileID: 4422084297763085224, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.622, y: -1.653, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7762084272103233052}
@@ -58,8 +58,8 @@ MonoBehaviour:
   effectOnHitPrefab: {fileID: -8284246200559094495, guid: f2663fff10379f141aba1a0f6b44ab07, type: 3}
   effectStacks: 1
   nbRebonds: 0
-  useBulletDistance: 0
-  bulletDistance: 0
+  useBulletDistance: 1
+  bulletDistance: 5
   mainCamera: {fileID: 0}
   bulletPrefab: {fileID: 3310262250305447598, guid: 9eec69f30da0aee4697a859a89013e06, type: 3}
   defaultAngleAjustment: 0
@@ -108,8 +108,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 436d9a3fac2874449be25f43fa61af13, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

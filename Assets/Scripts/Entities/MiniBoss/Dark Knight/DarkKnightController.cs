@@ -291,7 +291,7 @@ public class DarkKnightController : Entity
 
     public override void death()
     {
-        DeathSequenceWithFade();
+        Die();
     }
 
     // --- ATTAQUE ELECTRIQUE AVEC TRANSPARENCE ---

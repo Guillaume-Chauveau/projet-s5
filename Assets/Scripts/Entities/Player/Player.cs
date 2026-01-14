@@ -142,10 +142,13 @@ public class Player : Entity
     public override void dealDammage(int dammage)
     {
         if (!invincibility){
-            base.dealDammage(dammage);
-            if (GetComponent<PlayerHealth>() != null)
-            {
-                GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+            int rand = UnityEngine.Random.Range(0, 100);
+            if (Mathf.Min(luck, 50) <= rand){
+                base.dealDammage(dammage);
+                if (GetComponent<PlayerHealth>() != null)
+                {
+                    GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+                }
             }
         }
         Debug.Log("shake");

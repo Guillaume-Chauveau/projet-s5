@@ -7,6 +7,6 @@ public class mainStory : MonoBehaviour
 {
     public void OnEnable()
     {
-        SceneManager.LoadScene("testMap", LoadSceneMode.Single);
+        SceneManager.LoadScene("WeaponSelect", LoadSceneMode.Single);
     }
 }

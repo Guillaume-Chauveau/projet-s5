@@ -126,7 +126,7 @@ public class LevelManager : MonoBehaviour
 
             default:
                 // Instructions si aucune valeur ne correspond
-                GoToNextWave()
+                GoToNextWave();
                 break;
         }
     }

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2937289186285271771}
   - component: {fileID: 4661226507512876785}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeOrGeant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,17 +42,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 1418799731855829851}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1894951ff756794c98bb0bddf493b43, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
+  damage: 1000
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
+  attackRange: 0
+  EnnemiLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  nextTimeAttack: 0
+  equippedWeaponAnimator: {fileID: 0}
+  camera: {fileID: 0}
 --- !u!1 &5171914114069387709
 GameObject:
   m_ObjectHideFlags: 0
@@ -67,7 +74,7 @@ GameObject:
   - component: {fileID: 6365276745032030860}
   - component: {fileID: 2709153056933867405}
   - component: {fileID: 7494406683803990173}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: GiantGoldenSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}

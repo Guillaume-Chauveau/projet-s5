@@ -36,8 +36,17 @@ public class SnowBook : WeaponEffect
         foreach(Collider2D hit in enemyHit)
         {
             Ennemi ennemie = hit.GetComponent<Ennemi>();
-            if(ennemie != null)
+            if(ennemie)
                 ennemie.dealDammage(damageValue);
+            // Vérif Boid
+            else if (hit.TryGetComponent(out Boid lesBoids))
+            {
+                lesBoids.dealDammage(damageValue); 
+            }
+            else if (hit.TryGetComponent(out BoidManager leSpawner))
+            {
+                leSpawner.dealDammage(damageValue); 
+            }
         }
     }
 

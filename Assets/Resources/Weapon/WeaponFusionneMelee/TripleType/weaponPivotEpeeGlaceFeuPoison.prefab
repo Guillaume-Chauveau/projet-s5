@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3385941815615633954}
   - component: {fileID: 1847863303095258264}
   - component: {fileID: 8791553258926494291}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceFirePoisonSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 487187205190207996}
   - component: {fileID: 2742488994723116350}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeGlaceFeuPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,11 +236,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5404204762598315708}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
+  damage: 300
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
@@ -251,5 +251,6 @@ MonoBehaviour:
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

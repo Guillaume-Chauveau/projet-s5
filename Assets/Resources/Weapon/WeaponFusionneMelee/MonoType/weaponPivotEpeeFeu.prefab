@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8184062606429468170}
   - component: {fileID: 7383853345372355477}
   - component: {fileID: 6920946928027379682}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -343,7 +343,7 @@ GameObject:
   m_Component:
   - component: {fileID: 753489636617184248}
   - component: {fileID: 2822530837599509032}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -375,11 +375,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7294358479882224750}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
+  damage: 7
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
@@ -390,5 +390,6 @@ MonoBehaviour:
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

@@ -62,4 +62,11 @@ public class AnimationEventRelay : MonoBehaviour
     {
         meleeWeaponScript.OnTriggerEnter2D(collision);
     }
+
+    // public void RelayCooldown()
+    // {
+    //     meleeWeaponScript.Cooldown();
+    // }
+
+    
 }

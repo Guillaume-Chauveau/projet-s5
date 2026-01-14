@@ -15,9 +15,9 @@ GameObject:
   - component: {fileID: 8347722217883075193}
   - component: {fileID: 5883225307194022321}
   - component: {fileID: 3677208430884016327}
-  - component: {fileID: 3848237472494077531}
   - component: {fileID: 6065345517553115702}
-  m_Layer: 0
+  - component: {fileID: 9193219685430328443}
+  m_Layer: 14
   m_Name: SnowBook
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4917,7 +4917,7 @@ MonoBehaviour:
   damageRadius: 3
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4096
 --- !u!114 &5883225307194022321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4952,7 +4952,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!58 &3848237472494077531
+--- !u!114 &6065345517553115702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078416680403304365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
+  effectPrefab: {fileID: 8249565887705516415, guid: e0d578636a518b54c8fc413da3de4f99, type: 3}
+  stacks: 1
+--- !u!58 &9193219685430328443
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4982,26 +4996,12 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 1.5
---- !u!114 &6065345517553115702
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1078416680403304365}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 8249565887705516415, guid: e0d578636a518b54c8fc413da3de4f99, type: 3}
-  stacks: 1
+  m_Radius: 0.0001
 --- !u!1 &6718069857162759135
 GameObject:
   m_ObjectHideFlags: 0
@@ -5012,7 +5012,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5198681361542170979}
   - component: {fileID: 689196524610542216}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: WeaponPivotLivreGlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5044,12 +5044,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6718069857162759135}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
-  range: 1
+  damage: 1
+  cooldown: 5
+  range: 0
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
@@ -5059,5 +5059,6 @@ MonoBehaviour:
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

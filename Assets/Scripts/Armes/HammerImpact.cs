@@ -26,7 +26,18 @@ public class HammerImpact : WeaponEffect
         {
             Ennemi ennemie = hit.GetComponent<Ennemi>();
             if(ennemie)
+            {
                 ennemie.dealDammage(damageValue);
+            }
+            // Vérif Boid
+            else if (hit.TryGetComponent(out Boid lesBoids))
+            {
+                lesBoids.dealDammage(damageValue); 
+            }
+            else if (hit.TryGetComponent(out BoidManager leSpawner))
+            {
+                leSpawner.dealDammage(damageValue); 
+            }
         }
     }
 

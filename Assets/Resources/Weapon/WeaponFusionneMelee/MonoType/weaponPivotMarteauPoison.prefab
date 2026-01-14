@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5821074094259267843}
   - component: {fileID: 4600837428273786700}
   - component: {fileID: 5848033028552121689}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: PoisonHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6318197826430113473}
   - component: {fileID: 3661460998782411545}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauPoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -254,14 +254,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 7849480394364000490}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1894951ff756794c98bb0bddf493b43, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
+  attackRange: 0
+  EnnemiLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  nextTimeAttack: 0
+  equippedWeaponAnimator: {fileID: 0}
+  camera: {fileID: 0}

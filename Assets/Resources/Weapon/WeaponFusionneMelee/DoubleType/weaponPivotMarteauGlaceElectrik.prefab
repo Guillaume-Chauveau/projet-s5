@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5648695286903204790}
   - component: {fileID: 7419988086508809516}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauGlaceElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,17 +42,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 712545336378775609}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1894951ff756794c98bb0bddf493b43, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
+  damage: 100
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
+  attackRange: 0
+  EnnemiLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  nextTimeAttack: 0
+  equippedWeaponAnimator: {fileID: 0}
+  camera: {fileID: 0}
 --- !u!1 &8855293712206070279
 GameObject:
   m_ObjectHideFlags: 0
@@ -68,7 +75,7 @@ GameObject:
   - component: {fileID: 1151042006814996470}
   - component: {fileID: 336447885875062994}
   - component: {fileID: 1597464654925413783}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IceElectrikHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

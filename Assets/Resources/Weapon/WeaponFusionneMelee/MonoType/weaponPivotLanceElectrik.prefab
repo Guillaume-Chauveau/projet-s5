@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1760320160012267082}
   - component: {fileID: 1314171862723983219}
   - component: {fileID: 6642229968336968199}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ElectrikSpear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1016210436518918567}
   - component: {fileID: 1038237716302961016}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotLanceElectrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,11 +236,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3821256695770291985}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
+  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 0
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
@@ -251,5 +251,6 @@ MonoBehaviour:
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

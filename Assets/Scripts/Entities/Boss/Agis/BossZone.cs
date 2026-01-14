@@ -1,15 +1,14 @@
-// Sobieszuk Adam - 2026
-
 using System.Collections;
 using UnityEngine;
 
 public class BossZone : MonoBehaviour {
     [Header("Paramètres de Zone")]
-    public float warningDuration = 1.5f; // Temps avant dégâts (attente invisible)
+    public float warningDuration = 1.5f; // Temps avant dégâts
     public float activeDuration = 0.5f;  // Temps où la zone fait mal
     public int damage = 10;
     
     [Header("Visuels")]
+    public GameObject warningSprite; // Le cercle d'avertissement (transparent)
     public GameObject damageSprite;  // Le sprite final (explosion/feu)
     public Collider2D damageCollider;
 
@@ -17,10 +16,11 @@ public class BossZone : MonoBehaviour {
     private bool followsPlayer = false;
     private Transform target;
     private float trackingDuration = 3f;
-    private string statusEffect = ""; 
+    private string statusEffect = ""; // "Poison", "Gel", etc.
 
     void Start() {
-        // Initialisation : On cache les dégâts au départ
+        // Initialisation : On montre l'avertissement, on cache les dégâts
+        if(warningSprite) warningSprite.SetActive(true);
         if(damageSprite) damageSprite.SetActive(false);
         if(damageCollider) damageCollider.enabled = false;
 
@@ -38,7 +38,7 @@ public class BossZone : MonoBehaviour {
     public void SetupTracking(Transform player, float duration, string effect = "") {
         followsPlayer = true;
         target = player;
-        trackingDuration = duration; 
+        trackingDuration = duration; // Remplace le warningDuration standard
         statusEffect = effect;
     }
    
@@ -47,14 +47,15 @@ public class BossZone : MonoBehaviour {
     }
 
     IEnumerator ZoneRoutine() {
-        // 1. Phase d'Attente (Invisible ou Tracking)
+        // 1. Phase d'Avertissement / Tracking
         float duration = followsPlayer ? trackingDuration : warningDuration;
         yield return new WaitForSeconds(duration);
 
         // On arrête de suivre le joueur juste avant d'exploser
         followsPlayer = false;
 
-        // 2. Phase de Dégâts (Apparition du sprite et activation hitbox)
+        // 2. Phase de Dégâts
+        if(warningSprite) warningSprite.SetActive(false);
         if(damageSprite) damageSprite.SetActive(true);
         if(damageCollider) damageCollider.enabled = true;
 
@@ -65,19 +66,23 @@ public class BossZone : MonoBehaviour {
     }
 
     void OnTriggerEnter2D(Collider2D other) {
+        // On vérifie si l'objet touché est bien le Joueur
         if (other.CompareTag("Player")) {
             
-            // On récupère le script Player spécifique
-            Player targetPlayer = other.GetComponent<Player>();
+            // On essaie de récupérer le script Entity sur le joueur
+            Entity target = other.GetComponent<Entity>();
 
-            if (targetPlayer != null) {
+            if (target != null) {
                 // 1. Appliquer les dégâts
-                targetPlayer.dealDammage(damage); 
+                // Attention : Vérifiez l'orthographe exacte dans votre script Entity 
+                // (dealDamage ou dealDammage avec 2 'm' comme vu précédemment)
+                target.dealDammage(damage); 
 
-                // 2. Appliquer l'effet de statut s'il y en a un
+                // 2. (Bonus Phase 2) Appliquer l'effet de statut s'il y en a un
                 if (!string.IsNullOrEmpty(statusEffect)) {
                     Debug.Log($"Effet appliqué au joueur : {statusEffect}");
-                    // targetPlayer.ApplyStatusEffect(statusEffect); // À décommenter si ta classe Player gère ça
+                    // Si vous avez une fonction pour ça dans Entity, décommentez la ligne suivante :
+                    // target.ApplyStatusEffect(statusEffect); 
                 }
             }
         }

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1731057491062208126}
   - component: {fileID: 164415546157823183}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauGlacePoison
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42,20 +42,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 1065816356508135583}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 75
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
 --- !u!1 &5181242115980726148
@@ -73,7 +75,7 @@ GameObject:
   - component: {fileID: 8753756241095854749}
   - component: {fileID: 6875281091449929538}
   - component: {fileID: 8591776286652552986}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: IcePoisonHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139,8 +141,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -4334262195431484936, guid: a552f0a7d29a37744aca1d4e21a4b9a8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

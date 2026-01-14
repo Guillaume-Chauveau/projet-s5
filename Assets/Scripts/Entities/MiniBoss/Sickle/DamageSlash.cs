@@ -1,3 +1,5 @@
+// Sobieszuk Adam - 2026
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,7 +18,6 @@ public class DamageSlash : MonoBehaviour
 
         if (anim) {
             // OPTION A : Mode Automatique (Synchronisé avec l'animation)
-            // On attend une frame pour être sûr que l'Animator est initialisé
             StartCoroutine(DestroyAfterAnimation(anim));
         } else {
             // OPTION B : Mode Manuel (Chrono simple)
@@ -39,18 +40,27 @@ public class DamageSlash : MonoBehaviour
         Destroy(gameObject, duration);
     }
 
+    // C'EST ICI QUE ÇA SE PASSE
     private void OnTriggerEnter2D(Collider2D collision) {
-        if (hasDealtDamage) return; // On a déjà touché, on arrête.
+        
+        // 1. Si on a déjà fait des dégâts, on arrête tout de suite
+        if (hasDealtDamage) return; 
 
+        // 2. On vérifie si l'objet touché est bien le joueur
         if (collision.CompareTag("Player")) {
-            // Appliquer les dégâts (adaptez selon votre script de vie du joueur)
-            // collision.GetComponent<PlayerHealth>()?.TakeDamage(damage);
+            
+            // 3. On tente de récupérer le script "Player" sur l'objet touché
+            Player targetPlayer = collision.GetComponent<Player>();
 
-            collision.GetComponent<Player>()?.dealDammage(damage);
-            
-            Debug.Log("SLASH VFX a touché le joueur ! -" + damage);
-            
-            hasDealtDamage = true; // On verrouille pour ce coup-ci
+            // 4. Si le script existe, on applique les dégâts
+            if (targetPlayer != null) {
+                targetPlayer.dealDammage(damage);
+                
+                Debug.Log("SLASH VFX a touché le joueur ! -" + damage);
+                
+                // 5. On verrouille pour ne pas retoucher à la frame suivante
+                hasDealtDamage = true; 
+            }
         }
     }
 }

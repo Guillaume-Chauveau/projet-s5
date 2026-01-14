@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7566850177920795849}
   - component: {fileID: 3390032270009002803}
   - component: {fileID: 1284448638980631940}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: ElectrikSword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80,8 +80,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -4582776931916260595, guid: 072bdec7b3a34cc4ab4cd38dc3e7ece8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -204,13 +204,13 @@ GameObject:
   m_Component:
   - component: {fileID: 8810272993493748855}
   - component: {fileID: 733269256804467606}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotEpeeEletrik
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8810272993493748855
 Transform:
   m_ObjectHideFlags: 0
@@ -236,19 +236,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 6206372658009300588}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 4
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

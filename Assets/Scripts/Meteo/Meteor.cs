@@ -87,45 +87,29 @@ public class Meteor : MonoBehaviour
     // Placer cet event sur la frame "BOUM" de l'animation d'impact
     public void Explode()
     {
-        if (explosionRadius == null) return;
-        explosionRadius.enabled = true;
-        // On peut faire un petit ShakeCamera ici aussi
-        Debug.Log("Météore explose, dégâts aux alentours");
+        if (explosionRadius == null) return; // Sécurité si pas de collider
+        explosionRadius.enabled = true; // Active le collider d'explosion
+        // On récupère tous les colliders dans le rayon d'explosion
         List<Collider2D> hits = new List<Collider2D>();
         explosionRadius.Overlap(new ContactFilter2D().NoFilter(), hits);
         
-        HashSet<Ennemi> damagedEntities = new HashSet<Ennemi>();
-        HashSet<Player> damagedPlayers = new HashSet<Player>();
+        // Pour éviter d'infliger des dégâts multiples à la même entité on prepare une liste
+        HashSet<Entity> damagedEntitiesGeneral = new HashSet<Entity>();
 
         foreach (Collider2D hit in hits)
         {
-            // On essaie de récupérer le script Entity sur l'objet touché
-            Ennemi ennemi = hit.gameObject.GetComponent<Ennemi>();
-
+            
+            Entity entity = hit.gameObject.GetComponent<Entity>();
             // SI c'est une entité ET qu'on ne l'a pas encore blessée dans cette boucle
-            if (ennemi != null && !damagedEntities.Contains(ennemi))
+            if (entity != null && !damagedEntitiesGeneral.Contains(entity))
             {
                 // On applique les dégâts
-                ennemi.dealDammage(damage);
-
-                
-                
-                // On l'ajoute à la liste "Déjà touché"
-                damagedEntities.Add(ennemi);
-            }
-
-            // On essaie de récupérer le script Player sur l'objet touché
-            Player player = hit.gameObject.GetComponent<Player>();
-            // SI c'est le joueur ET qu'on ne l'a pas encore blessé dans cette boucle
-            if (player != null && !damagedPlayers.Contains(player))
-            {
-                // On applique les dégâts
-                player.dealDammage(damage);
+                entity.dealDammage(damage);
                 
                 
 
                 // On l'ajoute à la liste "Déjà touché"
-                damagedPlayers.Add(player);
+                damagedEntitiesGeneral.Add(entity);
             }
         }
     }

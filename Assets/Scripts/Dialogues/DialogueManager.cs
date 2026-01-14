@@ -26,13 +26,9 @@ public class DialogueManager : MonoBehaviour
     public Animator animatorForgue;
     public Animator animatorInventoryButton;
 
-    public Animator animatorWeapon1;
-    public Animator animatorWeapon2;
 
-    public GameObject weapon1DPrefab;
-    public Transform weapon1DParent;
-    public GameObject weapon2DPrefab;
-    public Transform weapon2DParent;
+    public Animator animatorPopUP;
+    public Text sentenceFusionError;
 
     private int contentCurrentIndex = 0;
 
@@ -46,6 +42,10 @@ public class DialogueManager : MonoBehaviour
 
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
+
+    // Son pour l'achat d'items
+    public AudioSource audioSource;
+    public AudioClip purchaseSound;
 
 
     // pour la fusion
@@ -155,6 +155,14 @@ public class DialogueManager : MonoBehaviour
         shopSentence.text = "Vous n'avez pas assez d'argent désolé";
     }
 
+    public void PlayPurchaseSound()
+    {
+        if (audioSource != null && purchaseSound != null)
+        {
+            audioSource.PlayOneShot(purchaseSound);
+        }
+    }
+
 //Guillaume Chauveau
     public List<GameObject> WeaponToFuse()
     {
@@ -175,50 +183,8 @@ public class DialogueManager : MonoBehaviour
 
         return weaponGameObjects;
     }
-    /*
-    void UpdateWeaponToFuse()
-    {
-        for (int j = fuseButtonParent.childCount - 1; j >= 0; j--)
-            {
-                Destroy(fuseButtonParent.GetChild(j).gameObject);
-            }
-        WeaponFusion fusion = WeaponFusion.instance;
+    
 
-        List<GameObject> childWeapons = fusion.WeaponToFuse();
-        Debug.LogWarning($"[DialogueManager] {childWeapons.Count} arme(s) détectée(s).");
-        int i=0;
-        foreach (GameObject weapon in childWeapons)
-        {
-            GameObject button = Instantiate(fuseButtonPrefab, fuseButtonParent);
-            WeaponFusion buttonScript = button.GetComponent<WeaponFusion>();
-            
-            buttonScript.weaponName.text = weapon.name;
-            /*
-            buttonScript.weaponSprite.GameObject = weaponsToFuse[i].modelInstance;
-            
-            buttonScript.weapon = weapon;
-            button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.OpenWeaponDetails(buttonScript.weapon, i, weapon1DPrefab, weapon1DParent, weapon2DPrefab, weapon2DParent); });
-            i++;
-            Image buttonImage = button.GetComponentInChildren<Image>();
-            SpriteRenderer weaponSprite = weapon.GetComponentInChildren<SpriteRenderer>();
-            
-            // On vérifie que le bouton a une Image et que l'arme a un SpriteRenderer
-            if (buttonImage != null && weaponSprite != null)
-            {
-                buttonImage.sprite = weaponSprite.sprite;
-            }
-        }
-    }
-*/
-    public void OpenWeapon1Details()
-    {
-        animatorWeapon1.SetBool("isOpen", true);
-    }
-
-    public void OpenWeapon2Details()
-    {
-        animatorWeapon2.SetBool("isOpen", true);
-    }
 
 //Guillaume Chauveau
     public void UpdateWeaponToFuse()
@@ -313,6 +279,8 @@ public class DialogueManager : MonoBehaviour
             DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
             if (dialogueManager.weaponsToFuse.Count != 2)
             {
+                animatorPopUP.SetBool("isOpen", true);
+                sentenceFusionError.text = "Vous devez sélectionner deux armes avant de fusionner.";
                 Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
                 return;
             }
@@ -321,6 +289,8 @@ public class DialogueManager : MonoBehaviour
             WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
             if (weaponFusion == null)
             {
+                animatorPopUP.SetBool("isOpen", true);
+                sentenceFusionError.text = "Cette fusion n'existe pas";
                 Debug.LogError("WeaponFusion non trouvé dans la scène");
                 return;
             }
@@ -341,6 +311,12 @@ public class DialogueManager : MonoBehaviour
             }
             UpdateWeaponToFuse();
     }
+
+    public void ClosePopUp()
+    {
+        animatorPopUP.SetBool("isOpen", false);
+    }
+
     //Guillaume Chauveau
     private string NormalizeName(string raw)
     {
@@ -419,8 +395,6 @@ public class DialogueManager : MonoBehaviour
         animatorInventoryButton.SetBool("isHere", true);
         animatorShop.SetBool("isOpen", false);
         animatorDialogue.SetBool("isOpen", false);
-        animatorWeapon1.SetBool("isOpen", false);
-        animatorWeapon2.SetBool("isOpen", false);
         animatorForgue.SetBool("isOpen", false);
     }
 

@@ -21,13 +21,12 @@ public class MeteorShowerController : MonoBehaviour
 
     void Start()
     {
-        if (cam == null) cam = Camera.main;
+        if (cam == null) cam = Camera.main; // Assure que la caméra principale est assignée
     }
 
     public void TriggerMeteorShower()
     {
-        Debug.Log("Début de la pluie de météores !");
-        StartCoroutine(SpawnMeteorsRoutine());
+        StartCoroutine(SpawnMeteorsRoutine()); // Lance la coroutine pour spawn les météores
 
     }
 
@@ -44,7 +43,6 @@ public class MeteorShowerController : MonoBehaviour
 
     void SpawnSingleMeteor()
     {
-        Debug.Log("Meteorite apparait");
         if (cam == null || meteorPrefabs.Length == 0) return;
 
         // 1. CALCUL DE LA CIBLE (Sur l'écran)

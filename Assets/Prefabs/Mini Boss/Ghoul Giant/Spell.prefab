@@ -133,7 +133,7 @@ MonoBehaviour:
   hitRadius: 1.5
   playerLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8192
 --- !u!60 &4114169557904630165
 PolygonCollider2D:
   m_ObjectHideFlags: 0

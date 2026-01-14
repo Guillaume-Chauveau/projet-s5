@@ -35,7 +35,18 @@ public class DistanceWeapon : Weapon
         mainCamera = Camera.main;
         nextFireTime = 0; // Permet d'attaquer immédiatement au début
         animator = GetComponent<Animator>(); // Récupérer l'Animator attaché à l'arme
-        renderer = GetComponent<Renderer>(); // Récupère le renderer
+        renderer = GetComponent<Renderer>();
+        if(renderer == null)
+        {
+            if(bulletPrefab != null)
+            {
+                SpriteRenderer bulletSR = bulletPrefab.GetComponent<SpriteRenderer>();
+                SpriteRenderer newRenderer = gameObject.AddComponent<SpriteRenderer>();
+                newRenderer.sprite = bulletSR.sprite;
+                renderer = newRenderer;
+                renderer.enabled = false;
+            }
+        }
         
         // Si l'arme n'a pas de renderer on lui met celui de son projectile et le desactive
         if(renderer == null)
@@ -108,7 +119,6 @@ public class DistanceWeapon : Weapon
     public void attack()
     {
         
-        Debug.Log("Shooting a bullet from " + shootPoint.position + " with speed " + bulletSpeed);
         
         // Crée une instance de la balle
         GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, bulletDefaultAngleAjustment));
@@ -142,22 +152,6 @@ public class DistanceWeapon : Weapon
     }
 
 
-        
-    protected override void ApplySpecializedWeaponStats(WeaponStats stats, bool overwriteExisting)
-    {
-        if (stats == null)
-        {
-            return;
-        }
-
-        if (overwriteExisting || bulletSpeed == 0)
-        {
-            bulletSpeed = stats.BulletSpeed;
-        }
-
-        if ((overwriteExisting || bulletPrefab == null) && stats.ProjectilePrefab != null)
-        {
-            bulletPrefab = stats.ProjectilePrefab;
-        }
-    }
+    
+    
 }

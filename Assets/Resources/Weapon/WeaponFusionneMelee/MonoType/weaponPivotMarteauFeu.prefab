@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8900813432352721556}
   - component: {fileID: 4753572804337072297}
   - component: {fileID: 4844001767119410063}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: FireHammer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -6364820977022285212, guid: 7ed0220a67c548342bc3fa391e9c4eab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -222,7 +222,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4098947811071376738}
   - component: {fileID: 3971173955537207300}
-  m_Layer: 0
+  m_Layer: 14
   m_Name: weaponPivotMarteauFeu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -254,19 +254,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 5574227308255078834}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 15
-  cooldown: 0
+  damage: 10
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
+  modelInstance: {fileID: 0}
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
     m_Bits: 0
+  nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

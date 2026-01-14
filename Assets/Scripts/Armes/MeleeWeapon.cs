@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 /////////////////////////////////
 // Auteur : Simon LESIRE-OGREL //
@@ -8,19 +9,27 @@ using UnityEngine.InputSystem;
 public class MeleeWeapon : Weapon
 {
     public float attackRange;
-    public LayerMask EnnemiLayer;
+    public LayerMask EnnemiLayer;   
     private float lastAttackTime;
+    public float nextTimeAttack;
     private WeaponEffect specialWeaponEffet;
     public Animator equippedWeaponAnimator; 
     public Camera camera;
     private float angle;
     private Vector2 direction;
     private PolygonCollider2D weaponCollider; 
+    private bool isAttacking = false;
+    
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    public int effectStacks = 1;
     
     private void Start()
     {
         camera = Camera.main;
-        
+        lastAttackTime = Time.time;
+        nextTimeAttack = 0;
+        // lastAttackTime = -cooldown; // Astuce : permet d'attaquer dès le début du jeu        
+
         // Trouver le Collider sur le GameObject enfant.
         // GetComponentInChildren cherche le composant dans les enfants du Pivot.
         specialWeaponEffet = GetComponentInChildren<WeaponEffect>(); 
@@ -38,7 +47,15 @@ public class MeleeWeapon : Weapon
     void Update()
     {
         updateOrientation();
-        // Attack();
+
+        // On sépare la logique : Attaque automatique OU clic
+        // Ici je garde votre logique automatique (appelé à chaque frame)
+        if (CanAttack()) 
+        {
+            StartCoroutine(Attack());
+        }
+
+        updateOrientation();
     }
 
     // Cette fonction fait pointer l'arme sur la fonction.
@@ -57,16 +74,48 @@ public class MeleeWeapon : Weapon
         transform.rotation = Quaternion.Euler(0, 0, angle); 
     }
 
+    bool CanAttack()
+    {
+        // Si on attaque déjà OU si le cooldown n'est pas fini OU s'il n'y a pas d'animator.
+        if (isAttacking || Time.time < nextTimeAttack || equippedWeaponAnimator == null)
+        {
+            return false;
+        }
+        return true;
+    }
 
-    // void Attack()
-    // {
-    //     // Utilisation du cooldown du Pivot
-    //     if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
-    //     lastAttackTime = Time.time;
+    IEnumerator Attack()
+    {
+        // Utilisation du cooldown du Pivot
+        // if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
+        // lastAttackTime = Time.time;
 
-    //     // Lance l'animation via l'Animator de l'ENFANT
-    //     equippedWeaponAnimator.SetTrigger("Attack");
-    // }
+        // // Lance l'animation via l'Animator de l'ENFANT
+        // equippedWeaponAnimator.SetTrigger("attack");
+
+        // Vsi on est déjà en train d'attaquer on arrête tout de suite.
+        //if (isAttacking) yield break;
+
+        // Gestion du temps de recharge.
+        if (Time.time < nextTimeAttack || equippedWeaponAnimator == null) yield break;
+        
+        // Empeche de relancer une attaque tant que celle-ci n'est pas finie
+        isAttacking = true;
+
+        // On lance l'animation
+        equippedWeaponAnimator.SetTrigger("attack");
+
+        yield return null;
+
+        float animDuration = equippedWeaponAnimator.GetCurrentAnimatorStateInfo(0).length;
+
+        float totalWaitTime = animDuration + cooldown;
+
+        nextTimeAttack = Time.time + totalWaitTime;
+        yield return new WaitForSeconds(animDuration);
+        isAttacking = false;
+
+    }
 
     public void DoDamage()
     {
@@ -108,6 +157,21 @@ public class MeleeWeapon : Weapon
                 // --- C'est ici que les dégâts sont appliqués ---
                 ennemi.dealDammage(damage); 
                 Debug.Log($"Coup porté sur {ennemi.name}! Dégâts infligés: {damage}");
+            }
+        }
+
+        // Une exception pour les ennemies de type Boids.
+        if (collision.gameObject.TryGetComponent(out Boid lesBoids))
+        {
+            lesBoids.dealDammage(damage); 
+        }
+
+        if (effectOnHitPrefab != null)
+        {
+            var manager = collision.gameObject.GetComponent<effetManager>();
+            if (manager != null)
+            {
+                manager.AddEffect(effectOnHitPrefab, effectStacks); // Applique l'effet
             }
         }
     }

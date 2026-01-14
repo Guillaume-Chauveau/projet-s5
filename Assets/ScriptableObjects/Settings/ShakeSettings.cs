@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Clément Gelin
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Settings/Shake Settings")]

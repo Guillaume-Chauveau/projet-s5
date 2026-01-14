@@ -311,8 +311,7 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 0}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
@@ -326,11 +325,8 @@ MonoBehaviour:
   delaiAttaque: 0
   distanceDetection: 500000
   nom: 
-  monAudioSource: {fileID: 0}
   sonDeMort: {fileID: 0}
   bulletPrefab: {fileID: 0}
-  enemyStatsDefinition: {fileID: 0}
-  applyEnemyStatsOnStart: 0
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}
@@ -537,7 +533,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0

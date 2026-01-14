@@ -120,6 +120,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4408303882840219658, guid: c879daec238961444a55f7528e1dcabe, type: 3}
+      propertyPath: m_SortingLayer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4408303882840219658, guid: c879daec238961444a55f7528e1dcabe, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1801346163
+      objectReference: {fileID: 0}
     - target: {fileID: 4516981625147200035, guid: c879daec238961444a55f7528e1dcabe, type: 3}
       propertyPath: m_Name
       value: Epee

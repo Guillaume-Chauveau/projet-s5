@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6154911359906670553}
-  - component: {fileID: 3453742042236129012}
+  - component: {fileID: -6265242669843585521}
   m_Layer: 0
   m_Name: pref_effet_ParaGel
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3453742042236129012
+--- !u!114 &-6265242669843585521
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,14 +41,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1824081824731847466}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9d5c1cdc48bd924087b981840821267, type: 3}
+  m_Script: {fileID: 11500000, guid: e871c740b25db7c46a45aa60d8d15208, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::effet_BrulureGel
-  nom: Para de gel
-  dureeMax: 1
-  stackable: 0
-  maxStacks: 1
+  m_EditorClassIdentifier: Assembly-CSharp::effet_ParaGel
+  nom: ParaGel
+  dureeMax: 5
+  stackable: 1
+  maxStacks: 5
   stacks: 1
   remainingDuration: 0
-  burstDamagePerStack: 50
-  ralentissementSupplementaire: -0.2
+  ralentissementSupplementaire: 0.2
+  puissance: 1

@@ -142,10 +142,13 @@ public class Player : Entity
     public override void dealDammage(int dammage)
     {
         if (!invincibility){
-            base.dealDammage(dammage);
-            if (GetComponent<PlayerHealth>() != null)
-            {
-                GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+            int rand = UnityEngine.Random.Range(0, 100);
+            if (Mathf.Min(luck, 50) <= rand){
+                base.dealDammage(dammage);
+                if (GetComponent<PlayerHealth>() != null)
+                {
+                    GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+                }
             }
         }
         Debug.Log("shake");
@@ -246,7 +249,7 @@ public class Player : Entity
 
     }
 
-    private void recupExp(int expRecup) {
+    public void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {
             niveauActuel += 1;
             expActuel = (expActuel + expRecup) - expMax;
@@ -404,12 +407,19 @@ public class Player : Entity
     {
 
         float rayon = 0.3f;
-        int nombreFils = weapons.transform.childCount;
+
+        Weapon[] foundWeapons = GetComponentsInChildren<DistanceWeapon>(true);
+
+        int nombreFils = foundWeapons.Length;
         float angleStep = 360f / nombreFils;
 
-        for (int i = 0; i < nombreFils; i++)
+        int i = 0;
+
+        // Pour chaque script trouvé, on récupère son GameObject
+        foreach (Weapon w in foundWeapons)
         {
-            Transform enfant = weapons.transform.GetChild(i);
+
+            Transform enfant = w.gameObject.transform;
 
             float angle = i * angleStep * Mathf.Deg2Rad;
             Vector3 positionLocale = new Vector3(
@@ -419,7 +429,9 @@ public class Player : Entity
             );
 
             enfant.localPosition = positionLocale;
+            i++;
         }
+
     }
 
 }

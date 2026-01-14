@@ -4,7 +4,7 @@ using UnityEngine;
 public class BossZone : MonoBehaviour {
     [Header("Paramètres de Zone")]
     public float warningDuration = 1.5f; // Temps avant dégâts
-    public float activeDuration = 0.5f;  // Temps où la zone fait mal
+    public float activeDuration = 1.5f;  // Temps où la zone fait mal
     public int damage = 10;
     
     [Header("Visuels")]
@@ -19,12 +19,19 @@ public class BossZone : MonoBehaviour {
     private string statusEffect = ""; // "Poison", "Gel", etc.
 
     void Start() {
+        // SAFETY CHECK: Prevent self-deactivation if visual fields are assigned to the root object
+        if (warningSprite == gameObject) warningSprite = null;
+        if (damageSprite == gameObject) damageSprite = null;
+
         // Initialisation : On montre l'avertissement, on cache les dégâts
         if(warningSprite) warningSprite.SetActive(true);
         if(damageSprite) damageSprite.SetActive(false);
         if(damageCollider) damageCollider.enabled = false;
 
-        StartCoroutine(ZoneRoutine());
+        // Verify active state before starting coroutine (fixes inactive error)
+        if (gameObject.activeInHierarchy) {
+            StartCoroutine(ZoneRoutine());
+        }
     }
 
     void Update() {
@@ -74,8 +81,6 @@ public class BossZone : MonoBehaviour {
 
             if (target != null) {
                 // 1. Appliquer les dégâts
-                // Attention : Vérifiez l'orthographe exacte dans votre script Entity 
-                // (dealDamage ou dealDammage avec 2 'm' comme vu précédemment)
                 target.dealDammage(damage); 
 
                 // 2. (Bonus Phase 2) Appliquer l'effet de statut s'il y en a un
@@ -84,7 +89,18 @@ public class BossZone : MonoBehaviour {
                     // Si vous avez une fonction pour ça dans Entity, décommentez la ligne suivante :
                     // target.ApplyStatusEffect(statusEffect); 
                 }
+
+                // 3. Destruction immédiate après impact
+                Destroy(gameObject);
             }
         }
     }
+
+    // ===================================================================================
+    //  ANIMATION EVENTS
+    // ===================================================================================
+    
+    // Ajouté pour corriger l'erreur : AnimationEvent 'AE_Attack_End' has no receiver
+    // Cette fonction est appelée par l'animation mais ne fait rien ici.
+    public void AE_Attack_End() { }
 }

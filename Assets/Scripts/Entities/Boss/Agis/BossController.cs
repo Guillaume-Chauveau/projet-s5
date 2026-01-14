@@ -114,12 +114,31 @@ public class BossController : Entity {
             // SYNCHRONISATION CLÉ: Attend que l'Animation Event AE_Attack_End soit appelé
             float startTime = Time.time;
             // On attend au maximum 5 secondes pour la fin de l'attaque
-            yield return new WaitUntil(() => !isAttacking || Time.time > startTime + 5.0f);
+            // On attend au maximum 5 secondes pour la fin de l'attaque
+            // yield return new WaitUntil(() => !isAttacking || Time.time > startTime + 5.0f);
+            
+            // Nouvelle logique plus robuste :
+            yield return new WaitForSeconds(0.1f); // Laisser le temps à la transition de se faire
+            
+            while (isAttacking) {
+                // 1. Timeout de sécurité
+                if (Time.time > startTime + 5.0f) break;
+
+                // 2. Backup : Detection de fin d'animation via code si l'Event manque
+                if (animator) {
+                    AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+                    // Si l'animation est finie (>= 100%) et qu'on n'est pas en transition
+                    if (stateInfo.normalizedTime >= 1.0f && !animator.IsInTransition(0)) {
+                        isAttacking = false;
+                    }
+                }
+                yield return null;
+            }
 
             // Sécurité contre le blocage :
             if (isAttacking)
             {
-                Debug.LogError("ATTENTION: L'Animation Event AE_Attack_End n'a pas été appelé. Forçage de la fin d'attaque après 5s.");
+                Debug.LogWarning("ATTENTION: L'Animation Event AE_Attack_End n'a pas été appelé (ou animation trop longue). Forçage de la fin d'attaque.");
                 isAttacking = false;
             }
         }

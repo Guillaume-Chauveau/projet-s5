@@ -60,7 +60,7 @@ MonoBehaviour:
   nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
-  effectOnHitPrefab: {fileID: 0}
+  effectOnHitPrefab: {fileID: -8458459582076649244, guid: d2dbc1fbb0d657647a2259d784d1191b, type: 3}
   effectStacks: 1
 --- !u!1 &7115888030409338082
 GameObject:
@@ -168,8 +168,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fa076d22fad2f4a986be3b6571a912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
-  effectOnHitPrefab: {fileID: 0}
-  effectStacks: 1
 --- !u!114 &4046869166356837770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,7 +180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: -8458459582076649244, guid: d2dbc1fbb0d657647a2259d784d1191b, type: 3}
   stacks: 1
 --- !u!95 &4992876780310107935
 Animator:

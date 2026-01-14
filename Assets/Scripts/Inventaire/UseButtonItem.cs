@@ -53,6 +53,7 @@ public class UseButtonItem : MonoBehaviour
         Player.Instance.addDef(currentItem.defBonus);
         Player.Instance.addSpeed(currentItem.speedBonus);
         Player.Instance.addLuck(currentItem.luckBonus);
+        Player.Instance.recupExp(currentItem.expBonus);
 
         inventory.content.Remove(currentItem);
         inventory.CloseInventoryDetails();

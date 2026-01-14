@@ -249,7 +249,7 @@ public class Player : Entity
 
     }
 
-    private void recupExp(int expRecup) {
+    public void recupExp(int expRecup) {
         if ((expActuel + expRecup) >= expMax) {
             niveauActuel += 1;
             expActuel = (expActuel + expRecup) - expMax;

@@ -254,7 +254,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7849480394364000490}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b20c4d3d7e54c8c49a75510dfbacbfc1, type: 3}
+  m_Script: {fileID: 11500000, guid: c1894951ff756794c98bb0bddf493b43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
   damage: 10
@@ -265,10 +265,3 @@ MonoBehaviour:
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
-  attackRange: 0
-  EnnemiLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  nextTimeAttack: 0
-  equippedWeaponAnimator: {fileID: 0}
-  camera: {fileID: 0}

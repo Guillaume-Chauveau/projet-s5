@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: -6522535433883321678}
   - component: {fileID: 1442972950369938261}
   - component: {fileID: 1839829044317981283}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Ghoul_Giant
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,15 +137,14 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 0}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
   animator: {fileID: 6296858684376668078}
-  player: {fileID: 0}
   spriteRenderer: {fileID: 3242754862262190572}
   rb: {fileID: 1839829044317981283}
+  player: {fileID: 0}
   arenaMinX: -24.2
   arenaMaxX: 11.6
   arenaMinY: -7.9
@@ -157,7 +156,6 @@ MonoBehaviour:
   speedP2: 4.5
   spellCooldownP2: 3
   multiSpellCount: 6
-  phaseTwoSpeedMulti: 1.5
   spellPrefab: {fileID: 2323189714476573874, guid: d46069bd47c671d4097abee03f77dd66, type: 3}
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   fadeOutDuration: 1.5

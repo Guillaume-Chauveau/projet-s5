@@ -119,7 +119,6 @@ public class DistanceWeapon : Weapon
     public void attack()
     {
         
-        Debug.Log("Shooting a bullet from " + shootPoint.position + " with speed " + bulletSpeed);
         
         // Crée une instance de la balle
         GameObject bullet = GameObject.Instantiate(bulletPrefab, shootPoint.position, shootPoint.rotation * Quaternion.Euler(0, 0, bulletDefaultAngleAjustment));

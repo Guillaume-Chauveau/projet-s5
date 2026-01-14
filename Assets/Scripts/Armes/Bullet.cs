@@ -45,20 +45,17 @@ public class Bullet : MonoBehaviour
         }
         if (useBulletDistance && Vector2.Distance(transform.position, startPosition) >= bulletDistance) // Vérifie la distance maximale
         {
-            Debug.Log("[BULLET] Distance maximale atteinte - projectile détruit");
             Destroy(gameObject); // Détruit le projectile
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log($"[BULLET] Collision détectée avec: {collision.gameObject.name}, Tag: {collision.gameObject.tag}");
         
         // Vérifier d'abord si ce n'est pas le joueur (pour éviter de se tirer dessus)
         Player player = collision.gameObject.GetComponent<Player>();
         if (player != null)
         {
-            Debug.Log("[BULLET] Collision avec le joueur - ignorée");
             return; // Ignorer la collision avec le joueur
         }
         if (actualCible != null && collision.gameObject == actualCible) 
@@ -72,7 +69,6 @@ public class Bullet : MonoBehaviour
             Ennemi ennemi = collision.gameObject.GetComponent<Ennemi>();
             if (ennemi != null)
             {
-                Debug.Log($"[BULLET] Dégâts appliqués à l'ennemi {collision.gameObject.name}: {damage} points");
                 ennemi.dealDammage(damage); // Applique les dégâts
                 if (effectOnHitPrefab != null)
                 {
@@ -80,19 +76,16 @@ public class Bullet : MonoBehaviour
                     if (manager != null)
                     {
                         manager.AddEffect(effectOnHitPrefab, effectStacks); // Applique l'effet
-                        Debug.Log($"[BULLET] {collision.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
                     }
                 }
                 if (rebondsRestants > 0) // Gère les rebonds
                 {
                     actualCible = collision.gameObject; // Met à jour la cible actuelle
                     rebond();
-                    Debug.Log($"[BULLET] Rebond restant: {rebondsRestants}");
                     return;
                 }
                 else // Pas de rebond restant, détruit le projectile
                 {
-                    Debug.Log("[BULLET] Projectile détruit après impact");
                     Destroy(gameObject); // Détruit le projectile après impact
                     return;
                 }
@@ -103,7 +96,6 @@ public class Bullet : MonoBehaviour
         Entity entity = collision.gameObject.GetComponent<Entity>();
         if (entity != null && player == null) // Double vérification pour ne pas toucher le joueur
         {
-            Debug.Log($"[BULLET] Dégâts appliqués à l'entité {collision.gameObject.name}: {damage} points");
             entity.dealDammage(damage);
             if (effectOnHitPrefab != null)
                 {
@@ -111,19 +103,16 @@ public class Bullet : MonoBehaviour
                     if (manager != null)
                     {
                         manager.AddEffect(effectOnHitPrefab, effectStacks); // Applique l'effet
-                        Debug.Log($"[BULLET] {collision.gameObject.name} reçoit l'effet '{effectOnHitPrefab.nom}' x{effectStacks} (projectile)");
                     }
                 }
                 if (rebondsRestants > 0) // Gère les rebonds
                 {
                     actualCible = collision.gameObject; // Met à jour la cible actuelle
                     rebond();
-                    Debug.Log($"[BULLET] Rebond restant: {rebondsRestants}");
                     return;
                 }
                 else // Pas de rebond restant, détruit le projectile
                 {
-                    Debug.Log("[BULLET] Projectile détruit après impact");
                     Destroy(gameObject); // Détruit le projectile après impact
                     return;
                 }
@@ -134,12 +123,10 @@ public class Bullet : MonoBehaviour
         // Collision avec un obstacle (Tilemap)
         if (collision.GetComponent<TilemapCollider2D>() != null)
         {
-            Debug.Log("[BULLET] Collision avec un obstacle - projectile détruit");
             Destroy(gameObject);
             return;
         }
         
-        Debug.Log($"[BULLET] Collision non gérée avec {collision.gameObject.name}");
     }
 
     GameObject EnnemisPlusProche()
@@ -148,7 +135,6 @@ public class Bullet : MonoBehaviour
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         if (enemies == null || enemies.Length == 0)
         {
-            Debug.Log("Aucun ennemi trouvé.");
             return null;
         }
 

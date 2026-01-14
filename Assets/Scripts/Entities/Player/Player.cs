@@ -407,12 +407,19 @@ public class Player : Entity
     {
 
         float rayon = 0.3f;
-        int nombreFils = weapons.transform.childCount;
+
+        Weapon[] foundWeapons = GetComponentsInChildren<DistanceWeapon>(true);
+
+        int nombreFils = foundWeapons.Length;
         float angleStep = 360f / nombreFils;
 
-        for (int i = 0; i < nombreFils; i++)
+        int i = 0;
+
+        // Pour chaque script trouvé, on récupère son GameObject
+        foreach (Weapon w in foundWeapons)
         {
-            Transform enfant = weapons.transform.GetChild(i);
+
+            Transform enfant = w.gameObject.transform;
 
             float angle = i * angleStep * Mathf.Deg2Rad;
             Vector3 positionLocale = new Vector3(
@@ -422,7 +429,9 @@ public class Player : Entity
             );
 
             enfant.localPosition = positionLocale;
+            i++;
         }
+
     }
 
 }

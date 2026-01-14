@@ -48,10 +48,25 @@ MonoBehaviour:
   salemanText: {fileID: 0}
   nameNPC: {fileID: 0}
   NPCText: {fileID: 0}
+  shopSentence: {fileID: 0}
   sellButtonPrefab: {fileID: 1097024424585663682, guid: d0596a4538cd0d14d93b495defffdeb4, type: 3}
   sellButtonParent: {fileID: 0}
   fuseButtonPrefab: {fileID: 0}
+  fusionButtonFinal: {fileID: 0}
   fuseButtonParent: {fileID: 0}
   animatorShop: {fileID: 0}
   animatorDialogue: {fileID: 0}
   animatorForgue: {fileID: 0}
+  animatorInventoryButton: {fileID: 0}
+  animatorWeapon1: {fileID: 0}
+  animatorWeapon2: {fileID: 0}
+  weapon1DPrefab: {fileID: 5649530419289399339, guid: dde7b5e7806309649b62ad8f52d608b0, type: 3}
+  weapon1DParent: {fileID: 0}
+  weapon2DPrefab: {fileID: 3667788421275023800, guid: f6cbaccc51806474cb5fcc3287b57a56, type: 3}
+  weapon2DParent: {fileID: 0}
+  isShopInitialize: 0
+  itemsForThisLevel: []
+  nbItermsForThisLevel: 
+  audioSource: {fileID: 0}
+  purchaseSound: {fileID: 0}
+  weaponsToFuse: []

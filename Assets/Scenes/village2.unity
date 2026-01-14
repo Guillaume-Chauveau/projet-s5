@@ -270,6 +270,11 @@ PrefabInstance:
       addedObject: {fileID: 1084943162}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+--- !u!95 &4837465 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2209581076097805611, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+  m_PrefabInstance: {fileID: 4837464}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &43745083
 GameObject:
   m_ObjectHideFlags: 0
@@ -202741,6 +202746,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1067815019169927955, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 717240104}
     - target: {fileID: 3185851803904538347, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -203118,6 +203127,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 716728014}
     - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
+      propertyPath: animatorPopUP
+      value: 
+      objectReference: {fileID: 1841307322}
+    - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
       propertyPath: animatorForgue
       value: 
       objectReference: {fileID: 2058642563}
@@ -203126,17 +203139,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1931321215}
     - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
-      propertyPath: weapon1DPrefab
-      value: 
-      objectReference: {fileID: 5649530419289399339, guid: dde7b5e7806309649b62ad8f52d608b0, type: 3}
-    - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
       propertyPath: weapon2DParent
       value: 
       objectReference: {fileID: 1592647031}
-    - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
-      propertyPath: weapon2DPrefab
-      value: 
-      objectReference: {fileID: 3667788421275023800, guid: f6cbaccc51806474cb5fcc3287b57a56, type: 3}
     - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
       propertyPath: animatorWeapon1
       value: 
@@ -203166,9 +203171,13 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 927165439}
     - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
+      propertyPath: sentenceFusionError
+      value: 
+      objectReference: {fileID: 2107551177}
+    - target: {fileID: 2433634452378239944, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
       propertyPath: animatorInventoryButton
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 4837465}
     - target: {fileID: 2644909500828466805, guid: 4feef642c17683449a9fad9829d7e4dd, type: 3}
       propertyPath: m_LocalPosition.x
       value: -21.67426
@@ -203280,6 +203289,11 @@ Transform:
 --- !u!1 &1770886076 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2608323472328570013, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+  m_PrefabInstance: {fileID: 744537539}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1841307322 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7345855675028678469, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
   m_PrefabInstance: {fileID: 744537539}
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &1885344055 stripped
@@ -203458,6 +203472,17 @@ Transform:
 --- !u!114 &2100250331 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1276462881270308774, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
+  m_PrefabInstance: {fileID: 744537539}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!114 &2107551177 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1483123065287149253, guid: b4ec1488becfc204c8b9774f3b7afd5a, type: 3}
   m_PrefabInstance: {fileID: 744537539}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

@@ -16,4 +16,4 @@ MonoBehaviour:
   description: 
   icon: {fileID: -2855884281790096233, guid: a6902e01e5c257b449f51d209721fe7c, type: 3}
   weaponPrefab: {fileID: 3403194767123274179, guid: 4aa49d836aac6b44d87f2a221c8311cd, type: 3}
-  spawnScale: {x: 1, y: 1, z: 1}
+  spawnScale: {x: 0.02, y: 0.02, z: 0.02}

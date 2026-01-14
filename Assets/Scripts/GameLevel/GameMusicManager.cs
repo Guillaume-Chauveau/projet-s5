@@ -57,6 +57,7 @@ public class GameMusicManager : MonoBehaviour
         {
             if (audioSource != null && !audioSource.isPlaying)
             {
+                audioSource.volume = 0.4f; // Volume réduit pour ne pas masquer les effets sonores
                 audioSource.Play();
             }
         }

@@ -20,6 +20,9 @@ public class LevelManager : MonoBehaviour
     public int numPhase = 0;
     public int numBoss = 0;
     public int numShop = 0; 
+
+    public string SceneWin = "WinMenu";
+
     void Awake()
     {
 
@@ -88,9 +91,7 @@ public class LevelManager : MonoBehaviour
         int i = numPhase;
         if (i >= datas.Count)
         {
-            Debug.Log("Plus de phases.");
-            Debug.Log(datas.Count);
-            Debug.Log(i);
+            SceneManager.LoadScene(SceneWin);
             return;
         }
 

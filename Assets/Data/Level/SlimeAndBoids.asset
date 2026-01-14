@@ -14,9 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   spawn_rate: 5
   poolSpawn:
-  - entity: {fileID: 1702471743805231496, guid: 7b3fcb56dc327f444bc82e07f847e6f6, type: 3}
+  - entity: {fileID: 1702471743805231496, guid: 89a3cb8ddcccfe440a0d0e3565d0f50d, type: 3}
     proba_spawn: 1
-  - entity: {fileID: 1702471743805231496, guid: dd05ba07f44e1d94f97285cd1b904219, type: 3}
+  - entity: {fileID: 1702471743805231496, guid: 2116e74717de9864684861e2299cf100, type: 3}
+    proba_spawn: 0.3
+  - entity: {fileID: 8416406790256896384, guid: 51d3948065caf4e49a8848674d988342, type: 3}
     proba_spawn: 0.3
   - entity: {fileID: 8416406790256896384, guid: 51d3948065caf4e49a8848674d988342, type: 3}
     proba_spawn: 0.3

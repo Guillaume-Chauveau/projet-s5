@@ -86,8 +86,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -226191773, guid: 250bf6478dbb7804790c7dbb4e2b92d1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -110,7 +110,7 @@ Animator:
   m_GameObject: {fileID: 1702471743805231496}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2624ebef83b3a22428931dac2f589dff, type: 2}
+  m_Controller: {fileID: 9100000, guid: 18cec42cb8dee794a814c083ed606307, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -309,8 +309,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.046931773, y: 0}
-  m_Size: {x: 0.13842176, y: 0.24000022}
+  m_Offset: {x: -0.008221706, y: -0.021981707}
+  m_Size: {x: 0.17623167, y: 0.1960368}
   m_Direction: 0
 --- !u!114 &436371591942014744
 MonoBehaviour:

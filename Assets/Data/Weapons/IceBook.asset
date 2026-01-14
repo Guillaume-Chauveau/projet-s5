@@ -15,5 +15,5 @@ MonoBehaviour:
   weaponName: IceBook
   description: 
   icon: {fileID: -8327460845264830053, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
-  weaponPrefab: {fileID: 6718069857162759135, guid: eb98c9a383b264442a9a3d683a80a3ed, type: 3}
+  weaponPrefab: {fileID: 6718069857162759135, guid: a23688ca156f85d43977bf04eec3765c, type: 3}
   spawnScale: {x: 1, y: 1, z: 1}

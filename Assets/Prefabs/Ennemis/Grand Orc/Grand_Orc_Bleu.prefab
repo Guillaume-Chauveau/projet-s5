@@ -86,8 +86,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1801346163
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -8161338336648986499, guid: 7460d83c049fb86408768dc50ffa05ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -110,7 +110,7 @@ Animator:
   m_GameObject: {fileID: 1702471743805231496}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2624ebef83b3a22428931dac2f589dff, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1f6aae575429add4f826675597a5588f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

@@ -2,7 +2,7 @@
   "combinations": [
     {
       "inputs": ["WeaponPivotEpee", "EclairShooter"],
-      "result": "weaponPivotEpeeEletrik"
+      "result": "weaponPivotEpeeElectrik"
     },
     {
       "inputs": ["WeaponPivotEpee", "FireballShooter"],
@@ -179,6 +179,30 @@
     {
       "inputs": ["weaponPivotEpeeLongueGlaceFeuElectrik", "weaponPivotGuandaoGlaceElectrikPoison"],
       "result": "weaponPivotEpeeOrGeant"
+    },
+    {
+      "inputs": ["weaponPivotLanceGlace", "EclairPoisonShooter"],
+      "result": "weaponPivotFauxGlaceElectrikPoison"
+    },
+    {
+      "inputs": ["weaponPivotLanceGlace", "FireballEclairShooter"],
+      "result": "weaponPivotGlaceElectrikFeuHallebarde"
+    },
+    {
+      "inputs": ["weaponPivotMarteauGlace", "FireballPoisonShooter"],
+      "result": "weaponPivotGourdinGlaceFeuPoison"
+    },
+    {
+      "inputs": ["weaponPivotEpeeGlace", "EclairPoisonShooter"],
+      "result": "weaponPivotGuandaoGlaceElectrikPoison"
+    },
+    {
+      "inputs": ["weaponPivotEpeeGlace", "FireballPoisonShooter"],
+      "result": "weaponPivotEpeeGlaceFeuPoison"
+    },
+    {
+      "inputs": ["weaponPivotEpeeGlace", "FireballEclairShooter"],
+      "result": "weaponPivotEpeeLongueGlaceFeuElectrik"
     }
   ]
 }

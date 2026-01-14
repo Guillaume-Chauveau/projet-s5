@@ -524,7 +524,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6e8f4f6e475e264384aa7bc6e236007, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuWin
-  winUI: {fileID: 0}
 --- !u!1 &894285651
 GameObject:
   m_ObjectHideFlags: 0

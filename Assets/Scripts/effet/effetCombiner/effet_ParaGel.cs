@@ -15,6 +15,22 @@ public class effet_ParaGel : Ieffet
     private bool navAgentWasStopped;
     private GameObject targetObject;
 
+    private StatusEffectController statusController;
+
+    private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Paralysis);
+        statusController?.ApplyEffect(StatusEffectType.Freeze);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Paralysis);
+        statusController?.StopEffect(StatusEffectType.Freeze);
+	}
+
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);

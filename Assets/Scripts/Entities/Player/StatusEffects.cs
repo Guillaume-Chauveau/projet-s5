@@ -10,16 +10,11 @@ public enum StatusEffectType { None, Burn, Poison, Freeze, Paralysis }
 
 public class StatusEffectController : MonoBehaviour
 {
-    [Header("Réglages")]
-    public float defaultDuration = 3f;
-
     [Header("Liens vers les Particules (Enfants)")]
     public ParticleSystem burnParticles;
     public ParticleSystem poisonParticles;
     public ParticleSystem freezeParticles;
     public ParticleSystem paralysisParticles;
-
-    private float[] activeTimers;
 
     [Header("UI Reference")]
     public StatusUIManager uiManager;
@@ -27,63 +22,34 @@ public class StatusEffectController : MonoBehaviour
     void Start()
     {
         int enumLength = System.Enum.GetNames(typeof(StatusEffectType)).Length;
-        activeTimers = new float[enumLength];
-    }
-
-    void Update()
-    {
-        for (int i = 0; i < activeTimers.Length; i++)
-        {
-            if (activeTimers[i] > 0)
-            {
-                activeTimers[i] -= Time.deltaTime;
-
-                if (activeTimers[i] <= 0)
-                {
-                    StopEffect((StatusEffectType)i);
-                }
-            }
-        }
-
-        // --- TESTS ---
-
-        if (Input.GetKeyDown(KeyCode.B)) ApplyEffect(StatusEffectType.Burn);
-        if (Input.GetKeyDown(KeyCode.P)) ApplyEffect(StatusEffectType.Poison);
-        if (Input.GetKeyDown(KeyCode.F)) ApplyEffect(StatusEffectType.Freeze);
-        if (Input.GetKeyDown(KeyCode.C)) ClearAllEffects();
     }
 
     public void ApplyEffect(StatusEffectType effect)
     {
         if (effect == StatusEffectType.None) return;
 
-        activeTimers[(int)effect] = defaultDuration;
-
         ParticleSystem targetPS = GetParticleSystem(effect);
 
         if (targetPS != null && !targetPS.isPlaying)
         {
+            // Si l'objet du ParticleSystem est désactivé dans la scène, on le réactive avant de jouer
+            if (!targetPS.gameObject.activeSelf)
+            {
+                targetPS.gameObject.SetActive(true);
+            }
             targetPS.Play();
             if (uiManager != null) uiManager.ToggleIcon(effect, true);
         }
     }
 
-    private void StopEffect(StatusEffectType effect)
+    public void StopEffect(StatusEffectType effect)
     {
         ParticleSystem targetPS = GetParticleSystem(effect);
         if (targetPS != null)
         {
-            targetPS.Stop();
+            // Stoppe et vide les particules en cours pour repartir proprement
+            targetPS.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             if (uiManager != null) uiManager.ToggleIcon(effect, false);
-        }
-    }
-
-    public void ClearAllEffects()
-    {
-        for (int i = 0; i < activeTimers.Length; i++)
-        {
-            activeTimers[i] = 0;
-            StopEffect((StatusEffectType)i);
         }
     }
 

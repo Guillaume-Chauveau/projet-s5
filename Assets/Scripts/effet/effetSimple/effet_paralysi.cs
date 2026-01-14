@@ -8,6 +8,20 @@ public class effet_paralysi : Ieffet
     private float vitesseOriginale = 0f;
     private GameObject targetObject;
 
+    private StatusEffectController statusController;
+
+    private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Paralysis);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Paralysis);
+	}
+
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);

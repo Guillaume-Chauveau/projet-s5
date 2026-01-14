@@ -109,7 +109,7 @@ Animator:
   m_GameObject: {fileID: 1824257767798355438}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 35584686b95e77240a4cd7c8981916f1, type: 2}
+  m_Controller: {fileID: 9100000, guid: 9ff89e506b5f46b46a739265f121c01e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 1
@@ -229,8 +229,7 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 11400000, guid: 88acc70326e073748a667d4e3c13ba57, type: 2}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
@@ -244,9 +243,8 @@ MonoBehaviour:
   delaiAttaque: 0
   distanceDetection: 0
   nom: 
+  sonDeMort: {fileID: 8300000, guid: 4364cdbaa14f4d247a0c621a75eed26d, type: 3}
   bulletPrefab: {fileID: 0}
-  enemyStatsDefinition: {fileID: 0}
-  applyEnemyStatsOnStart: 0
   joueur: {fileID: 0}
   tempsDerniereAttaque: 0
   agent: {fileID: 0}

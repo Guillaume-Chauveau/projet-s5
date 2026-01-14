@@ -1,49 +1,49 @@
 using UnityEngine;
 
-//Ce script servira au marteau pour définir une zone de dégât lorsque l'arme tape le sol.
-public class HammerImpact : MonoBehaviour
+/////////////////////////////////
+// Auteur : Simon LESIRE-OGREL //
+/////////////////////////////////
+
+//Ce script servira aux armes de type marteau pour définir une zone de dégât(AOE) lorsque l'arme tape le sol.
+public class HammerImpact : WeaponEffect
 {
-    // Paramètres uniques du marteau, configurables dans l'Inspector
-    public float damageRadius;
+    public float damageRadius; // Les degats qui vont être inflige dans l'aoe definit.
     public LayerMask ennemyLayer;
 
-    // Référence aux dégâts pour les appliquer
-    // Sera assignée par le script Parent (MeleeWeapon)
-    [HideInInspector] public int damageValue;
-
-    // Fonction appelée par le script Parent pour déclencher l'impact
-    public void LaunchImpact()
+    public override void LaunchImpact()
     {
-        // 1. Position : Utilise la position de l'objet sur lequel le script est attaché (le Marteau)
+        // Définit le centre de l'impact (cela utilise la position de l'objet sur lequel le script est attaché).
         Vector2 defCenterRadiusImpact = transform.position;
 
-        // 2. Détection de zone
+        // Détection de zone.
+        // Physics2D.OverlapCircleAll crée un cercle invisible instantané.
+        // - defCenterRadiusImpact : Le centre.
+        // - damageRadius : Le rayon du cercle.
         Collider2D[] ennemyHit = Physics2D.OverlapCircleAll(defCenterRadiusImpact, damageRadius, ennemyLayer);
 
-        // 3. Application des dégâts
+        // Application des dégâts.
         foreach(Collider2D hit in ennemyHit)
         {
             Ennemi ennemie = hit.GetComponent<Ennemi>();
             if(ennemie)
+            {
                 ennemie.dealDammage(damageValue);
+            }
+            // Vérif Boid
+            else if (hit.TryGetComponent(out Boid lesBoids))
+            {
+                lesBoids.dealDammage(damageValue); 
+            }
+            else if (hit.TryGetComponent(out BoidManager leSpawner))
+            {
+                leSpawner.dealDammage(damageValue); 
+            }
         }
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     private void OnDrawGizmosSelected()
     {        
-        // Utilise le même centre que dans ApplyImpactZone()
+        // Utilise le même centre que dans defCenterRadiusImpact()
         Vector2 impactCenter = transform.position;
         Gizmos.color = Color.red; 
 

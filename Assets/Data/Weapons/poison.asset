@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: poison
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
   weaponName: Poison
-  description: Epee
+  description: 
   icon: {fileID: 21300000, guid: 436d9a3fac2874449be25f43fa61af13, type: 3}
-  weaponPrefab: {fileID: 1665161597445399376, guid: 600d11c1ba3d9fb40b85cc6eb03ce60d, type: 3}
-  spawnScale: {x: 1, y: 1, z: 1}
+  weaponPrefab: {fileID: 1665161597445399376, guid: 65f3fc7b1ef08684dbc3ca20226cd700, type: 3}
+  spawnScale: {x: 0.3, y: 0.3, z: 0.3}

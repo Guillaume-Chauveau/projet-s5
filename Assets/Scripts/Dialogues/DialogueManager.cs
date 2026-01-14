@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-
+using UnityEngine.EventSystems;
 public class DialogueManager : MonoBehaviour
 {
     public Text nameShop;
@@ -18,13 +18,19 @@ public class DialogueManager : MonoBehaviour
     public Transform sellButtonParent;
 
     public GameObject fuseButtonPrefab;
-    public GameObject fuseButtonParent;
+    public GameObject fusionButtonFinal;
+    public Transform fuseButtonParent;
 
     public Animator animatorShop;
     public Animator animatorDialogue;
     public Animator animatorForgue;
     public Animator animatorInventoryButton;
 
+
+    public Animator animatorPopUP;
+    public Text sentenceFusionError;
+
+    private int contentCurrentIndex = 0;
 
     private const int maxNbItems = 5;
 
@@ -37,17 +43,35 @@ public class DialogueManager : MonoBehaviour
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
 
+    // Son pour l'achat d'items
+    public AudioSource audioSource;
+    public AudioClip purchaseSound;
+
+
+    // pour la fusion
+    public List<GameObject> weaponsToFuse = new List<GameObject>();
+
     private void Awake()
     {
         if (instance != null)
         {
-            Debug.LogWarning("il a plus d'une instance de DialogueManager dans la sc�ne");
+            Debug.LogWarning("il a plus d'une instance de DialogueManager dans la sc ne");
             return;
         }
         instance = this;
-
         sentences = new Queue<string>();
-        
+
+        //weaponsToFuse = WeaponToFuse();
+
+    }
+
+    private void Start()
+    {
+        GameObject GO = GameObject.FindGameObjectWithTag("OpenInventory");
+        if (GO != null)
+        {
+            animatorInventoryButton = GO.GetComponent<Animator>();
+        }
     }
 
     List<Items> initializeItemsToSell(Items[] item)
@@ -139,11 +163,193 @@ public class DialogueManager : MonoBehaviour
         shopSentence.text = "Vous n'avez pas assez d'argent désolé";
     }
 
-    void UpdateWeaponToFuse(Items[] item)
+    public void PlayPurchaseSound()
     {
-        // a finir 
+        if (audioSource != null && purchaseSound != null)
+        {
+            audioSource.PlayOneShot(purchaseSound);
+        }
     }
 
+//Guillaume Chauveau
+    public List<GameObject> WeaponToFuse()
+    {
+        //on récupère player par son tag
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        // 1. Récupère tous les composants de type 'Weapon' (ou hérités)
+        // Le paramètre 'true' est important : il inclut aussi les objets DÉSACTIVÉS (ex: armes dans le dos)
+        Weapon[] foundWeapons = player.GetComponentsInChildren<Weapon>(true);
+
+        List<GameObject> weaponGameObjects = new List<GameObject>();
+
+        // 2. Pour chaque script trouvé, on récupère son GameObject
+        foreach (Weapon w in foundWeapons)
+        {
+            weaponGameObjects.Add(w.gameObject);
+        }
+
+        return weaponGameObjects;
+    }
+    
+
+
+//Guillaume Chauveau
+    public void UpdateWeaponToFuse()
+    {
+        
+            for (int i = fuseButtonParent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(fuseButtonParent.GetChild(i).gameObject);
+            }
+        
+        //Trouver le script WeaponFusion
+        WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
+        if (weaponFusion == null)
+        {
+            Debug.LogError("Atelier: WeaponFusion introuvable dans la scène !");
+            return;
+        }
+
+        //Récupérer la liste des armes
+        List<GameObject> weapons = weaponFusion.WeaponToFuse();
+
+        if (weapons == null || weapons.Count == 0)
+        {
+            return;
+        }
+        //Pour chaque arme, créer un bouton et afficher son nom
+        foreach (GameObject weaponObj in weapons)
+        {
+            // Instancier le prefab (ArmeButtonPrefab assigné dans fuseButtonPrefab)
+            GameObject newButton = Instantiate(fuseButtonPrefab, fuseButtonParent);
+
+            // Récupérer le composant Text du bouton (ou de ses enfants)
+            Text buttonText = newButton.GetComponentInChildren<Text>();
+            GameObject weaponForThisButton = weaponObj;
+
+
+            newButton.GetComponent<Button>().onClick.AddListener(() => 
+            {
+                // "this" fait référence au script DialogueManager actuel
+                this.SelectWeaponToFuse(weaponForThisButton); 
+            });
+            if (buttonText != null)
+            {
+                // Récupérer le nom de l'objet arme
+                string weaponName = weaponObj.name;
+
+                // Optionnel : Retirer le "(Clone)" si l'objet a été instancié
+                if (weaponName.Contains("(Clone)"))
+                {
+                    weaponName = weaponName.Replace("(Clone)", "").Trim();
+                }
+
+                // Assigner le texte
+                buttonText.text = weaponName;
+                //buttonText.SetActive(true);
+            }
+            else
+            {
+                Debug.LogWarning("Attention : Le prefab 'fuseButtonPrefab' n'a pas de composant Text !");
+            }
+            //Si tu veux aussi afficher l'image de l'arme
+            Image buttonImage = newButton.GetComponentInChildren<Image>();
+            SpriteRenderer weaponSprite = weaponObj.GetComponentInChildren<SpriteRenderer>();
+            
+            // On vérifie que le bouton a une Image et que l'arme a un SpriteRenderer
+            if (buttonImage != null && weaponSprite != null)
+            {
+                buttonImage.sprite = weaponSprite.sprite;
+                // S'assurer que le GameObject de l'image est actif
+                buttonImage.gameObject.SetActive(true);
+                buttonImage.enabled = true;
+            }
+
+            // S'assurer que le bouton et ses composants sont actifs
+            Button button = newButton.GetComponent<Button>();
+            if (button != null)
+            {
+                button.enabled = true;
+                button.interactable = true;
+            }
+            
+            // S'assurer que le GameObject du bouton est bien actif
+            newButton.SetActive(true);
+
+        }
+        //GameObject button = Instantiate(BoutonFusionFinale, fuseButtonParent);
+    }
+    //Guillaume Chauveau
+    public void fusion()
+    {
+            // récupération des deux armes sélectionné
+            DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
+            if (dialogueManager.weaponsToFuse.Count != 2)
+            {
+                //animatorPopUP.SetBool("isOpen", true);
+                //sentenceFusionError.text = "Vous devez sélectionner deux armes avant de fusionner.";
+                //Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
+                return;
+            }
+
+            // Récupère la référence à WeaponFusion
+            WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
+            if (weaponFusion == null)
+            {
+                //animatorPopUP.SetBool("isOpen", true);
+                //sentenceFusionError.text = "Cette fusion n'existe pas";
+                //Debug.LogError("WeaponFusion non trouvé dans la scène");
+                return;
+            }
+
+            // Récupère les noms des deux armes (normalisés)
+            string weaponName1 = NormalizeName(dialogueManager.weaponsToFuse[0].name);
+            string weaponName2 = NormalizeName(dialogueManager.weaponsToFuse[1].name);
+            Debug.LogWarning($"[ForgeButtonPrefab] Tentative de fusion: {weaponName1} + {weaponName2}");
+            
+
+            // Appelle la fonction Merge de WeaponFusion
+            bool fusionResult = weaponFusion.Merge(weaponName1, weaponName2);
+            if (fusionResult)
+            {
+                // Détruits les deux armes immédiatement pour éviter qu'elles restent affichées
+                DestroyImmediate(dialogueManager.weaponsToFuse[0]);
+                DestroyImmediate(dialogueManager.weaponsToFuse[1]);
+                
+                // Vide la liste des armes sélectionnées
+                dialogueManager.weaponsToFuse.Clear();
+            }
+            
+            // Met à jour l'affichage des armes disponibles
+            UpdateWeaponToFuse();
+    }
+
+    public void ClosePopUp()
+    {
+        animatorPopUP.SetBool("isOpen", false);
+    }
+
+    //Guillaume Chauveau
+    private string NormalizeName(string raw)
+    {
+        // Enlève suffixe (Clone) et espaces superflus (même logique que dans WeaponFusion)
+        if (string.IsNullOrEmpty(raw)) return raw;
+        string s = raw.Trim();
+        int idx = s.IndexOf("(Clone)", System.StringComparison.Ordinal);
+        if (idx >= 0) s = s.Substring(0, idx).Trim();
+        return s;
+    }
+    //Guillaume Chauveau
+    public void SelectWeaponToFuse(GameObject weapon)
+    {
+        //Modifier les variables du DialogueManager
+        weaponsToFuse.Add(weapon);
+        if (weaponsToFuse.Count > 2)
+        {
+            weaponsToFuse.RemoveAt(0);
+        }
+    }
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {
         if (isAShop){
@@ -155,7 +361,11 @@ public class DialogueManager : MonoBehaviour
         else if (isABS){
             animatorInventoryButton.SetBool("isHere", false);
             animatorForgue.SetBool("isOpen", true);
-            UpdateWeaponToFuse(weaponToFuse);
+            
+            // Vide la liste des armes sélectionnées pour éviter les problèmes
+            weaponsToFuse.Clear();
+            
+            UpdateWeaponToFuse();
         }
         else {
             animatorInventoryButton.SetBool("isHere", false);
@@ -202,6 +412,7 @@ public class DialogueManager : MonoBehaviour
         animatorInventoryButton.SetBool("isHere", true);
         animatorShop.SetBool("isOpen", false);
         animatorDialogue.SetBool("isOpen", false);
+        animatorForgue.SetBool("isOpen", false);
     }
 
 }

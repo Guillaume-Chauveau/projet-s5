@@ -1,3 +1,5 @@
+// Sobieszuk Adam - 2026
+
 using System.Collections;
 using UnityEngine;
 
@@ -5,9 +7,11 @@ public class DarkKnightController : Entity
 {
     [Header("Configuration Dark Knight")]
     public Animator animator;
-    public Transform player;
     public SpriteRenderer spriteRenderer;
     public Rigidbody2D rb;
+
+    // Changement : On garde une référence au Script Player, pas juste au Transform
+    [SerializeField] private Player player;
 
     [Header("Apparence")]
     public float spriteScale = 6.0f; 
@@ -19,9 +23,9 @@ public class DarkKnightController : Entity
     public float arenaMaxY = 4f;
 
     [Header("Stats & Mouvement")]
-    public float moveSpeed = 6.0f; 
     public float attackRange = 2.0f;
     public float detectionRange = 10f;
+    public int dammage = 15;
 
     [Header("Phase 2 : Bouclier & Transparence")]
     public GameObject shieldVfxObject; 
@@ -62,6 +66,9 @@ public class DarkKnightController : Entity
     private Coroutine flashCoroutine;
     private Color defaultColor;
 
+    [Header("TP")]
+    public GameObject tp_object; 
+
     protected void Start() 
     {
         base.Start(); 
@@ -98,19 +105,27 @@ public class DarkKnightController : Entity
         // ---------------------------------------
 
         transform.localScale = new Vector3(spriteScale, spriteScale, 1);
+
+        // RECHERCHE INITIALE DU PLAYER
+        FindPlayerReference();
     }
 
     public override void Update() 
     {
         if (isDead || isInTransition) return; 
-        if (player == null) return;
 
-        float dist = Vector2.Distance(transform.position, player.position);
+        // SECURITE : Recherche continue du joueur
+        if (player == null) {
+            FindPlayerReference();
+            if (player == null) return;
+        }
+
+        float dist = Vector2.Distance(transform.position, player.transform.position);
 
         // 1. Gestion du Regard
         if (!isAttacking)
         {
-            float direction = (player.position.x > transform.position.x) ? 1f : -1f;
+            float direction = (player.transform.position.x > transform.position.x) ? 1f : -1f;
             transform.localScale = new Vector3(direction * spriteScale, spriteScale, 1);
         }
 
@@ -127,9 +142,14 @@ public class DarkKnightController : Entity
             }
             else if (dist > attackRange)
             {
-                Vector2 target = player.position;
-                Vector2 newPos = Vector2.MoveTowards(rb.position, target, moveSpeed * Time.deltaTime);
-                rb.MovePosition(newPos);
+                // Mouvement vers le joueur
+                Vector2 target = player.transform.position;
+                
+                // CORRECTION PHYSIQUE : Il faut normaliser le vecteur direction
+                // Sinon le boss va super vite quand il est loin
+                Vector2 dir = (target - (Vector2)rb.position).normalized;
+                
+                rb.linearVelocity = dir * speed;
                 animator.Play("Run");
             }
             else
@@ -137,6 +157,14 @@ public class DarkKnightController : Entity
                 rb.linearVelocity = Vector2.zero;
                 animator.Play("Idle");
             }
+        }
+    }
+
+    // Fonction utilitaire pour trouver le joueur
+    void FindPlayerReference() {
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO != null) {
+            player = playerGO.GetComponent<Player>();
         }
     }
 
@@ -205,7 +233,7 @@ public class DarkKnightController : Entity
         }
         yield return new WaitForSeconds(0.5f); 
 
-        moveSpeed *= phaseTwoSpeedMulti;
+        speed *= phaseTwoSpeedMulti;
         animator.speed = phaseTwoAnimSpeed;
 
         // DESACTIVE SHIELD + RETOUR OPACITÉ
@@ -247,12 +275,23 @@ public class DarkKnightController : Entity
 
     IEnumerator PerformMeleeAttack() {
         isAttacking = true;
+        
+        // APPLICATION DES DEGATS SECURISEE
+        if (player != null) {
+            player.dealDammage(dammage);
+        }
+
         lastAttackTime = Time.time;
         rb.linearVelocity = Vector2.zero; 
         string animName = (Random.value > 0.5f) ? "Attack1" : "Attack2";
         animator.Play(animName);
         yield return new WaitForSeconds(0.8f / animator.speed); 
         isAttacking = false;
+    }
+
+    public override void death()
+    {
+        Die();
     }
 
     // --- ATTAQUE ELECTRIQUE AVEC TRANSPARENCE ---
@@ -321,6 +360,7 @@ public class DarkKnightController : Entity
             yield return null; 
         }
         if(GetComponent<LootBag>()) GetComponent<LootBag>().InstantiateLoot(transform.position);
+        tp_object.SetActive(true);
         Destroy(gameObject);
     }
 

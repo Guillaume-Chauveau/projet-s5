@@ -257,5 +257,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   equippedWeaponAnimator: {fileID: 0}
-  defaultAngleAdjustment: 90
-  flipSprite: 1
+  attackSound: {fileID: 8300000, guid: e051f011afab4104bada9e5a638cb644, type: 3}
+  camera: {fileID: 0}

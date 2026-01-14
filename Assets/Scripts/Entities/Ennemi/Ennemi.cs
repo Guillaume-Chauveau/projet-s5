@@ -1,4 +1,10 @@
-﻿using UnityEngine;
+﻿/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan et Guillaume
+ * -------------------------------------------------------------
+ */
+
+using UnityEngine;
 
 public class Ennemi : Entity
 {
@@ -14,17 +20,18 @@ public class Ennemi : Entity
     public float distanceDetection = 500000;
     public string nom = "";
     
-    public AudioSource monAudioSource;
     public AudioClip sonDeMort;
 
     public GameObject bulletPrefab; 
 
+    /*
     [Header("Centralized Stats")]
     [SerializeField]
     private EnemyStats enemyStatsDefinition;
 
     [SerializeField]
     private bool applyEnemyStatsOnStart;
+    */
     
     private Animator animator;
     private SpriteRenderer sprite;
@@ -45,11 +52,12 @@ public class Ennemi : Entity
         {
             ApplyLegacyEnemyData(legacyData, true);
         }
-
+        /*
         if (applyEnemyStatsOnStart && enemyStatsDefinition != null)
         {
             ApplyCharacterStats(enemyStatsDefinition, true);
         }
+        */
 
         RefreshRuntimeStats();
 
@@ -163,22 +171,42 @@ public class Ennemi : Entity
 
     public void death()
     {
-    GetComponent<LootBag>().InstantiateLoot(transform.position);
+        GetComponent<LootBag>().InstantiateLoot(transform.position);
 
-    if (monAudioSource != null && sonDeMort != null)
+        if (sonDeMort != null)
+        {
+            PlaySound2D(sonDeMort, 1.0f);
+        }
+
+        if (sprite != null) sprite.enabled = false;
+        if (GetComponent<Collider2D>() != null) GetComponent<Collider2D>().enabled = false;
+        
+        if (healthBar != null) healthBar.gameObject.SetActive(false);
+
+        etatActuel = null;
+
+        float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
+        Destroy(gameObject, delaiDestruction);
+    }
+
+    private void PlaySound2D(AudioClip clip, float volume)
     {
-        monAudioSource.PlayOneShot(sonDeMort);
+        GameObject tempGO = new GameObject("TempAudio_" + clip.name);
+        AudioSource audioSource = tempGO.AddComponent<AudioSource>();
+        
+        // Configuration pour un son 2D
+        audioSource.clip = clip;
+        audioSource.volume = volume;
+        audioSource.spatialBlend = 0f; // 0 = 2D, 1 = 3D
+        audioSource.playOnAwake = false;
+        
+        audioSource.Play();
+        
+        // Détruit le GameObject temporaire après la lecture
+        Destroy(tempGO, clip.length);
     }
 
-    if (sprite != null) sprite.enabled = false;
-    if (GetComponent<Collider2D>() != null) GetComponent<Collider2D>().enabled = false;
-    
-    if (healthBar != null) healthBar.gameObject.SetActive(false);
-
-    float delaiDestruction = (sonDeMort != null) ? sonDeMort.length : 0.1f;
-    Destroy(gameObject, delaiDestruction);
-    }
-
+    /*
 
     protected override void ApplyExtendedCharacterStats(CharacterStats stats, bool overwriteExisting)
     {
@@ -235,6 +263,8 @@ public class Ennemi : Entity
         RefreshRuntimeStats();
     }
 
+    */
+
     private void ApplyLegacyEnemyData(EnnemiData legacyData, bool overwriteExisting)
     {
         if (legacyData == null)
@@ -286,6 +316,8 @@ public class Ennemi : Entity
         porteeFuite = porteeFuite_base;
     }
 
+/*
+
 #if UNITY_EDITOR
     [ContextMenu("Apply Centralized Enemy Stats (Editor)")]
     private void ApplyEnemyStatsFromContext()
@@ -296,6 +328,6 @@ public class Ennemi : Entity
         }
     }
 #endif
-
+*/
 
 }

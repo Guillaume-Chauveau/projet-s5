@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: -380608305325583153}
   - component: {fileID: 1674915260367528777}
   - component: {fileID: 7472798975508791731}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Dark_Knight
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -196,13 +196,12 @@ MonoBehaviour:
   pv_max: 250
   pc: 0
   pc_max: 0
-  speed: 10
+  speed: 5
   def: 0
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 0}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
@@ -218,6 +217,7 @@ MonoBehaviour:
   moveSpeed: 6
   attackRange: 4
   detectionRange: 15
+  dammage: 15
   shieldVfxObject: {fileID: 1566722889139269532, guid: fd21d87857fa746478f3e51c36ab1aa9, type: 3}
   shieldSortingOffset: 1
   shieldModeOpacity: 0.5

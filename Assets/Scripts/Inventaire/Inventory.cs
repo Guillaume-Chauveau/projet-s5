@@ -38,7 +38,7 @@ public class Inventory : MonoBehaviour
     {
         if (instance != null)
         {
-            Debug.LogWarning("Il y a plus d'une instance de Inventory dans la scène");
+            Debug.LogWarning("Il y a plus d'une instance de Inventory dans la scï¿½ne");
             return;
         }
 
@@ -153,6 +153,13 @@ public class Inventory : MonoBehaviour
 
     public void UpdateTextMoney()
     {
+        GameObject GO = GameObject.FindGameObjectWithTag("MoneyShop");
+        if (GO != null)
+        {
+            moneyText = GO.GetComponent<Text>();
+            if (moneyText == null)
+                return;
+        }
         moneyText.text = money.ToString();
     }
 

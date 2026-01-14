@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75299f2721c297d4ca7820b960845551, type: 3}
+  m_Name: SlimeLevel
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  spawn_rate: 2
+  poolSpawn:
+  - entity: {fileID: 1702471743805231496, guid: 89a3cb8ddcccfe440a0d0e3565d0f50d, type: 3}
+    proba_spawn: 0.5
+  - entity: {fileID: 1702471743805231496, guid: b5c627b093eb53043ba4e4cd9d177b4e, type: 3}
+    proba_spawn: 0.1
+  - entity: {fileID: 1702471743805231496, guid: dfa13941a738f6145b006642bf61ddda, type: 3}
+    proba_spawn: 0.1
+  - entity: {fileID: 1702471743805231496, guid: 55db76c7e48423646a314cb57f5a339a, type: 3}
+    proba_spawn: 0.1
+  - entity: {fileID: 1702471743805231496, guid: 2116e74717de9864684861e2299cf100, type: 3}
+    proba_spawn: 0.1

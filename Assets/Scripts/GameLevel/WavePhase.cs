@@ -48,11 +48,7 @@ public class WavePhase : Phase
                     Spawn(entry.entity);
                 }   
             }
-
-            
-    
         }
-
         
         if(startingTimeWave + waveDuration < Time.time)
         {

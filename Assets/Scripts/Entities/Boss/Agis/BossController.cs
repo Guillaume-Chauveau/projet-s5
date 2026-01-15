@@ -1,8 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-//Sobieszuk Adam
-//Guillaume Chauveau
+
 public class BossController : Entity {
 
     [Header("Configuration VITALES")]
@@ -30,8 +29,6 @@ public class BossController : Entity {
     private bool isInvincible = false;
     private bool isTeleporting = false; 
     private Rigidbody2D rb;
-    private float freezeTimer = 0f;
-    private float storedAnimSpeed = 1f;
 
     // MAINTENANT UTILISÉ POUR SYNCHRONISER LA BOUCLE DE COMBAT AVEC L'ANIMATION
     private bool isAttacking = false; 
@@ -59,18 +56,6 @@ public class BossController : Entity {
     }
 
     protected void Update() {
-        if (freezeTimer > 0) {
-            freezeTimer -= Time.deltaTime;
-            if (freezeTimer <= 0) {
-                // Unfreeze
-                animator.speed = storedAnimSpeed;
-                if(rb) rb.simulated = true;
-            } else {
-                return; // Stop other update logic
-            }
-        }
-        if (isDead) return;
-        if (isHidden) return;
         base.Update();
         // S'assurer que le boss ne bouge pas s'il est Kinematic
         if (rb != null) rb.linearVelocity = Vector2.zero;
@@ -86,110 +71,19 @@ public class BossController : Entity {
         }
     }
 
-    IEnumerator EnterPhaseTwoSequence() {
-        isPhaseTwo = true;
-        isInvincible = true; 
-        isActionInProgress = true; 
-        ForceClearVFX();
-
-        Debug.Log("--- PHASE 2 START : DISPARITION ---");
-
-        List<BossController> activeClonesScripts = new List<BossController>();
-        for (int i = 0; i < phase2CloneCount; i++) {
-            GameObject c = SpawnCloneInternal(); 
-            if(c) {
-                BossController bc = c.GetComponent<BossController>();
-                if(bc) activeClonesScripts.Add(bc);
-            }
-            yield return new WaitForSeconds(0.1f);
-        }
-
-        yield return PlayAnimRoutine("Agis_Teleport_Out", 1.5f);
-        
-        isHidden = true;
-        spriteRenderer.enabled = false;
-        col.enabled = false;
-        rb.simulated = false;
-
-        while (activeClonesScripts.Count > 0) {
-            activeClonesScripts.RemoveAll(clone => clone == null || clone.isDead);
-            yield return new WaitForSeconds(0.2f); 
-        }
-
-        Debug.Log("--- PHASE 2 : LE RETOUR DU ROI ---");
-
-        transform.position = GetSmartSpawnPosition(false);
-        spriteRenderer.enabled = true;
-        yield return PlayAnimRoutine("Agis_Teleport_In", 1.5f);
-        
-        isHidden = false;
-        col.enabled = true;
-        rb.simulated = true;
-        
-        damageMultiplier = 2.5f; 
-        timeBetweenAttacks = timeBetweenAttacksP2; 
-        
-        ResetCombatState(); 
-    }
-
-    GameObject SpawnCloneInternal() {
-        Vector2 spawnPos = GetSmartSpawnPosition(true);
-        if(clonePrefab) {
-            GameObject clone = Instantiate(clonePrefab, spawnPos, Quaternion.identity);
-            BossController cloneAI = clone.GetComponent<BossController>();
-            if (cloneAI) {
-                cloneAI.isClone = true; 
-                cloneAI.damageMultiplier = 0.2f; 
-                cloneAI.pv_max = Mathf.Max(1, this.pv_max / 10); 
-                cloneAI.pv = cloneAI.pv_max;
-                cloneAI.player = this.player; // Passage de la référence Player
-                cloneAI.arenaMin = this.arenaMin;
-                cloneAI.arenaMax = this.arenaMax;
-                cloneAI.obstacleLayer = this.obstacleLayer;
-                
-                cloneAI.animator = clone.GetComponent<Animator>();
-                if(!cloneAI.animator) cloneAI.animator = clone.GetComponentInChildren<Animator>();
-                
-                cloneAI.StartCoroutine(cloneAI.PlayAnimRoutine("Agis_Teleport_In"));
-                return clone;
-            }
-        }
-        return null;
-    }
-
-    IEnumerator HighContrastFlash() {
-        spriteRenderer.color = Color.yellow; 
-        yield return new WaitForSeconds(0.05f);
-        spriteRenderer.color = Color.red; 
-        yield return new WaitForSeconds(0.05f);
-        spriteRenderer.color = Color.yellow; 
-        yield return new WaitForSeconds(0.05f);
-        spriteRenderer.color = defaultColor;
-    }
-
-    // ===================================================================================
-    // BOUCLE DE COMBAT
-    // ===================================================================================
-
     IEnumerator CombatLoop() {
-        yield return SmartWait(0.5f);
+        yield return new WaitForSeconds(1f); // Délai initial
 
-        while (!isDead) {
-            if (isTeleporting || isHidden) { yield return null; continue; }
+        while (pv > 0) {
+            if (isTeleporting || isInvincible) { yield return null; continue; }
 
             // Attente entre les attaques
             yield return new WaitForSeconds(timeBetweenAttacks);
-            float waitTime = isPhaseTwo ? timeBetweenAttacksP2 : timeBetweenAttacks;
-            yield return SmartWait(waitTime);
 
-            if (isTeleporting || isDead || isHidden) continue;
+            if (isTeleporting || isInvincible) continue;
 
-            float tpChance = 0f;
-            if (isClone) tpChance = 0.20f; 
-            else tpChance = isPhaseTwo ? 0.35f : 0.25f; 
-
-            if (Random.value < tpChance) {
-                ForceClearVFX(); 
+            // Téléportation (25% de chance)
+            if (!isClone && Random.value < 0.25f) {
                 yield return TeleportSequence();
             }
 
@@ -362,7 +256,6 @@ public class BossController : Entity {
                 if(zoneScript) zoneScript.SetDamage(Mathf.RoundToInt(10 * damageMultiplier));
             }
             yield return new WaitForSeconds(0.2f);
-            yield return SmartWait(delay);
         }
     }
 
@@ -433,22 +326,9 @@ public class BossController : Entity {
         if(col) col.enabled = true;
         isTeleporting = false;
     }
-    public void Freeze(float duration) {
-        if (isDead) return;
-        if (freezeTimer <= 0) {
-             storedAnimSpeed = animator.speed;
-             animator.speed = 0f;
-             if(rb) rb.simulated = false; 
-        }
-        freezeTimer = duration; 
-    }
-    IEnumerator SmartWait(float duration) {
-        float t = 0;
-        while(t < duration) {
-            if(freezeTimer <= 0) { 
-                t += Time.deltaTime;
-            }
-            yield return null;
-        }
+
+    public void Freeze(float duration)
+    {
+        return;
     }
 }

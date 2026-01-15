@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+//Guillaume Chauveau
 // Effet combiné Paralysie + Gel.
 // Comportement : immobilise complètement la cible (paralysie) + ralentissement supplémentaire du gel.
 public class effet_ParaGel : Ieffet

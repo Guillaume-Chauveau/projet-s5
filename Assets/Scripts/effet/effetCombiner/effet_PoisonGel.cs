@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
-
+//Guillaume Chauveau
 // Effet combiné Poison + Gel.
 // Comportement : affaiblissement des dégats et de l'armure.
 public class effet_PoisonGel : Ieffet

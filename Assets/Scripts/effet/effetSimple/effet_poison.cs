@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_poison : Ieffet
 {
     [SerializeField]

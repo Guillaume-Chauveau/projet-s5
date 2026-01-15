@@ -1,4 +1,5 @@
 using UnityEngine;
+//Bryan Leclerc 
 // Effet combiné résultant de Brulure + Paralysie.
 // Comportement : applique un dégât instantané proportionnel aux stacks et immobilise la cible.
 public class effet_BrulurePara : Ieffet

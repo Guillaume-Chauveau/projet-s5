@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
-
+//Guillaume Chauveau
 public class effet_paralysi : Ieffet
 {
     // Conserve la vitesse originale pour restauration

@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 // Effet combiné résultant de Brulure + Gel.
 // Comportement : applique un dégât instantané proportionnel aux stacks puis laisse
 // un petit effet résiduel (durée). Peut être configuré depuis l'inspecteur.

@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 // Attacher à un prefab d'ennemi pour appliquer un effet au joueur lors d'un coup
 public class EffectOnHit : MonoBehaviour
 {

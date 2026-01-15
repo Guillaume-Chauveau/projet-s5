@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_Gel : Ieffet
 {
     // Pourcentage de ralentissement (0.5 = 50% plus lent)

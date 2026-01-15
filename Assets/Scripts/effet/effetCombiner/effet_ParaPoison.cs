@@ -1,5 +1,6 @@
 using UnityEngine;
 
+//Guillaume Chauveau
 public class effet_ParaPoison : Ieffet
 {
     [Header("Paramètres ParaPoison")]

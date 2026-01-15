@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_Brulure : Ieffet
 {
 	// dégâts par seconde par stack

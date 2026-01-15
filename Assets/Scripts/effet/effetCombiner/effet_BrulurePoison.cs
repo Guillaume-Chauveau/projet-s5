@@ -1,4 +1,5 @@
 using UnityEngine;
+//Bryan Leclerc 
 // Effet combiné résultant de Brulure + Poison.
 // Comportement : fait une explosion de glace.
 public class effet_BrulurePoison : Ieffet

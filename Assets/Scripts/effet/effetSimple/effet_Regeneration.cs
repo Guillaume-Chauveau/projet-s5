@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_Regeneration : Ieffet
 {
 	// dégâts par seconde par stack

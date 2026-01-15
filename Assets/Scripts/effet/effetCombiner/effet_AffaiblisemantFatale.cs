@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Reflection;
+//Bryan Leclerc 
 // Effet combiné résultant de tout les effet
 public class effet_AffaiblisemantFatale : Ieffet
 {

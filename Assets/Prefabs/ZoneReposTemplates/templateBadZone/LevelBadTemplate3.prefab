@@ -96,7 +96,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: 'Je deteste ce village '
+      value: "Je d\xE9teste ce village "
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
@@ -104,13 +104,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: "Mais il ne m'avait pas dis qu'on ne pouvais pas traverser le portail
+      value: "Mais il ne m'avait pas dit qu'on ne pouvait pas traverser le portail
         \xE0 deux !!"
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[3]'
-      value: "J'ai \xE0 peine surv\xE9cu une zone et maintenant je coinc\xE9 ici
-        jusqu'a la fin de mes jours !"
+      value: "J'ai \xE0 peine surv\xE9cu \xE0 une zone et maintenant, je suis coinc\xE9
+        ici jusqu'\xE0 la fin de mes jours !"
       objectReference: {fileID: 0}
     - target: {fileID: 8227265450946757576, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: m_Size.x
@@ -196,17 +196,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: "Les ressources et la nourriture de qualit\xE9 est assez rare ici"
+      value: "Les ressources et la nourriture de qualit\xE9 sont assez rares ici"
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: Pense au autres et ne vide pas completement le stock du marchand s'il
-        te plait
+      value: "Pense aux autres et ne vide pas compl\xE8tement le stock du marchand
+        s'il te pla\xEEt"
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: "Je sais que tu dois combattre des monstres, mais on des bouches \xE0
-        nourrire ici"
+      value: "Je sais que tu dois combattre des monstres, mais on a des bouches \xE0
+        nourrir ici"
       objectReference: {fileID: 0}
     - target: {fileID: 8227265450946757576, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: m_Size.x
@@ -296,7 +296,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: "\xE0 part si tu travaille dans les pompes fun\xE8bres comme moi !"
+      value: "\xE0 part si tu travailles dans les pompes fun\xE8bres comme moi !"
       objectReference: {fileID: 0}
     - target: {fileID: 7281066360260754170, guid: 99ac426eab77fd4418c9eb9119490430, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'

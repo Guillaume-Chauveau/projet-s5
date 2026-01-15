@@ -49,6 +49,7 @@ public class effet_Brulure : Ieffet
 				int beforePV = entity.pv;
 				entity.dealDammage(toDeal);
 				int afterPV = entity.pv;
+				/*
 				if (afterPV == beforePV)
 				{
 					// Si la défense annule tout, on force 1 PV retiré
@@ -58,6 +59,7 @@ public class effet_Brulure : Ieffet
 						entity.death();
 					}
 				}
+				*/
 				damageAccumulator -= toDeal;
 			}
 		}

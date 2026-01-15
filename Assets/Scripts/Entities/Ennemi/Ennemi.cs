@@ -152,7 +152,7 @@ public class Ennemi : Entity
         ChangerEtat(new EnnemiFrozenState(this, duration));
     }
 
-    public void dealDammage(int dammage)
+    public override void dealDammage(int dammage)
     {
         if(dammage >= pv|| pv<=0)
         {
@@ -184,8 +184,13 @@ public class Ennemi : Entity
          
     }
 
-    public void death()
+    public override void death()
     {
+        if (effetManager != null)
+        {
+            effetManager.RemoveAllEffects();
+        }
+
         GetComponent<LootBag>().InstantiateLoot(transform.position);
 
         if (sonDeMort != null)

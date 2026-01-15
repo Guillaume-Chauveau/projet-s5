@@ -52,7 +52,7 @@ public class DialogueTrigger : MonoBehaviour
     //appele l'instance de dialogue
     void TriggerDialogue()
     {
-        DialogueManager.instance.StartDialogue(dialogue, itemsToSell,weaponToFuse, isAShop, isABS);
+        DialogueManager.instance.StartDialogue(dialogue, itemsToSell, isAShop, isABS);
     }
     
     

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 10
   name: peinture rouge
-  description: Rouge comme Ferrari (vitesse
+  description: Rouge comme Ferrari (vitesse)
   image: {fileID: 3668563724520702926, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
   prix: 5

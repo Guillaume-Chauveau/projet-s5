@@ -137,11 +137,11 @@ public class DialogueManager : MonoBehaviour
         GameObject GO = GameObject.FindGameObjectWithTag("MoneyShop");
         if (GO != null)
         {
-            moneyText = GO.GetComponent<Text>();
-            if (moneyText == null)
+            Inventory.instance.moneyText = GO.GetComponent<Text>();
+            if (Inventory.instance.moneyText == null)
                 return;
         }
-        moneyText.text = Inventory.instance.money.ToString();
+        Inventory.instance.moneyText.text = Inventory.instance.money.ToString();
     }
 
     //initialise l'ui du shop quand le joueur interagie avec 
@@ -388,7 +388,7 @@ public class DialogueManager : MonoBehaviour
     }
 
     //lance tout type de dialogue et redirige vers une fonction adapter selon le type de png
-    public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
+    public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, bool isAShop, bool isABS)
     {
         if (Input.GetKeyDown(KeyCode.E))
         {

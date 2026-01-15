@@ -140,17 +140,16 @@ MonoBehaviour:
     name: Pierre
     sentences:
     - Tu n'as pas vraiment eu de chance en arrivant ici
-    - "Mais on a tout de m\xEAme des accomodations ici, ce village n'est pas completement
+    - "Mais on a tout de m\xEAme des accommodations ici, ce village n'est pas compl\xE8tement
       vide "
-    - "Tu vois l'homme myst\xE8rieux \xE0 capuche un peu plus haut, il a pas l'air
-      sympa mais c'est lui qui nous fourni tout nos vivres"
-    - "Si tu veux am\xE9liorer tes armes,  tu trouvra le forgerons un peu plus \xE0
-      gauche \xE0 cot\xE9 du chaudron"
-    - "La st\xE8le carr\xE9 au sud du pont te permettra de partir"
+    - "Tu vois l'homme myst\xE9rieux \xE0 capuche un peu plus haut, il n'a pas l'air
+      sympa, mais c'est lui qui nous fournit tous nos vivres"
+    - "Si tu veux am\xE9liorer tes armes, tu trouveras le forgeron un peu plus \xE0
+      gauche \xE0 c\xF4t\xE9 du chaudron"
+    - "La st\xE8le carr\xE9e au sud du pont te permettra de partir"
     - Bonne chance pour la suite
   isInRange: 0
   itemsToSell: []
-  weaponToFuse: []
   isAShop: 0
   isABS: 0
 --- !u!61 &4736421578712347028

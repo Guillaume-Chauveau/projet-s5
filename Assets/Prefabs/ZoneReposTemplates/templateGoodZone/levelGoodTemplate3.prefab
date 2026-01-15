@@ -64,16 +64,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: "Les sacrifices sont fait au tirages au sort par question d'\xE9quiter"
+      value: "Les sacrifices sont faits au tirage au sort par question d'\xE9quit\xE9"
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: 'On pourrait y croire quand des nobles comme moi on finis ici '
+      value: 'On pourrait y croire quand des nobles comme moi, on finit ici '
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: "Mais je suis sur que j'ai servi d'exemple, le tirage est truqu\xE9
-        j'en suis sur !"
+      value: "Mais je suis s\xFBr que j'ai servi d'exemple, le tirage est truqu\xE9,
+        j'en suis s\xFBr !"
       objectReference: {fileID: 0}
     - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: m_Name
@@ -163,7 +163,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: 'Je ne comprend pas comment tu peux choisir de rester seul '
+      value: 'Je ne comprends pas comment tu peux choisir de rester seul '
       objectReference: {fileID: 0}
     - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: m_Name
@@ -245,12 +245,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: 'Il y a si peut de place ici '
+      value: 'Il y a si peu de place ici '
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: 'Si je decide de fonder une famille je ne pourais jamais leur donner
-        un jardin aussi grand que celui que j''au eu plus jeune '
+      value: "Si je d\xE9cide de fonder une famille, je ne pourrai jamais leur donner
+        un jardin aussi grand que celui que j'ai eu plus jeune "
       objectReference: {fileID: 0}
     - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: m_Name
@@ -332,7 +332,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: 'Si je m''entraine au combat, on pourrait aventurer le donjon ensemle '
+      value: "Si je m'entra\xEEne au combat, on pourra s'aventurer dans le donjon
+        ensemble "
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
@@ -344,7 +345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[3]'
-      value: 'S''il te plait je veux partir '
+      value: "S'il te pla\xEEt, je veux partir "
       objectReference: {fileID: 0}
     - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: m_Name
@@ -426,15 +427,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: "Batir ce village n'as pas \xE9t\xE9 facile, les ressources sont rares "
+      value: "B\xE2tir ce village n'a pas \xE9t\xE9 facile, les ressources sont rares "
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: 'Tu es le bienvenue si tu veux rester ici '
+      value: 'Tu es le bienvenu si tu veux rester ici '
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: On a toujours besoins de plus d'aide pour maintenir ce village
+      value: On a toujours besoin de plus d'aide pour maintenir ce village
       objectReference: {fileID: 0}
     - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: m_Name
@@ -516,16 +517,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: 'Tu pense qu''on pourrait trouver quelque chose de nouveau en prenant
-        l''ocean '
+      value: "Tu penses qu'on pourrait trouver quelque chose de nouveau en prenant
+        l'oc\xE9an "
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: "Peut \xEAtre si j'avais quelq'un pour m'accompagner ce serais faisable"
+      value: "Peut-\xEAtre si j'avais quelqu'un pour m'accompagner, ce serait faisable"
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: "Tout le monde ici semble s'\xEAtre abandonner \xE0 leur sort"
+      value: "Tout le monde ici semble s'\xEAtre abandonn\xE9 \xE0 leur sort"
       objectReference: {fileID: 0}
     - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: m_Name
@@ -607,15 +608,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[0]'
-      value: "Je me demande comment le marchand r\xE9cup\xE8re sa marcahndise "
+      value: "Je me demande comment le marchand r\xE9cup\xE8re sa marchandise"
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[1]'
-      value: On a pas vraiment la place pour grand chose ici
+      value: On n'a pas vraiment la place pour grand-chose ici
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[2]'
-      value: "Peut \xEAtre de la magie  "
+      value: "Peut-\xEAtre de la magie  "
       objectReference: {fileID: 0}
     - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
       propertyPath: 'dialogue.sentences.Array.data[3]'

@@ -17,6 +17,22 @@ public class effet_PoisonGel : Ieffet
     private float damageDealtOriginal;
     private float damageTakenOriginal;
 
+    private StatusEffectController statusController;
+
+    private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Poison);
+        statusController?.ApplyEffect(StatusEffectType.Freeze);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Poison);
+        statusController?.StopEffect(StatusEffectType.Freeze);
+	}
+
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);

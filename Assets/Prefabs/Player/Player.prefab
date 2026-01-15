@@ -5336,7 +5336,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23da1468aab049d49ad22ca0b66cb57c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectController
-  defaultDuration: 3
   burnParticles: {fileID: 6468261251816674097}
   poisonParticles: {fileID: 8810446622070771179}
   freezeParticles: {fileID: 3092877175100013164}
@@ -5811,6 +5810,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6940149691553074657}
     m_Modifications:
+    - target: {fileID: 891223606307599316, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1600
+      objectReference: {fileID: 0}
+    - target: {fileID: 891223606307599316, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -59
+      objectReference: {fileID: 0}
     - target: {fileID: 1463578171106340246, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
       propertyPath: m_SizeDelta.x
       value: 1638.2784
@@ -5819,6 +5826,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 846.2782
       objectReference: {fileID: 0}
+    - target: {fileID: 1713805970290256617, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3333528181124185541, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3417691836568140827, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -5826,6 +5841,10 @@ PrefabInstance:
     - target: {fileID: 3417691836568140827, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4737778355295338054, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5403891515059605720, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
       propertyPath: m_AnchorMax.x
@@ -5918,6 +5937,10 @@ PrefabInstance:
     - target: {fileID: 8367876391403620296, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
       propertyPath: m_Name
       value: UI_Principale
+      objectReference: {fileID: 0}
+    - target: {fileID: 8399642771153541127, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8540639823506689206, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
       propertyPath: m_AnchorMax.y

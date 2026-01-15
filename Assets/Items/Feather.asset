@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 3
   name: feather
-  description: "Cette plume vous rend l\xE9ger comme l'air et augmente votre vitesse"
+  description: "Cette plume vous rend l\xE9ger comme l'air et augmente votre vitesse
+    (vitesse)"
   image: {fileID: -4074965458597259745, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
   hpRecovered: 0
   prix: 20
@@ -26,4 +27,4 @@ MonoBehaviour:
   poisonNulifie: 0
   expBonus: 0
   maxNbItem: 1
-  value: 20
+  value: 17

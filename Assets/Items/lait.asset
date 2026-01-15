@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 21
   name: Lait
-  description: Pour avoir des os fort et solides
+  description: Pour avoir des os fort et solides (hp et defense)
   image: {fileID: 4085438207429012884, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 15
   prix: 30
@@ -26,4 +26,4 @@ MonoBehaviour:
   poisonNulifie: 0
   expBonus: 0
   maxNbItem: 1
-  value: 20
+  value: 21

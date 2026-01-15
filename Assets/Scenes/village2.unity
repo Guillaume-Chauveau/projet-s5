@@ -255,6 +255,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7365785436477615524, guid: 98e294b811f762d418afedb83aadb741, type: 3}
+      propertyPath: money
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 8749314409498062815, guid: 98e294b811f762d418afedb83aadb741, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -191834,11 +191838,11 @@ PrefabInstance:
       objectReference: {fileID: 780817196750317966, guid: dc70e9fb421788241b15d5969ca36f4c, type: 3}
     - target: {fileID: 3933854422836321217, guid: 30562b7edc0d5894593f26237e038031, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.1859
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 3933854422836321217, guid: 30562b7edc0d5894593f26237e038031, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.74121
+      value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 3933854422836321217, guid: 30562b7edc0d5894593f26237e038031, type: 3}
       propertyPath: m_LocalPosition.z

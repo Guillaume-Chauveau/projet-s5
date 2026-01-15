@@ -50,15 +50,13 @@ MonoBehaviour:
     name: Alain
     sentences:
     - Bienvenue dans notre humble village
-    - "Tu pourras trouver notre marchand \xE0 un plus haut en suivant l'all\xE9 de
-      buisson"
+    - "Tu pourras trouver notre marchand un plus haut en suivant l'all\xE9e de buissons"
     - "Et un forgeron pr\xE8s de la maison jaune apr\xE8s le pont de droite"
-    - "J'\xE9spere que tu pourra bien t'integrer et t'\xE9panouir ici"
-    - "Cepandant si tu souhaite partir la st\xE8le carr\xE9 au sud du puit te permetra
-      de partir"
+    - "J'esp\xE8re que tu pourras bien t'int\xE9grer et t'\xE9panouir ici"
+    - "Cependant, si tu souhaites partir, la st\xE8le carr\xE9e au sud du puits te
+      permettra de partir"
   isInRange: 0
   itemsToSell: []
-  weaponToFuse: []
   isAShop: 0
   isABS: 0
 --- !u!61 &9092054200678028527

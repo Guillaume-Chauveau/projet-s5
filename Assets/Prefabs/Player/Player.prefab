@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 640ab8f61ae08974aae012a3607d6e48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  money: 300
+  money: 20
   moneyText: {fileID: 0}
   hp: {fileID: 7256532142777970944}
   vitesse: {fileID: 8211420835626728597}

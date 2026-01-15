@@ -10,6 +10,22 @@ public class effet_BrulurePoison : Ieffet
     public int degats = 20;         // Dégâts de base
     public float rayon = 3.0f;      // Rayon de l'explosion
 
+    private StatusEffectController statusController;
+
+    private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Burn);
+        statusController?.ApplyEffect(StatusEffectType.Poison);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Burn);
+        statusController?.StopEffect(StatusEffectType.Poison);
+	}
+
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);

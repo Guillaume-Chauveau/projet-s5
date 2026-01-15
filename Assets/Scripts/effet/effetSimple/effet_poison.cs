@@ -1,6 +1,6 @@
 using UnityEngine;
-
-public class effet_asfici : Ieffet
+//Guillaume Chauveau
+public class effet_poison : Ieffet
 {
     [SerializeField]
     public int réduction_de_vie = 10;
@@ -26,6 +26,7 @@ public class effet_asfici : Ieffet
 		base.Initialize(initialStacks);
 		tickAccumulator = 0f;
         active = false;
+        Debug.LogWarning("Effet poison initialisé");
     }
 
 	public override bool Tick(float deltaTime, GameObject target)
@@ -37,11 +38,8 @@ public class effet_asfici : Ieffet
             var entity = target.GetComponent<Entity>();
             if (entity != null)
             {
-                entity.pv_max = entity.pv_max - réduction_de_vie;
-                if (entity.pv > entity.pv_max)
-                {
-                    entity.pv = entity.pv_max;
-                }
+                int damage = Mathf.RoundToInt((réduction_de_vie + tickAccumulator) * stacks);
+                entity.dealPoisonDammage(damage);
             }
             active = true;
         }

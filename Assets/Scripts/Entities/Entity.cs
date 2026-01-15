@@ -99,6 +99,21 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
+    public virtual void death()
+    {
+        // retire les effet a la mort
+        if (effetManager != null)
+        {
+            effetManager.RemoveAllEffects();
+        }
+        Destroy(gameObject);
+    }
+    
+    public virtual void heal(int healAmount)
+    {
+        pv = Mathf.Min(pv + healAmount, pv_max);
+    }
+
     public virtual void healDammage(int heal)
     {
         if (pv + heal < pv_max)
@@ -157,17 +172,6 @@ public abstract class Entity : MonoBehaviour
     {
         luck += bonusLuck;
     }
-
-    public virtual void death()
-    {
-        // retire les effet a la mort
-        if (effetManager != null)
-        {
-            effetManager.RemoveAllEffects();
-        }
-        Destroy(gameObject);
-    }
-
     public void stamRegen(float quantity)
     {
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);

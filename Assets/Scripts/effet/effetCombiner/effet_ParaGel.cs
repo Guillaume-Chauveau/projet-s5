@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+//Guillaume Chauveau
 // Effet combiné Paralysie + Gel.
 // Comportement : immobilise complètement la cible (paralysie) + ralentissement supplémentaire du gel.
 public class effet_ParaGel : Ieffet
@@ -34,7 +35,7 @@ public class effet_ParaGel : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        
+        Debug.LogWarning("Effet ParaGel initialisé");
         targetObject = gameObject;
         entityCible = targetObject.GetComponent<Entity>();
 

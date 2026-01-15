@@ -13,6 +13,8 @@ using UnityEngine;
 public class AnimationEventRelay : MonoBehaviour
 {
     private MeleeWeapon meleeWeaponScript; // Référence au script MeleeWeapon sur le parent (WeaponPivot).
+    public Ieffet effectOnHitPrefab;
+    public int effectStacks = 1;
 
     void Awake() 
     {
@@ -39,6 +41,20 @@ public class AnimationEventRelay : MonoBehaviour
         if (meleeWeaponScript != null)
         {
             meleeWeaponScript.DoDamage();
+        }
+
+        if (meleeWeaponScript != null)
+        {
+            if (effectOnHitPrefab != null)
+            {
+                meleeWeaponScript.effectOnHitPrefab = effectOnHitPrefab;
+                meleeWeaponScript.effectStacks = effectStacks;
+            }
+            
+        }
+        else
+        {
+            Debug.LogError("Bullet script not found on bullet prefab!"); // Message d'erreur si le script Bullet n'est pas trouvé
         }
 
     }

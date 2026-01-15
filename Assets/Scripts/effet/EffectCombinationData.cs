@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-
+//Guillaume Chauveau
 [System.Serializable]
 public class EffectCombinationData
 {

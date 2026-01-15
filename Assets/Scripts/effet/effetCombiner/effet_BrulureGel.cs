@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 // Effet combiné résultant de Brulure + Gel.
 // Comportement : applique un dégât instantané proportionnel aux stacks puis laisse
 // un petit effet résiduel (durée). Peut être configuré depuis l'inspecteur.
@@ -34,7 +34,7 @@ public class effet_BrulureGel : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-
+        Debug.LogWarning("Effet BrulureGel initialisé");
         entityCible = gameObject.GetComponent<Entity>();
         if (entityCible != null)
         {

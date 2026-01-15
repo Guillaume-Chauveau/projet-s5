@@ -227,6 +227,12 @@ public class Player : Entity
         base.changePoisonReduction(poisonNulifie);
     }
 
+    public override void heal(int healAmount)
+    {
+        base.heal(healAmount);
+        GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+    }
+
     public override void death()
     {
 

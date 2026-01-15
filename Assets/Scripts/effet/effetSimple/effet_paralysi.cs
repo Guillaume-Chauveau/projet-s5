@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
-
+//Guillaume Chauveau
 public class effet_paralysi : Ieffet
 {
     // Conserve la vitesse originale pour restauration
@@ -25,17 +25,30 @@ public class effet_paralysi : Ieffet
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-
+        Debug.LogWarning("Effet paralysi initialisé");
         targetObject = gameObject;
-
-        // Réinitialiser les cooldowns de toutes les armes attachées au joueur/cible
-        var armes = targetObject.GetComponentsInChildren<Weapon>(true);
-        foreach (var arme in armes)
+        //vérifi si la cible a le tag "Enemy"
+        if (targetObject.tag == "Enemy")
         {
-            if (arme != null)
+            //appel la fonction freeze de l'ennemi
+            targetObject.GetComponent<Ennemi>().Freeze(puissance);
+        }
+        else{
+            //vérifi si la cible a le composen "BossController"
+            if (targetObject.GetComponent<BossController>())
             {
-                arme.addCooldown(puissance);
-                Debug.Log($"Reset cooldown for weapon {arme.name} on {targetObject.name}");
+                //appel la fonction freeze de l'ennemi
+                targetObject.GetComponent<BossController>().Freeze(puissance/2);
+            }
+            // Réinitialiser les cooldowns de toutes les armes attachées au joueur/cible
+            var armes = targetObject.GetComponentsInChildren<Weapon>(true);
+            foreach (var arme in armes)
+            {
+                if (arme != null)
+                {
+                    arme.addCooldown(puissance);
+                    Debug.Log($"Reset cooldown for weapon {arme.name} on {targetObject.name}");
+                }
             }
         }
     }
@@ -49,13 +62,19 @@ public class effet_paralysi : Ieffet
 
     public override void OnEnd(GameObject target)
     {
-        var armes = targetObject.GetComponentsInChildren<Weapon>(true);
-        foreach (var arme in armes)
+        if (targetObject.tag == "Ennemi")
         {
-            if (arme != null)
+            return;
+        }
+        else{
+            var armes = targetObject.GetComponentsInChildren<Weapon>(true);
+            foreach (var arme in armes)
             {
-                arme.addCooldown(-puissance);
+                if (arme != null)
+                {
+                    arme.addCooldown(-puissance);
                 Debug.Log($"Reset cooldown for weapon {arme.name} on {targetObject.name}");
+            }
             }
         }
     }

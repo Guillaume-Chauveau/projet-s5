@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_Brulure : Ieffet
 {
 	// dégâts par seconde par stack
@@ -26,6 +26,7 @@ public class effet_Brulure : Ieffet
 	{
 		base.Initialize(initialStacks);
 		tickAccumulator = 0f;
+		Debug.LogWarning("Effet brulure initialisé");
 	}
 
 	public override bool Tick(float deltaTime, GameObject target)

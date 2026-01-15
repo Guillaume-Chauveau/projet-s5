@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 27
   name: Poudre blanche
-  description: pour booster votre energie
+  description: "pour booster votre energie (d\xE9gats et vitesse)"
   image: {fileID: -7932965374641464737, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
-  prix: 20
-  speedBonus: 6
-  damageMalus: 0
+  prix: 30
+  speedBonus: 2
+  damageMalus: 15
   staminaBonus: 0
   defBonus: 0
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
   maxNbItem: 1
-  value: 20
+  value: 5

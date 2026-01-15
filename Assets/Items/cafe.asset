@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 17
   name: "Caf\xE9"
-  description: Recuperer toute votre stamina en un instant
+  description: Recuperer toute votre stamina en un instant (stamina)
   image: {fileID: 7605040031385326976, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
   prix: 10
@@ -25,5 +25,5 @@ MonoBehaviour:
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 5
-  value: 20
+  maxNbItem: 3
+  value: 14

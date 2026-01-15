@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 5
   name: Cigarette
-  description: Fumer tue mais augmente votre chance
+  description: "Fumer tue mais augmente votre chance (d\xE9gats et chance)"
   image: {fileID: 2155737416887632197, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
   prix: 30
@@ -22,7 +22,7 @@ MonoBehaviour:
   damageMalus: 10
   staminaBonus: 0
   defBonus: 0
-  luckBonus: 20
+  luckBonus: 5
   poisonNulifie: 0
   expBonus: 0
   maxNbItem: 5

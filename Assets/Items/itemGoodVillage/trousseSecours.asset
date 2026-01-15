@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 14
   name: Trousse de secours
-  description: Kit pour vous soigner en cas d'empoisonnement
+  description: Kit pour vous soigner en cas d'empoisonnement (baisse les effets de
+    poison)
   image: {fileID: -7209224154715972734, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
-  hpRecovered: 0
-  prix: 30
+  hpRecovered: 30
+  prix: 25
   speedBonus: 0
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0
   luckBonus: 0
-  poisonNulifie: 20
+  poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 5
-  value: 20
+  maxNbItem: 2
+  value: 10

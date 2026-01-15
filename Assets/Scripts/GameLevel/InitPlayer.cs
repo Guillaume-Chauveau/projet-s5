@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan Guillot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;

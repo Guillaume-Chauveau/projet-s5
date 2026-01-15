@@ -14,16 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 3
   name: feather
-  description: "Cette plume vous rend l\xE9ger comme l'air et augmente votre vitesse"
+  description: "Cette plume vous rend l\xE9ger comme l'air et augmente votre vitesse
+    (vitesse)"
   image: {fileID: -4074965458597259745, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
   hpRecovered: 0
   prix: 20
-  speedBonus: 5
+  speedBonus: 1
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 2
-  value: 20
+  maxNbItem: 1
+  value: 17

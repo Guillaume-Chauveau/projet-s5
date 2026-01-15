@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 11
   name: Cactus
-  description: "Ses piques entraineront votre d\xE9fense"
+  description: "Ses piques entraineront votre d\xE9fense (d\xE9gats et defense)"
   image: {fileID: 3888804869824486470, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
-  prix: 12
+  prix: 5
   speedBonus: 0
-  damageMalus: 0
+  damageMalus: 15
   staminaBonus: 0
-  defBonus: 5
+  defBonus: 2
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 2
-  value: 20
+  maxNbItem: 1
+  value: 16

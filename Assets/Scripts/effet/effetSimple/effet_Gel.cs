@@ -3,7 +3,7 @@ using UnityEngine;
 public class effet_Gel : Ieffet
 {
     // Pourcentage de ralentissement (0.5 = 50% plus lent)
-    public float ralentissement = 0.5f;
+    public float ralentissement = 0.15f;
 
     // La vitesse originale de la cible (pour la restaurer)
     private float vitesseOriginale;
@@ -46,7 +46,7 @@ public class effet_Gel : Ieffet
         // Met à jour la vitesse si le nombre de stacks change
         if (entityCible != null)
         {
-            entityCible.speed = vitesseOriginale * (1f - (ralentissement * stacks));
+            entityCible.speed = vitesseOriginale * (1f - (stacks*ralentissement));
             if (entityCible.speed < 0f)
             {
                 entityCible.speed = 0f;

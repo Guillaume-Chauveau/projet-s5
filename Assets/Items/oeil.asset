@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 41
   name: Oeil
-  description: Un artefact qui vous permetra d'augmenter votre experience
+  description: Un artefact qui vous permetra d'augmenter votre experience (exp)
   image: {fileID: 4177281249769958098, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
   prix: 15

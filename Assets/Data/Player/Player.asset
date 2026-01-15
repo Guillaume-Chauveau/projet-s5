@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EntityData
   pv_max: 50
   pc_max: 50
-  speed: 10
+  speed: 7
   def: 2
   luck: 0
   stamina_max: 50

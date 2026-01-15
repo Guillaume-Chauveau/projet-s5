@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan Guillot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -153,7 +159,10 @@ public abstract class Entity : MonoBehaviour
 
     public virtual void addSpeed (float bonusSpeed)
     {
-        speed += bonusSpeed;
+        if (speed + bonusSpeed > 1){
+           speed += bonusSpeed; 
+        }
+        
     }
 
     public virtual void replenishStamina(float bonusStamina)

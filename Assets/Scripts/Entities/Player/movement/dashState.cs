@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan Guillot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -55,9 +61,9 @@ public class dashState : PlayerState
         
         // Raycast 2D : utilisez la direction de dash (ou transform.right/transform.up selon votre orientation)
         Vector2 dir = dashMove.normalized;
-        Vector2 origin = (Vector2)player.tr.position + dir;
+        Vector2 origin = (Vector2)player.tr.position;
         
-        float maxDist = 0.3f;
+        float maxDist = (dashMove * player.speed * speedMultiplier * Time.deltaTime).magnitude;
 
         //Debug.DrawLine(origin, origin + dir * maxDist); // visualiser dans la Scene view
 

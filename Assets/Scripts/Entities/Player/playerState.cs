@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan Guillot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 public abstract class PlayerState : State 

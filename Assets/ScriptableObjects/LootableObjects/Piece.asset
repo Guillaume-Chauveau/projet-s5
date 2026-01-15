@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Loot
   lootSprite: {fileID: 2056579901289315301, guid: c3204c553e39bf547859c418aa11fe88, type: 3}
   lootName: Piece
-  dropChance: 100
+  dropChance: 50

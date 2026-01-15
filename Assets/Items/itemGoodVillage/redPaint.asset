@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 10
   name: peinture rouge
-  description: Rouge comme Ferrari (vitesse
+  description: Rouge comme Ferrari (vitesse)
   image: {fileID: 3668563724520702926, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
   prix: 5
-  speedBonus: 3
+  speedBonus: 1
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 2
-  value: 20
+  maxNbItem: 1
+  value: 2

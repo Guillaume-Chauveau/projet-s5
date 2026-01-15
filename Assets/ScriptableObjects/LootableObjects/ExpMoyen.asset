@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Loot
   lootSprite: {fileID: 2785661945409641489, guid: 4a681c1d375bc0449826f0e44ddeb8ce, type: 3}
   lootName: ExpMoyen
-  dropChance: 50
+  dropChance: 70

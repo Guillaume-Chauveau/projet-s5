@@ -15,10 +15,11 @@ MonoBehaviour:
   id: 42
   name: Coeur
   description: Un artefact puissant qui vous permetra d'augmenter votre experience
+    (exp)
   image: {fileID: -69763274, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 0
-  prix: 30
-  speedBonus: 2
+  prix: 20
+  speedBonus: 0
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0
@@ -26,4 +27,4 @@ MonoBehaviour:
   poisonNulifie: 0
   expBonus: 50
   maxNbItem: 2
-  value: 20
+  value: 14

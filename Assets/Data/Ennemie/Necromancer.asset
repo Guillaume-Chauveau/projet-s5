@@ -21,7 +21,7 @@ MonoBehaviour:
   degats_base: 0
   porteeAttaque_base: 60
   porteeFuite_base: 10
-  delaiAttaque_base: 5
+  delaiAttaque_base: 7
   distanceDetection: 500000
   nom: Necromancer
   bulletPrefab: {fileID: 1702471743805231496, guid: 2eca2dd93d574a344b9f4244730c502b, type: 3}

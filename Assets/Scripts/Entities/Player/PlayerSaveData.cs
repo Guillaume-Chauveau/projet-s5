@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Ethan Guillot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerSaveData", menuName = "Scriptable Objects/PlayerSaveData")]

@@ -33,6 +33,9 @@ public class BossController : Entity {
     // MAINTENANT UTILISÉ POUR SYNCHRONISER LA BOUCLE DE COMBAT AVEC L'ANIMATION
     private bool isAttacking = false; 
 
+    [Header("TP")]
+    public GameObject tp_object; 
+
     protected void Start() {
         base.Start(); 
 
@@ -69,6 +72,11 @@ public class BossController : Entity {
         if (!isClone && !isPhaseTwo && pv <= pv_max * 0.5f) {
             StartCoroutine(TransitionToPhaseTwo());
         }
+    }
+
+    public override void death()
+    {
+        tp_object.SetActive(true);
     }
 
     IEnumerator CombatLoop() {

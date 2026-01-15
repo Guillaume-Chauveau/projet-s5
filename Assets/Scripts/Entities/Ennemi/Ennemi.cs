@@ -44,6 +44,15 @@ public class Ennemi : Entity
 
     public HealthBar healthBar;
 
+    void Awake()
+    {
+        GameObject balise = GameObject.FindGameObjectWithTag("BaliseLevel");   
+        if (balise == null)
+        {
+            Destroy(gameObject);
+        }
+    }    
+
     public new void Start()
     {
         base.Start();

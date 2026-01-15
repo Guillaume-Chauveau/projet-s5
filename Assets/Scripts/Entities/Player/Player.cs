@@ -306,7 +306,7 @@ public class Player : Entity
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "Piece") {
-                Inventory.instance.UpdateMoney(1);
+                Inventory.instance.UpdateMoney(5);
                 Destroy(collider.gameObject);
             }
 

@@ -8,6 +8,8 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
 using System.Collections.Generic;
+using System.Collections;
+
 
 
 public class LevelManager : MonoBehaviour
@@ -28,6 +30,9 @@ public class LevelManager : MonoBehaviour
     public int numShop = 0; 
 
     public string SceneWin = "WinMenu";
+    public string nScene = "level";
+    public string LoadingScene = "Chargement";
+
 
     void Awake()
     {
@@ -148,6 +153,33 @@ public class LevelManager : MonoBehaviour
             numPhase += 1;
         }
         
+    }
+
+
+
+    public IEnumerator LoadWithLoadingScreen()
+    {
+        // Chargement de l'écran de chargement
+        SceneManager.LoadScene(LoadingScene);
+
+        // Laisse le temps à la scène de chargement de s'afficher
+        yield return null;
+
+        // Chargement asynchrone de la scène finale
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(nScene);
+        asyncLoad.allowSceneActivation = false;
+
+        // Attente minimale (optionnelle, pour forcer un temps d'écran)
+        yield return new WaitForSeconds(2f);
+
+        // Attente de la fin réelle du chargement
+        while (asyncLoad.progress < 0.9f)
+        {
+            yield return null;
+        }
+
+        // Activation de la scène finale
+        asyncLoad.allowSceneActivation = true;
     }
 
 

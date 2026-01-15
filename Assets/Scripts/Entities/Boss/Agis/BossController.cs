@@ -77,6 +77,7 @@ public class BossController : Entity {
     public override void death()
     {
         tp_object.SetActive(true);
+        base.death();
     }
 
     IEnumerator CombatLoop() {

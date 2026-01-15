@@ -22,6 +22,7 @@ public class MainMenu : MonoBehaviour
     }
     public void StartGameCinematique()
     {
+        //charge la cinematique de début de jeu
         SceneManager.LoadScene("story");
     }
     // Méthode appelée lorsqu’on clique sur le bouton "Paramètres"

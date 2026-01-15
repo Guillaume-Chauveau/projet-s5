@@ -119,6 +119,81 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &47768453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 47768454}
+  - component: {fileID: 47768456}
+  - component: {fileID: 47768455}
+  m_Layer: 5
+  m_Name: logo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &47768454
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47768453}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1060075162}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 5.7e-14, y: -2618.9}
+  m_SizeDelta: {x: 853.96, y: 658.54}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &47768455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47768453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -4320295261928297051, guid: 57281f347a7e8984b915b3160ae114e2, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &47768456
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47768453}
+  m_CullTransparentMesh: 1
 --- !u!1 &383592760
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,13 +406,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1086587729}
-  - {fileID: 1241903014}
+  - {fileID: 47768454}
   m_Father: {fileID: 1039533034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 0, y: -2431.2}
-  m_SizeDelta: {x: 0, y: 4862.4}
+  m_AnchoredPosition: {x: 0, y: -2948.19}
+  m_SizeDelta: {x: 0, y: 5896.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1060075163
 Animator:
@@ -407,8 +482,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -2431.2}
-  m_SizeDelta: {x: 1920, y: 4862.4}
+  m_AnchoredPosition: {x: 0, y: -2730.6}
+  m_SizeDelta: {x: 1920, y: 5461.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1086587730
 MonoBehaviour:
@@ -445,17 +520,19 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: "<SIZE=200><B>ENDLESS\xB2</B></SIZE>\n<SIZE=70>ROGUELITE ROGUELIKE Cree
     sur Unity</SIZE>\n\n<SIZE=160><B>ASSETS UTILISES</B></SIZE>\n\n<SIZE=120>- GRAPHISMES
-    et Animation -</SIZE>\n<SIZE=60>Adam Sobieszuk</SIZE>\n\n<SIZE=60>Nom de l'asset\n<I>AUTEUR
-    DE l'asset</I></SIZE>\n\n<SIZE=60>Nom de l'asset\n<I>AUTEUR DE l'asset</I></SIZE>\n\n<SIZE=120>-
-    AUDIO -</SIZE>\n<SIZE=60>NOM DE L'AUDIO\n<I>PAR BRYAN LECLERC</I></SIZE>\n\n<SIZE=120>-
+    et Animation -</SIZE>\n\n<SIZE=60>structures-on-water\n<I>Sr.Toasty On itch.io</I></SIZE>\n\n<SIZE=60>villagetopdown\n<I>PIXELJAD
+    On itch.io</I></SIZE>\n\n<SIZE=60>hana-caraka-topdown-tileset\n<I>Otterisk On
+    itch.io</I></SIZE>\n\n<SIZE=60>RPG character sprite\n<I>javikolog On itch.io</I></SIZE>\n\n<SIZE=60>Items\n<I>Glionox
+    On itch.io</I></SIZE>\n\n<SIZE=120>- AUDIO -</SIZE>\n<SIZE=60><I>PAR BRYAN LECLERC</I></SIZE>\n\n<SIZE=120>-
     POLICES -</SIZE>\n<SIZE=60>ThaleahFat\n<I>par Rick Hoppmann</I></SIZE>\n\n<SIZE=120><B>Developpement
     et programmation</B></SIZE>\n<SIZE=60>- MENU -\n<I>par Antoine BENJAMIN PIERROT
     - Florion GAUBERT</I></SIZE>\n\n<SIZE=60>- Cartes et generation d'obstacles -\n<I>par
     Guillaume CHAUVEAU - Ambre VIAU</I></SIZE>\n\n<SIZE=60>- Armes -\n<I>par Simon
     LESIRE-OGREL - Damien JEGOU</I></SIZE>\n\n<SIZE=60>- JOUEUR -\n<I>par Ethan GUILLOT</I></SIZE>\n\n<SIZE=60>-
-    Systeme de niveau -\n<I>par Christophe SOSSOU</I></SIZE>\n\n<SIZE=60>- Zone de
-    Repos et Marchand -\n<I>par Naomie Fazer</I></SIZE>\n\n<SIZE=60>- Systeme Aleatoire
-    -\n<I>par Clement Gelin</I></SIZE>\n\n<SIZE=60><I>Merci d'avoir joue \u2764</I></SIZE>\n"
+    Systeme de niveau -\n<I>par Christophe SOSSOU</I></SIZE>\n\n<SIZE=60>- Systeme
+    de Boss -\n<I>par Adam SOBIESZUK</I></SIZE>\n\n<SIZE=60>- Zone de Repos et Marchand
+    -\n<I>par Naomie Fazer</I></SIZE>\n\n<SIZE=60>- Systeme Aleatoire -\n<I>par Clement
+    Gelin</I></SIZE>\n\n<SIZE=60><I>Merci d'avoir joue \u2764</I></SIZE>\n"
 --- !u!222 &1086587731
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -601,81 +678,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &1241903013
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1241903014}
-  - component: {fileID: 1241903016}
-  - component: {fileID: 1241903015}
-  m_Layer: 5
-  m_Name: Image
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1241903014
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241903013}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1060075162}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -2099}
-  m_SizeDelta: {x: 300, y: 300}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1241903015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241903013}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1241903016
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1241903013}
-  m_CullTransparentMesh: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -19,6 +19,8 @@ public class Meteor : MonoBehaviour
     private CircleCollider2D explosionRadius;
     private GameObject activeWarning;
 
+    public CameraShake cam;
+
     void Awake()
     {
         animator = GetComponent<Animator>();
@@ -43,6 +45,7 @@ public class Meteor : MonoBehaviour
         {
             activeWarning = Instantiate(warningPrefab, targetPosition, Quaternion.identity);
         }
+        if (cam == null) cam = Camera.main.GetComponent<CameraShake>(); // Assure que la caméra principale est assignée
     }
 
     void Update()
@@ -77,6 +80,11 @@ public class Meteor : MonoBehaviour
             // Si pas d'animator, on explose direct (pour tester)
             Explode();
             OnAnimationFinish();
+        }
+        Debug.Log("shake");
+        if (cam != null)
+        {
+            cam.TriggerShake(0.10f, 0.1f);
         }
     }
 

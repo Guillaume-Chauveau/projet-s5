@@ -60,6 +60,8 @@ MonoBehaviour:
   nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
+  effectOnHitPrefab: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}
+  effectStacks: 1
 --- !u!1 &6959280721392438701
 GameObject:
   m_ObjectHideFlags: 0
@@ -70,14 +72,13 @@ GameObject:
   m_Component:
   - component: {fileID: 6691271205281306207}
   - component: {fileID: 6081666683879275492}
-  - component: {fileID: 4850295488123041108}
   - component: {fileID: 1016873123801406987}
   - component: {fileID: 5985893496959438600}
   - component: {fileID: 6207316109502365332}
   - component: {fileID: 7021544903852598282}
   - component: {fileID: 1750277636509837247}
   - component: {fileID: 4875459968695949193}
-  - component: {fileID: 6278074718744228277}
+  - component: {fileID: 4850295488123041108}
   m_Layer: 14
   m_Name: SnowFireBook
   m_TagString: Untagged
@@ -158,42 +159,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!58 &4850295488123041108
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6959280721392438701}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
 --- !u!198 &1016873123801406987
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5014,7 +4979,7 @@ MonoBehaviour:
   damageRadius: 3
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4096
 --- !u!114 &7021544903852598282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5027,6 +4992,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fa076d22fad2f4a986be3b6571a912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
+  effectOnHitPrefab: {fileID: 0}
+  effectStacks: 1
 --- !u!95 &1750277636509837247
 Animator:
   serializedVersion: 7
@@ -5061,19 +5028,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 8249565887705516415, guid: e0d578636a518b54c8fc413da3de4f99, type: 3}
+  effectPrefab: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}
   stacks: 1
---- !u!114 &6278074718744228277
-MonoBehaviour:
+--- !u!58 &4850295488123041108
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6959280721392438701}
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 2895762932885638555, guid: 5fe6bac8d07ab9c4b89c89d131b5ce32, type: 3}
-  stacks: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.0001

@@ -1,3 +1,10 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Christophe Sossou
+ * Contributeur : Ethan Guillot
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;

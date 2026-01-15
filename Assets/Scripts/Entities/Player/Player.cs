@@ -1,6 +1,7 @@
 /**
  * -------------------------------------------------------------
  * Auteur : Ethan Guillot
+ * Contributeur : Christophe Sossou (Système d'exp et intéractions avec les objets dropables (OnTriggerEnter2D))
  * -------------------------------------------------------------
  */
 

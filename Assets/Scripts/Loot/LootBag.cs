@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Christophe Sossou
+ * -------------------------------------------------------------
+ */
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,7 +14,7 @@ public class LootBag : MonoBehaviour
     public GameObject droppedItemPrefab;
     public List<Loot> lootList = new List<Loot>();
 
-    Loot GetDroppedItem()
+    Loot GetDroppedItem() ///Choisi un des objet du lootbag 
     {
         int randomNumber = Random.Range(1,101);
         List<Loot> possibleItems = new List<Loot>();
@@ -29,7 +35,7 @@ public class LootBag : MonoBehaviour
         return null;
     }
 
-    public void InstantiateLoot(Vector3 spawnPosition)
+    public void InstantiateLoot(Vector3 spawnPosition) ///Instantie l'objet choisi et le fait apparaître
     {
         Loot droppedItem = GetDroppedItem();
         if (droppedItem != null)

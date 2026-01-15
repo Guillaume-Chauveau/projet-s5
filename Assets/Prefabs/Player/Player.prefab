@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 640ab8f61ae08974aae012a3607d6e48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  money: 300
+  money: 20
   moneyText: {fileID: 0}
   hp: {fileID: 7256532142777970944}
   vitesse: {fileID: 8211420835626728597}
@@ -5336,7 +5336,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23da1468aab049d49ad22ca0b66cb57c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectController
-  defaultDuration: 3
   burnParticles: {fileID: 6468261251816674097}
   poisonParticles: {fileID: 8810446622070771179}
   freezeParticles: {fileID: 3092877175100013164}

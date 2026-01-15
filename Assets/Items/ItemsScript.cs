@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Naomie Fazer
+ * -------------------------------------------------------------
+ */
+
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "item", menuName = "inventaire/item")]

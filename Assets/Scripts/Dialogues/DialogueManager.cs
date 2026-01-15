@@ -1,3 +1,9 @@
+/**
+ * -------------------------------------------------------------
+ * Auteur : Naomie Fazer
+ * -------------------------------------------------------------
+ */
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,22 +11,26 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 public class DialogueManager : MonoBehaviour
 {
+    //initialise l'emplacement du nom et du texte du marchand
     public Text nameShop;
     public Text salemanText;
-    
 
+    //initialise l'emplacement du nom et du texte du marchand
     public Text nameNPC;
     public Text NPCText;
 
     public Text shopSentence;
 
+    //definie les zones et le prefab des boutons de vente d'objets du shop
     public GameObject sellButtonPrefab;
     public Transform sellButtonParent;
 
+    //definie les zones et le prefab des boutons de la forge
     public GameObject fuseButtonPrefab;
     public GameObject fusionButtonFinal;
     public Transform fuseButtonParent;
 
+    //definie les animations de l'ui
     public Animator animatorShop;
     public Animator animatorDialogue;
     public Animator animatorForgue;
@@ -30,18 +40,19 @@ public class DialogueManager : MonoBehaviour
     public Animator animatorPopUP;
     public Text sentenceFusionError;
     
+    //definie l'emplacement du texte de tutoriel
     public Text tutorialText;
 
     private int contentCurrentIndex = 0;
 
-    private const int maxNbItems = 5;
-
+    //liste des dialogues
     private Queue<string> sentences;
 
     public bool isShopInitialize;
 
     public static DialogueManager instance;
 
+    //les items et le nombre d'items pour ce niveau
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
 
@@ -64,11 +75,6 @@ public class DialogueManager : MonoBehaviour
         }
         instance = this;
         sentences = new Queue<string>();
-        
-
-        
-
-        
 
     }
 
@@ -85,9 +91,10 @@ public class DialogueManager : MonoBehaviour
             tutorialText.enabled = true;
         }
     }
-
+    //inizilise les items qui seront disponible dans le shop pendnat ce niveau 
     List<Items> initializeItemsToSell(Items[] item)
     {
+        //etablie leur probabilité d'apparaitre selon leur valeur
         List<Items> allItems = new List<Items>();
         for (int i = 0; i < item.Length; i++)
         {
@@ -96,7 +103,7 @@ public class DialogueManager : MonoBehaviour
                 allItems.Add(item[i]);
             }
         }
-
+        //decide au hasard selon les proba quel item va aller sur le shop
         List<Items> alreadyHaveItems = new List<Items>();
         for (int i = 0; i < 4; i++)
         {
@@ -124,13 +131,28 @@ public class DialogueManager : MonoBehaviour
         return alreadyHaveItems;
     }
 
+    //met à jour le texte representant l'argent dans l'inventaire
+    public void UpdateTextMoney()
+    {
+        GameObject GO = GameObject.FindGameObjectWithTag("MoneyShop");
+        if (GO != null)
+        {
+            moneyText = GO.GetComponent<Text>();
+            if (moneyText == null)
+                return;
+        }
+        moneyText.text = Inventory.instance.money.ToString();
+    }
+
+    //initialise l'ui du shop quand le joueur interagie avec 
     void UpdateItemsToSell(Items[] item)
     {
         for(int i = 0; i<sellButtonParent.childCount; i++)
         {
             Destroy(sellButtonParent.GetChild(i).gameObject);
         }
-
+        UpdateTextMoney();
+        //recupere les items initialiser
         List<Items> items;
         if (isShopInitialize != true)
         {
@@ -140,7 +162,7 @@ public class DialogueManager : MonoBehaviour
         {
             items = itemsForThisLevel;
         }
-        
+        //crée et initialize les boutons d'achats pour chaque items du shop
         for (int i = 0; i<4; i++)
         {
             Items currentItem = items[i];
@@ -155,26 +177,28 @@ public class DialogueManager : MonoBehaviour
             buttonScript.nbItem.text = nbItermsForThisLevel[i].ToString() ;
             buttonScript.indexNbItem = i;
             buttonScript.item = currentItem;
+            //lance la fonction d'achat si l'item est acheté
             button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.BuyItem(item); });
         }
     }
 
+    //update visuel pour le joueur si l'achat s'est bien passé
     public void itemSold(Items[] item)
     {
         shopSentence.text = "Merci pour votre achat";
         UpdateItemsToSell(item);
     }
-
+    //update visuel pour le joueur si l'item n'est plus disponible
     public void itemSoldOut()
     {
-        shopSentence.text = "Désolé mon stokt est écoulé";
+        shopSentence.text = "Désolé mon stock est écoulé";
     }
-
+    //update visuel pour le joueur si le joueur n'as plus d'argent
     public void notEnoughMoney()
     {
         shopSentence.text = "Vous n'avez pas assez d'argent désolé";
     }
-
+    //joue un sound effect si l'acaht s'est bien passé
     public void PlayPurchaseSound()
     {
         if (audioSource != null && purchaseSound != null)
@@ -362,6 +386,8 @@ public class DialogueManager : MonoBehaviour
             weaponsToFuse.RemoveAt(0);
         }
     }
+
+    //lance tout type de dialogue et redirige vers une fonction adapter selon le type de png
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {
         if (Input.GetKeyDown(KeyCode.E))
@@ -399,7 +425,7 @@ public class DialogueManager : MonoBehaviour
         DisplayNextSentence();
     }
 
-
+    //lance la ligne de dialogue suivante
     public void DisplayNextSentence()
     {
         if (sentences.Count == 0)
@@ -413,6 +439,7 @@ public class DialogueManager : MonoBehaviour
         StartCoroutine(TypeSentence(sentence));
     }
 
+    //ecrie le dialogue de façon plus naturel
     IEnumerator TypeSentence(string sentence)
     {
         NPCText.text = "";
@@ -422,7 +449,7 @@ public class DialogueManager : MonoBehaviour
             yield return new WaitForSeconds(0.01f);
         }
     }
-
+    //ferme le dialogue
     public void EndDialogue()
     {
         animatorInventoryButton.SetBool("isHere", true);

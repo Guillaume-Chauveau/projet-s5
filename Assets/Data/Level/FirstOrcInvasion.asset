@@ -18,3 +18,5 @@ MonoBehaviour:
     proba_spawn: 0.5
   - entity: {fileID: 1702471743805231496, guid: dd05ba07f44e1d94f97285cd1b904219, type: 3}
     proba_spawn: 0.3
+  - entity: {fileID: 1702471743805231496, guid: 0f1622d68638b414293780b8f0cbd806, type: 3}
+    proba_spawn: 0.01

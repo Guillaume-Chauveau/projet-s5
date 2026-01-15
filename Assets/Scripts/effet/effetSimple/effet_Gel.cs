@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_Gel : Ieffet
 {
     // Pourcentage de ralentissement (0.5 = 50% plus lent)
@@ -10,10 +10,24 @@ public class effet_Gel : Ieffet
     private Entity entityCible;
     private GameObject targetObject;
 
+    private StatusEffectController statusController;
+
+    private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Freeze);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Freeze);
+	}
+
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);
-        
+        Debug.LogWarning("Effet gel initialisé");
         targetObject = gameObject;
         // Capture la vitesse originale pour la restaurer plus tard
         entityCible = targetObject.GetComponent<Entity>();

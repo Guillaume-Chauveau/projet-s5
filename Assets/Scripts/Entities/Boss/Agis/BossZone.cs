@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
-
+//Sobieszuk Adam
+//Guillaume Chauveau
 public class BossZone : MonoBehaviour {
     [Header("Paramètres de Zone")]
     public float warningDuration = 1.5f; // Temps avant dégâts

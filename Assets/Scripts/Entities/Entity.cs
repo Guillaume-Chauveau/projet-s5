@@ -83,6 +83,11 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
+    public virtual void changePoisonReduction(int poisonNulifie)
+    {
+        poisonReduction += poisonNulifie; 
+    }
+
     public virtual void dealPoisonDammage(int dammage)
     {
         int damageTaken = dammage/poisonReduction;
@@ -92,6 +97,21 @@ public abstract class Entity : MonoBehaviour
         {
             death();
         }
+    }
+
+    public virtual void death()
+    {
+        // retire les effet a la mort
+        if (effetManager != null)
+        {
+            effetManager.RemoveAllEffects();
+        }
+        Destroy(gameObject);
+    }
+    
+    public virtual void heal(int healAmount)
+    {
+        pv = Mathf.Min(pv + healAmount, pv_max);
     }
 
     public virtual void healDammage(int heal)
@@ -107,6 +127,16 @@ public abstract class Entity : MonoBehaviour
     }
 
     public virtual void dealDammageMalus(int damage)
+    {
+        pv -= damage;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void dealDammageItem(int damage)
     {
         pv -= damage;
 
@@ -142,17 +172,6 @@ public abstract class Entity : MonoBehaviour
     {
         luck += bonusLuck;
     }
-
-    public virtual void death()
-    {
-        // retire les effet a la mort
-        if (effetManager != null)
-        {
-            effetManager.RemoveAllEffects();
-        }
-        Destroy(gameObject);
-    }
-
     public void stamRegen(float quantity)
     {
         stamina = Mathf.Min(stamina + quantity*Time.deltaTime, stamina_max);

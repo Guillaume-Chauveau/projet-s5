@@ -20,6 +20,9 @@ public class MeleeWeapon : Weapon
     private PolygonCollider2D weaponCollider; 
     private bool isAttacking = false;
     
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    public int effectStacks = 1;
+    
     private void Start()
     {
         camera = Camera.main;
@@ -119,6 +122,10 @@ public class MeleeWeapon : Weapon
         if (specialWeaponEffet != null)
         {
             specialWeaponEffet.damageValue = damage; // Récupère les dégâts.
+
+            // On applique aux marteaux (et les lires magiques) l'effet élémentaire qui est asigné.
+            specialWeaponEffet.effectPrefab = effectOnHitPrefab;
+            specialWeaponEffet.effectStacks = effectStacks;
             specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont seront fait les dégâts.
             
             // La zone d'impact est instantanée, le collider de mêlée est inutile/doit être désactivé.
@@ -161,6 +168,15 @@ public class MeleeWeapon : Weapon
         if (collision.gameObject.TryGetComponent(out Boid lesBoids))
         {
             lesBoids.dealDammage(damage); 
+        }
+
+        if (effectOnHitPrefab != null)
+        {
+            var manager = collision.gameObject.GetComponent<effetManager>();
+            if (manager != null)
+            {
+                manager.AddEffect(effectOnHitPrefab, effectStacks); // Applique l'effet
+            }
         }
     }
 }

@@ -39,7 +39,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6920484899227541042}
-  - {fileID: 7702311135128470001}
   - {fileID: 7900545318982431045}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -64,8 +63,7 @@ MonoBehaviour:
   luck: 0
   stamina: 0
   stamina_max: 0
-  statsDefinition: {fileID: 0}
-  applyStatsOnStart: 0
+  poisonReduction: 1
   data: {fileID: 11400000, guid: 2e7053e41f2ec744f968ac8bfbc2e969, type: 2}
   direction: {x: 0, y: 0}
   effetManager: {fileID: 0}
@@ -74,13 +72,17 @@ MonoBehaviour:
   ps: {fileID: 0}
   animator: {fileID: 0}
   sprite: {fileID: 0}
+  staminaBar: {fileID: 0}
+  camShake: {fileID: 0}
+  UILevelUp: {fileID: 0}
+  weapons: {fileID: 0}
   lastDash: 0
   dashCoolDown: 0.25
+  saveData: {fileID: 0}
   expActuel: 0
   expMax: 0
   niveauActuel: 0
-  fusionKey: 102
-  ak47Prefab: {fileID: 0}
+  invincibility: 0
 --- !u!50 &8929031705352276212
 Rigidbody2D:
   serializedVersion: 5
@@ -5040,7 +5042,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54b0270b5013bda4e97da898f7aa8f9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::effetManager
-  prefabBrulureGel: {fileID: 3453742042236129012, guid: 0ccb6300abab79b42bd9ddd76b5771a9, type: 3}
 --- !u!114 &2973840947204913680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5053,11 +5054,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23da1468aab049d49ad22ca0b66cb57c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectController
-  defaultDuration: 3
   burnParticles: {fileID: 2926091125782421415}
   poisonParticles: {fileID: 3942333819975086712}
   freezeParticles: {fileID: 3495128739456716990}
   paralysisParticles: {fileID: 8841111096561374860}
+  uiManager: {fileID: 0}
 --- !u!1 &3540463353937250492
 GameObject:
   m_ObjectHideFlags: 0
@@ -5139,6 +5140,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   money: 300
   moneyText: {fileID: 0}
+  hp: {fileID: 0}
+  vitesse: {fileID: 0}
+  stamina: {fileID: 0}
+  defense: {fileID: 0}
+  chance: {fileID: 0}
   inventoryButtonPrefab: {fileID: 7880403084522396589, guid: e376321413693914b8ed526f564b8a62, type: 3}
   inventoryButtonParent: {fileID: 0}
   itemDPrefab: {fileID: 1860558522290782128, guid: 4a7455153518e8d429b0e4a46003b39c, type: 3}
@@ -5146,6 +5152,7 @@ MonoBehaviour:
   animatorInventory: {fileID: 0}
   animatorItemDetails: {fileID: 0}
   animatorInventoryButton: {fileID: 0}
+  animatorStats: {fileID: 0}
   useItemButton: {fileID: 0}
   content: []
 --- !u!1001 &352852650674835367
@@ -5214,68 +5221,6 @@ ParticleSystem:
 Transform:
   m_CorrespondingSourceObject: {fileID: 9211156783773324968, guid: 837b1c770435b884ba4276052c705735, type: 3}
   m_PrefabInstance: {fileID: 352852650674835367}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &3688564328385536860
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8612672269806687683}
-    m_Modifications:
-    - target: {fileID: 3403194767123274179, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_Name
-      value: FireballShooter
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
---- !u!4 &7702311135128470001 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6472924585393562285, guid: fa6273bb152425d4e93dff885c48489e, type: 3}
-  m_PrefabInstance: {fileID: 3688564328385536860}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4459747346734756470
 PrefabInstance:

@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effet_Brulure : Ieffet
 {
 	// dégâts par seconde par stack
@@ -8,10 +8,25 @@ public class effet_Brulure : Ieffet
 	private float tickAccumulator = 0f;
 	private float damageAccumulator = 0f;
 
+	private StatusEffectController statusController;
+
+	private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Burn);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Burn);
+	}
+
 	public override void Initialize(int initialStacks = 1)
 	{
 		base.Initialize(initialStacks);
 		tickAccumulator = 0f;
+		Debug.LogWarning("Effet brulure initialisé");
 	}
 
 	public override bool Tick(float deltaTime, GameObject target)

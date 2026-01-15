@@ -3,7 +3,7 @@ using UnityEngine;
 public class effet_poison : Ieffet
 {
     [SerializeField]
-    public int réduction_de_vie = 10;
+    public int réduction_de_vie = 1;
 	private float tickAccumulator = 0f;
     private bool active = false;
 

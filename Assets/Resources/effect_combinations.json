@@ -9,8 +9,32 @@
       "result": "effet_BrulurePara"
     },
     {
+      "inputs": ["effet_Brulure", "effet_poison"],
+      "result": "effet_BrulurePoison"
+    },
+    {
       "inputs": ["effet_Gel", "effet_paralysi"],
       "result": "effet_ParaGel"
+    },
+    {
+      "inputs": ["effet_poison", "effet_paralysi"],
+      "result": "effet_ParaPoison"
+    },
+    {
+      "inputs": ["effet_poison", "effet_Gel"],
+      "result": "effet_PoisonGel"
+    },
+    {
+      "inputs": ["effet_PoisonGel", "effet_BrulurePara"],
+      "result": "effet_AffaiblisemantFatale"
+    },
+    {
+      "inputs": ["effet_ParaPoison", "effet_BrulureGel"],
+      "result": "effet_AffaiblisemantFatale"
+    },
+    {
+      "inputs": ["effet_BrulurePoison", "effet_ParaGel"],
+      "result": "effet_AffaiblisemantFatale"
     }
   ]
 }

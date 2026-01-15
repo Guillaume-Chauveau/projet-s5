@@ -20,7 +20,10 @@ public class MainMenu : MonoBehaviour
         // (la scène doit être ajoutée dans les Build Settings)
         SceneManager.LoadScene("WeaponSelect");
     }
-
+    public void StartGameCinematique()
+    {
+        SceneManager.LoadScene("story");
+    }
     // Méthode appelée lorsqu’on clique sur le bouton "Paramètres"
     public void SettingsButton()
     {

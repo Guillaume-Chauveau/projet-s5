@@ -48,11 +48,12 @@ public class UseButtonItem : MonoBehaviour
         
 
         Player.Instance.healDammage(currentItem.hpRecovered);
-        Player.Instance.dealDammageMalus(currentItem.damageMalus);
+        Player.Instance.dealDammageItem(currentItem.damageMalus);
         Player.Instance.replenishStamina(currentItem.staminaBonus);
         Player.Instance.addDef(currentItem.defBonus);
         Player.Instance.addSpeed(currentItem.speedBonus);
         Player.Instance.addLuck(currentItem.luckBonus);
+        Player.Instance.changePoisonReduction(currentItem.poisonNulifie);
         Player.Instance.recupExp(currentItem.expBonus);
 
         inventory.content.Remove(currentItem);

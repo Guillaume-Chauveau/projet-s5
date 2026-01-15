@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6154911359906670553}
-  - component: {fileID: -8284246200559094495}
+  - component: {fileID: 2221278269457768385}
   m_Layer: 0
   m_Name: pref_effet_asfici
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-8284246200559094495
+--- !u!114 &2221278269457768385
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,11 +41,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1824081824731847466}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a930c4266b210bc4ba577a8025669d9d, type: 3}
+  m_Script: {fileID: 11500000, guid: ac8e959f67d9e9c4484cf8083ddfc929, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::effet_asfici
-  nom: asfici
-  dureeMax: 20
+  m_EditorClassIdentifier: Assembly-CSharp::effet_poison
+  nom: poison
+  dureeMax: 5
   stackable: 1
   maxStacks: 5
   stacks: 1

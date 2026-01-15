@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-
+//Guillaume Chauveau
 public class effetManager : MonoBehaviour
 {
     // Instances d'effets actifs (composants créés à l'exécution)

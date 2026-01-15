@@ -53,7 +53,6 @@ public class Fireball : Bullet
         }
         else if (collision.GetComponent<TilemapCollider2D>() != null)
         {
-            Debug.Log("Collision avec un obstacle !");
             Destroy(gameObject); // D�truit le projectile sans appliquer de d�g�ts
         }
     }

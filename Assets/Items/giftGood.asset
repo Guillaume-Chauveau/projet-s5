@@ -23,4 +23,7 @@ MonoBehaviour:
   staminaBonus: 0
   defBonus: 0
   luckBonus: 30
+  poisonNulifie: 0
+  expBonus: 0
+  maxNbItem: 5
   value: 30

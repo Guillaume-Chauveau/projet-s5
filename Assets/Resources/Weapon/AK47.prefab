@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08296a88bc298324d990d44e1fc44a10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DistanceWeapon
-  damage: 5
+  damage: 20
   cooldown: 0.2
   range: 1
   statsDefinition: {fileID: 0}

@@ -59,6 +59,10 @@ public class GhoulBoss : Entity
     const string ANIM_CAST = "Cast";
     const string ANIM_DEATH = "Death";
 
+    [Header("TP")]
+    public GameObject tp_object; 
+
+
     protected void Start() 
     {
         base.Start(); 
@@ -326,6 +330,11 @@ public class GhoulBoss : Entity
         Instantiate(spellPrefab, new Vector3(x, y, 0), Quaternion.identity);
     }
 
+    public override void death()
+    {
+        Die();
+    }
+
     void Die() {
         isDead = true;
         rb.linearVelocity = Vector2.zero;
@@ -334,6 +343,8 @@ public class GhoulBoss : Entity
         spriteRenderer.color = defaultColor; 
 
         ChangeAnimationState(ANIM_DEATH);
+
+        tp_object.SetActive(true);
     }
 
     IEnumerator DeathFadeOut() {

@@ -167,7 +167,7 @@ MonoBehaviour:
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
   bulletSpeed: 7
-  effectOnHitPrefab: {fileID: 2895762932885638555, guid: 5fe6bac8d07ab9c4b89c89d131b5ce32, type: 3}
+  effectOnHitPrefab: {fileID: -8458459582076649244, guid: d2dbc1fbb0d657647a2259d784d1191b, type: 3}
   effectStacks: 1
   nbRebonds: 3
   useBulletDistance: 0

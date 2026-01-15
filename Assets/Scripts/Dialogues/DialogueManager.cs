@@ -29,6 +29,8 @@ public class DialogueManager : MonoBehaviour
 
     public Animator animatorPopUP;
     public Text sentenceFusionError;
+    
+    public Text tutorialText;
 
     private int contentCurrentIndex = 0;
 
@@ -42,6 +44,8 @@ public class DialogueManager : MonoBehaviour
 
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
+
+    
 
     // Son pour l'achat d'items
     public AudioSource audioSource;
@@ -60,8 +64,11 @@ public class DialogueManager : MonoBehaviour
         }
         instance = this;
         sentences = new Queue<string>();
+        
 
-        //weaponsToFuse = WeaponToFuse();
+        
+
+        
 
     }
 
@@ -71,6 +78,11 @@ public class DialogueManager : MonoBehaviour
         if (GO != null)
         {
             animatorInventoryButton = GO.GetComponent<Animator>();
+        }
+        tutorialText.enabled = false;
+        if (Player.Instance.niveauActuel == 0)
+        {
+            tutorialText.enabled = true;
         }
     }
 
@@ -97,7 +109,15 @@ public class DialogueManager : MonoBehaviour
 
             }
             alreadyHaveItems.Add(currentItem);
-            nbItermsForThisLevel.Add(Random.Range(1, maxNbItems));
+            if (currentItem.maxNbItem <= 1)
+            {
+                nbItermsForThisLevel.Add(currentItem.maxNbItem);
+            }
+            else
+            {
+                nbItermsForThisLevel.Add(Random.Range(1, currentItem.maxNbItem));
+            }
+            
         }
         itemsForThisLevel = alreadyHaveItems;
         isShopInitialize = true;
@@ -344,6 +364,10 @@ public class DialogueManager : MonoBehaviour
     }
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            tutorialText.enabled = false;
+        }
         if (isAShop){
             animatorInventoryButton.SetBool("isHere", false);
             animatorShop.SetBool("isOpen", true);

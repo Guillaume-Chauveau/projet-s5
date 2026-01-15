@@ -158,6 +158,15 @@ public class Player : Entity
         }
     }
 
+    public override void dealDammageItem(int dammage)
+    {
+        base.dealDammage(dammage);
+        if (GetComponent<PlayerHealth>() != null)
+        {
+            GetComponent<PlayerHealth>().healthBar.SetHealth(pv);
+        }
+    }
+
     public override void healDammage(int heal)
     {
         base.healDammage(heal);
@@ -211,6 +220,11 @@ public class Player : Entity
     public override void addLuck(int bonusLuck)
     {
         base.addLuck(bonusLuck);
+    }
+
+    public override void changePoisonReduction(int poisonNulifie)
+    {
+        base.changePoisonReduction(poisonNulifie);
     }
 
     public override void death()

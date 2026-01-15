@@ -83,6 +83,11 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
+    public virtual void changePoisonReduction(int poisonNulifie)
+    {
+        poisonReduction += poisonNulifie; 
+    }
+
     public virtual void dealPoisonDammage(int dammage)
     {
         int damageTaken = dammage/poisonReduction;
@@ -107,6 +112,16 @@ public abstract class Entity : MonoBehaviour
     }
 
     public virtual void dealDammageMalus(int damage)
+    {
+        pv -= damage;
+
+        if (pv <= 0)
+        {
+            death();
+        }
+    }
+
+    public virtual void dealDammageItem(int damage)
     {
         pv -= damage;
 

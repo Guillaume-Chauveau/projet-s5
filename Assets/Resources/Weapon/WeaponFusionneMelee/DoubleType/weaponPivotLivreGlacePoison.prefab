@@ -5062,7 +5062,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 1
+  damage: 15
   cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}

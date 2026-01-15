@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 668e2ce820424954aaa33202ba357076, type: 3}
   m_Name: Orc
   m_EditorClassIdentifier: Assembly-CSharp::EnnemiData
-  pv_max: 10
+  pv_max: 15
   pc_max: 0
   speed: 5
   def: 0
   luck: 0
   stamina_max: 0
-  degats_base: 10
+  degats_base: 15
   porteeAttaque_base: 1.5
   porteeFuite_base: 0
   delaiAttaque_base: 5

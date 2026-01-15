@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecc90fc4001e54945b9fe1f90911250e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElectricTrap
-  damageAmount: 50
+  damageAmount: 20
   totalLifetime: 2
   damageCollider: {fileID: 5109623181646337857}
 --- !u!50 &8089973244356882420

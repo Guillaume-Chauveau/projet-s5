@@ -127,15 +127,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47b5f664d969c0b4298b006344563688, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bow
-  damage: 10
-  cooldown: 3
+  damage: 5
+  cooldown: 1.5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
-  bulletSpeed: 5
+  bulletSpeed: 7
   effectOnHitPrefab: {fileID: 0}
   effectStacks: 1
   nbRebonds: 0

@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 668e2ce820424954aaa33202ba357076, type: 3}
   m_Name: Grand_Orc_Noir
   m_EditorClassIdentifier: Assembly-CSharp::EnnemiData
-  pv_max: 125
+  pv_max: 150
   pc_max: 0
   speed: 5
   def: 0
   luck: 0
   stamina_max: 0
-  degats_base: 30
-  porteeAttaque_base: 2
+  degats_base: 25
+  porteeAttaque_base: 1.5
   porteeFuite_base: 0
   delaiAttaque_base: 5
   distanceDetection: 500000

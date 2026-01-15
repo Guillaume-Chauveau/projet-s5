@@ -77,8 +77,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08296a88bc298324d990d44e1fc44a10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DistanceWeapon
-  damage: 1
-  cooldown: 2
+  damage: 5
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
@@ -88,7 +88,7 @@ MonoBehaviour:
   bulletSpeed: 5
   effectOnHitPrefab: {fileID: 5382207030721749186, guid: 806054fb6e36b3e4b9c135f2fd836bad, type: 3}
   effectStacks: 1
-  nbRebonds: 0
+  nbRebonds: 3
   useBulletDistance: 0
   bulletDistance: 0
   mainCamera: {fileID: 0}

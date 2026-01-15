@@ -303,7 +303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoidManager
   pv: 30
-  pv_max: 0
+  pv_max: 30
   pc: 0
   pc_max: 0
   speed: 0

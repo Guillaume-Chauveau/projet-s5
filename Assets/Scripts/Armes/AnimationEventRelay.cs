@@ -42,21 +42,6 @@ public class AnimationEventRelay : MonoBehaviour
         {
             meleeWeaponScript.DoDamage();
         }
-
-        // if (meleeWeaponScript != null)
-        // {
-        //     if (effectOnHitPrefab != null)
-        //     {
-        //         meleeWeaponScript.effectOnHitPrefab = effectOnHitPrefab;
-        //         meleeWeaponScript.effectStacks = effectStacks;
-        //     }
-            
-        // }
-        // else
-        // {
-        //     Debug.LogError("Bullet script not found on bullet prefab!"); // Message d'erreur si le script Bullet n'est pas trouvé
-        // }
-
     }
 
     // Fonction appelée par l'Animation Event pour déclencher EndDamage()
@@ -77,12 +62,5 @@ public class AnimationEventRelay : MonoBehaviour
     public void OnTriggerEnter2D(Collider2D collision)
     {
         meleeWeaponScript.OnTriggerEnter2D(collision);
-    }
-
-    // public void RelayCooldown()
-    // {
-    //     meleeWeaponScript.Cooldown();
-    // }
-
-    
+    }    
 }

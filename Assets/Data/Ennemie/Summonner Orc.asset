@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 668e2ce820424954aaa33202ba357076, type: 3}
   m_Name: Summonner Orc
   m_EditorClassIdentifier: Assembly-CSharp::EnnemiData
-  pv_max: 10
+  pv_max: 40
   pc_max: 0
   speed: 5
   def: 0

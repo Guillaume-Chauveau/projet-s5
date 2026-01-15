@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e6637130af4a094aa97c94b2aa13bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
-  damage: 10
+  damage: 30
   cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
@@ -60,6 +60,8 @@ MonoBehaviour:
   nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
+  effectOnHitPrefab: {fileID: -6265242669843585521, guid: 431485acb50fcc34194e40190a3402c3, type: 3}
+  effectStacks: 1
 --- !u!1 &6857139268798928556
 GameObject:
   m_ObjectHideFlags: 0
@@ -230,7 +232,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b52c44c198dee254da5e81234e2578b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectOnHit
-  effectPrefab: {fileID: 0}
+  effectPrefab: {fileID: -6265242669843585521, guid: 431485acb50fcc34194e40190a3402c3, type: 3}
   stacks: 1
 --- !u!95 &7825684022222660154
 Animator:

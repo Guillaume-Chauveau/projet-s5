@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
 
 /////////////////////////////////
 // Auteur : Simon LESIRE-OGREL //
@@ -20,15 +21,14 @@ public class MeleeWeapon : Weapon
     private PolygonCollider2D weaponCollider; 
     private bool isAttacking = false;
     
-    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure)
+    public Ieffet effectOnHitPrefab; // prefab qui contient un composant dérivant de Ieffet (ex: effet_Brulure, et les autres...)
     public int effectStacks = 1;
     
     private void Start()
     {
         camera = Camera.main;
         lastAttackTime = Time.time;
-        nextTimeAttack = 0;
-        // lastAttackTime = -cooldown; // Astuce : permet d'attaquer dès le début du jeu        
+        nextTimeAttack = 0;      
 
         // Trouver le Collider sur le GameObject enfant.
         // GetComponentInChildren cherche le composant dans les enfants du Pivot.
@@ -40,7 +40,7 @@ public class MeleeWeapon : Weapon
         if (weaponCollider != null)
         {
             weaponCollider.isTrigger = true;
-            weaponCollider.enabled = false; // désactivé par défaut.
+            weaponCollider.enabled = false;
         }
     }
 
@@ -48,8 +48,7 @@ public class MeleeWeapon : Weapon
     {
         updateOrientation();
 
-        // On sépare la logique : Attaque automatique OU clic
-        // Ici je garde votre logique automatique (appelé à chaque frame)
+        // On separe la logique : Attaque automatique OU clic.
         if (CanAttack()) 
         {
             StartCoroutine(Attack());
@@ -58,7 +57,7 @@ public class MeleeWeapon : Weapon
         updateOrientation();
     }
 
-    // Cette fonction fait pointer l'arme sur la fonction.
+    // Cette fonction fait pointer l'arme sur le curseur.
     void updateOrientation()
     {
         Vector3 mousePosition = Mouse.current.position.ReadValue();
@@ -86,23 +85,13 @@ public class MeleeWeapon : Weapon
 
     IEnumerator Attack()
     {
-        // Utilisation du cooldown du Pivot
-        // if (Time.time - lastAttackTime < cooldown || equippedWeaponAnimator == null) return;
-        // lastAttackTime = Time.time;
-
-        // // Lance l'animation via l'Animator de l'ENFANT
-        // equippedWeaponAnimator.SetTrigger("attack");
-
-        // Vsi on est déjà en train d'attaquer on arrête tout de suite.
-        //if (isAttacking) yield break;
-
         // Gestion du temps de recharge.
         if (Time.time < nextTimeAttack || equippedWeaponAnimator == null) yield break;
         
-        // Empeche de relancer une attaque tant que celle-ci n'est pas finie
+        // Empeche de relancer une attaque tant que celle-ci n'est pas fini.
         isAttacking = true;
 
-        // On lance l'animation
+        // On lance l'animation.
         equippedWeaponAnimator.SetTrigger("attack");
 
         yield return null;
@@ -123,7 +112,7 @@ public class MeleeWeapon : Weapon
         {
             specialWeaponEffet.damageValue = damage; // Récupère les dégâts.
 
-            // On applique aux marteaux (et les lires magiques) l'effet élémentaire qui est asigné.
+            // On applique aux marteaux (et les livres magiques) l'effet élémentaire qui est asigné.
             specialWeaponEffet.effectPrefab = effectOnHitPrefab;
             specialWeaponEffet.effectStacks = effectStacks;
             specialWeaponEffet.LaunchImpact(); // lance la fonction de l'arme qui va gère la FACON dont seront fait les dégâts.
@@ -149,7 +138,7 @@ public class MeleeWeapon : Weapon
     // lorsque le collider de l'enfant touche un ennemi.
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        // On vérifie d'abord que l'objet en collision a le tag "Enemy" (très important!)
+        // On vérifie d'abord que l'objet en collision a le tag "Enemy"
         if (collision.gameObject.CompareTag("Enemy"))
         {  
             // On essaie de récupérer le script Ennemi

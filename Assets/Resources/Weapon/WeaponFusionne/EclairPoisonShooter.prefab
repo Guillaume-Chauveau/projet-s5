@@ -46,20 +46,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08296a88bc298324d990d44e1fc44a10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DistanceWeapon
-  damage: 2
-  cooldown: 1
+  damage: 15
+  cooldown: 5
   range: 1
   statsDefinition: {fileID: 0}
   applyStatsOnAwake: 0
   armeData: {fileID: 0}
   fusionData: {fileID: 0}
   modelInstance: {fileID: 0}
-  bulletSpeed: 5
+  bulletSpeed: 3
   effectOnHitPrefab: {fileID: 2504704175465381486, guid: b053e116d6882af4d90152152259c42d, type: 3}
   effectStacks: 1
-  nbRebonds: 0
+  nbRebonds: 3
   useBulletDistance: 1
-  bulletDistance: 3
+  bulletDistance: 5
   mainCamera: {fileID: 0}
   bulletPrefab: {fileID: 1684799159999295380, guid: c9b64e80b7f5efc4ba41c7c2d2dd837c, type: 3}
   defaultAngleAjustment: 0

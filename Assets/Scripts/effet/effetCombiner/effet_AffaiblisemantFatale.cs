@@ -10,6 +10,26 @@ public class effet_AffaiblisemantFatale : Ieffet
 
     private bool actives= false;
 
+    private StatusEffectController statusController;
+
+    private void OnEnable()
+	{
+		// Cherche le controller sur ce GameObject ou ses enfants (le script est enfant du Player)
+		statusController = GetComponentInChildren<StatusEffectController>();
+		statusController?.ApplyEffect(StatusEffectType.Burn);
+        statusController?.ApplyEffect(StatusEffectType.Freeze);
+        statusController?.ApplyEffect(StatusEffectType.Poison);
+        statusController?.ApplyEffect(StatusEffectType.Paralysis);
+	}
+
+	private void OnDisable()
+	{
+		statusController?.StopEffect(StatusEffectType.Burn);
+        statusController?.StopEffect(StatusEffectType.Freeze);
+        statusController?.StopEffect(StatusEffectType.Poison);
+        statusController?.StopEffect(StatusEffectType.Paralysis);
+	}
+
     public override void Initialize(int initialStacks = 1)
     {
         base.Initialize(initialStacks);

@@ -291,17 +291,17 @@ public class Player : Entity
     private void OnTriggerEnter2D(Collider2D collider) {
         if (collider.GetComponent<LootItem>() != null){
             if (collider.GetComponent<LootItem>().LootItemType == "ExpPetit") {
-                recupExp(10);
+                recupExp(20);
                 Destroy(collider.gameObject);
             }   
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpMoyen") {
-                recupExp(20);
+                recupExp(30);
                 Destroy(collider.gameObject);
             }
 
             if (collider.GetComponent<LootItem>().LootItemType == "ExpGros") {
-                recupExp(30);
+                recupExp(40);
                 Destroy(collider.gameObject);
             }
 

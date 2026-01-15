@@ -128,7 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30e622d23e037c84988cce0da0fbd9e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhoulSpell
-  damageAmount: 55
+  damageAmount: 20
   lifetime: 2
   hitRadius: 1.5
   playerLayer:

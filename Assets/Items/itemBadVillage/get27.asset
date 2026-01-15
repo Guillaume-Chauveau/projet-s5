@@ -16,14 +16,14 @@ MonoBehaviour:
   name: Get 27
   description: Petit coup de boost
   image: {fileID: -5474159050734187399, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
-  hpRecovered: 0
-  prix: 40
-  speedBonus: 3
+  hpRecovered: 30
+  prix: 20
+  speedBonus: -1
   damageMalus: 0
   staminaBonus: 0
   defBonus: 0
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 5
+  maxNbItem: 1
   value: 20

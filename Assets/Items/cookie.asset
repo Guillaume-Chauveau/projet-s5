@@ -16,8 +16,8 @@ MonoBehaviour:
   name: Cookie
   description: miam
   image: {fileID: 5778200577120423245, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
-  hpRecovered: 30
-  prix: 30
+  hpRecovered: 15
+  prix: 10
   speedBonus: 0
   damageMalus: 0
   staminaBonus: 0

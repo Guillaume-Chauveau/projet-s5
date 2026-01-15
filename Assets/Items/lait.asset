@@ -16,14 +16,14 @@ MonoBehaviour:
   name: Lait
   description: Pour avoir des os fort et solides
   image: {fileID: 4085438207429012884, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
-  hpRecovered: 0
-  prix: 17
+  hpRecovered: 15
+  prix: 30
   speedBonus: 0
   damageMalus: 0
   staminaBonus: 0
-  defBonus: 4
+  defBonus: 2
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 2
+  maxNbItem: 1
   value: 20

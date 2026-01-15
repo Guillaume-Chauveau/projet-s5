@@ -132,7 +132,7 @@ MonoBehaviour:
   pv_max: 500
   pc: 0
   pc_max: 0
-  speed: 1
+  speed: 2
   def: 0
   luck: 0
   stamina: 0
@@ -159,6 +159,7 @@ MonoBehaviour:
   spellPrefab: {fileID: 2323189714476573874, guid: d46069bd47c671d4097abee03f77dd66, type: 3}
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   fadeOutDuration: 1.5
+  tp_object: {fileID: 0}
 --- !u!70 &1442972950369938261
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

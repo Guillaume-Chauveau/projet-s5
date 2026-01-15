@@ -21,9 +21,9 @@ MonoBehaviour:
   speedBonus: 0
   damageMalus: 0
   staminaBonus: 0
-  defBonus: 5
+  defBonus: 2
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 2
+  maxNbItem: 1
   value: 15

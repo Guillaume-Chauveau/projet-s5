@@ -25,5 +25,5 @@ MonoBehaviour:
   luckBonus: 0
   poisonNulifie: 0
   expBonus: 0
-  maxNbItem: 5
+  maxNbItem: 3
   value: 20

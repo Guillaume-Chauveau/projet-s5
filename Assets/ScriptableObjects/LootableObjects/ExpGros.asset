@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Loot
   lootSprite: {fileID: 6274718191647248303, guid: 88e1ef47c29484d4c933a8dd282d896b, type: 3}
   lootName: ExpGros
-  dropChance: 15
+  dropChance: 30

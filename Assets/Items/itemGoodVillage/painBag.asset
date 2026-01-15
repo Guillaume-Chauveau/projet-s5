@@ -10,17 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1abcbf0a04ac5b458d11e284f090fdc, type: 3}
-  m_Name: cigarette
+  m_Name: painBag
   m_EditorClassIdentifier: Assembly-CSharp::Items
-  id: 5
-  name: Cigarette
-  description: Fumer tue mais augmente votre chance
-  image: {fileID: 2155737416887632197, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
-  hpRecovered: 0
-  prix: 30
+  id: 15
+  name: Pain
+  description: moelleux comme un coussin
+  image: {fileID: 487813432614478316, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
+  hpRecovered: 15
+  prix: 15
   speedBonus: 0
-  damageMalus: 10
+  damageMalus: 0
   staminaBonus: 0
   defBonus: 0
-  luckBonus: 20
-  value: 10
+  luckBonus: 0
+  poisonNulifie: 0
+  expBonus: 0
+  maxNbItem: 5
+  value: 20

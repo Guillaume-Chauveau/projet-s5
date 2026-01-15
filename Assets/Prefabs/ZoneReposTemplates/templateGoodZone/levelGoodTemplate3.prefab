@@ -1,0 +1,685 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2628107312592432096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8161151885675261505}
+  m_Layer: 0
+  m_Name: levelGoodTemplate3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8161151885675261505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2628107312592432096}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.61413, y: -9.01086, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6118662197018730832}
+  - {fileID: 255424023743631291}
+  - {fileID: 274050764520885644}
+  - {fileID: 9136537378439049936}
+  - {fileID: 4184003566191736451}
+  - {fileID: 4325464253005144323}
+  - {fileID: 6673370052069081337}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &240001239503629688
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 8639511723815336229, guid: fac3d1a236fd7644abd0833f6bb0e80f, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: Lys
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: "Les sacrifices sont fait au tirages au sort par question d'\xE9quiter"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: 'On pourrait y croire quand des nobles comme moi on finis ici '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: "Mais je suis sur que j'ai servi d'exemple, le tirage est truqu\xE9
+        j'en suis sur !"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: lys
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 17.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -19.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &6673370052069081337 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 240001239503629688}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &802185774213827793
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4371360631474589708, guid: e6d035a2b0b919344a68465bb9cdfb59, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: Lisa
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: 'Je suis contente de ne pas avoir finis seule ici '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: 'J''ai pu me faire de nouveaux amis et reconstruire quelque chose '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: 'Je ne comprend pas comment tu peux choisir de rester seul '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: lisa
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 25.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &6118662197018730832 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 802185774213827793}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &2378944284951486289
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2040249017, guid: e6d035a2b0b919344a68465bb9cdfb59, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: "No\xE9"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: 'Il y a si peut de place ici '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: 'Si je decide de fonder une famille je ne pourais jamais leur donner
+        un jardin aussi grand que celui que j''au eu plus jeune '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: noe
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -39.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &9136537378439049936 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 2378944284951486289}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6630893872802930701
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2450153105351637360, guid: 5ee467a68490b214ca266654de870903, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: "Carr\xE8ne"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: 'Si je m''entraine au combat, on pourrait aventurer le donjon ensemle '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: 'Ce serait plus facile en duo '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: ...
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[3]'
+      value: 'S''il te plait je veux partir '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: carrene
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 26.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -11.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &274050764520885644 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 6630893872802930701}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6648236246111724090
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -4776214087801915986, guid: e6d035a2b0b919344a68465bb9cdfb59, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: Diane
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: "Batir ce village n'as pas \xE9t\xE9 facile, les ressources sont rares "
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: 'Tu es le bienvenue si tu veux rester ici '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: On a toujours besoins de plus d'aide pour maintenir ce village
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: diane
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 32.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 11.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &255424023743631291 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 6648236246111724090}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7191993233185901698
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1704187297594039205, guid: 41cd4331a99edc347bab5a481fa74853, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: Leatitia
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: 'Tu pense qu''on pourrait trouver quelque chose de nouveau en prenant
+        l''ocean '
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: "Peut \xEAtre si j'avais quelq'un pour m'accompagner ce serais faisable"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: "Tout le monde ici semble s'\xEAtre abandonner \xE0 leur sort"
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: leatitia
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -20.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -16.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &4325464253005144323 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 7191993233185901698}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7338796449038719746
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8161151885675261505}
+    m_Modifications:
+    - target: {fileID: 1107843631855481441, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1754230286, guid: a539b1dc21854614b9c64200ba4ca199, type: 3}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.name
+      value: Patricia
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: itemsToSell.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: dialogue.sentences.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[0]'
+      value: "Je me demande comment le marchand r\xE9cup\xE8re sa marcahndise "
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[1]'
+      value: On a pas vraiment la place pour grand chose ici
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[2]'
+      value: "Peut \xEAtre de la magie  "
+      objectReference: {fileID: 0}
+    - target: {fileID: 2582399387657116820, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: 'dialogue.sentences.Array.data[3]'
+      value: "Tu penses qu'il a acc\xE8s \xE0 la surface ?!"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3505535951480427788, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 3505535951480427788, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 5263878974738464750, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_Name
+      value: patricia
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -14.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 13.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+--- !u!4 &4184003566191736451 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6901825181984664961, guid: 57107ba7a4f660141b230adf11dbb42b, type: 3}
+  m_PrefabInstance: {fileID: 7338796449038719746}
+  m_PrefabAsset: {fileID: 0}

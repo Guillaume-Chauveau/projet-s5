@@ -10,8 +10,6 @@ using UnityEngine.SceneManagement;
 
 public class WavePhase : Phase
 {
-    public string nScene = "level";
-
     public float startingTimeWave = 0;
     public float waveDuration = 0;
 
@@ -38,7 +36,7 @@ public class WavePhase : Phase
             Player joueur = playerGO.GetComponent<Player>();
             joueur.resetPosition();
         }
-        SceneManager.LoadScene(nScene);
+        manager.StartCoroutine(manager.LoadWithLoadingScreen());
         startingTimeWave = Time.time;
     }
    

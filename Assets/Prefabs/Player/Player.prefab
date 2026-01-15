@@ -5341,7 +5341,7 @@ MonoBehaviour:
   poisonParticles: {fileID: 8810446622070771179}
   freezeParticles: {fileID: 3092877175100013164}
   paralysisParticles: {fileID: 6521700670210671673}
-  uiManager: {fileID: 0}
+  uiManager: {fileID: 6304727261219867249}
 --- !u!114 &3822083591575749162
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5391,7 +5391,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &9116407485045466119
 Transform:
   m_ObjectHideFlags: 0
@@ -5419,6 +5419,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6940149691553074657}
     m_Modifications:
+    - target: {fileID: 478171718055496160, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 478171718055496160, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 478171718055496160, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 478171718055496160, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 478171718055496160, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 478171718055496160, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1793537880837731075, guid: 2d2c97008d64dea4ab222e945ec3073f, type: 3}
       propertyPath: m_Name
       value: canvasInventaire
@@ -5645,6 +5669,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6704128760717296453, guid: 837b1c770435b884ba4276052c705735, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9211156783773324968, guid: 837b1c770435b884ba4276052c705735, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5714,6 +5742,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1216773998777761349, guid: ef11ef7e974ccdc44b668042863842ff, type: 3}
       propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216773998777761349, guid: ef11ef7e974ccdc44b668042863842ff, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8236430050241702398, guid: ef11ef7e974ccdc44b668042863842ff, type: 3}
@@ -5945,6 +5977,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &6304727261219867249 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3485375540351651667, guid: 1b617de51993459458f61f9c78674ab7, type: 3}
+  m_PrefabInstance: {fileID: 7431061002088973602}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 561ac2199a3f5074ea1d884116a6c432, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusUIManager
 --- !u!1001 &7555190644811620574
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6070,6 +6113,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4488192963904121829, guid: 858c4c8829b19584abe88935f08f8688, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6453300040931166022, guid: 858c4c8829b19584abe88935f08f8688, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6179,6 +6226,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3163551014525200583, guid: 98e2db4f27b17ff43a85c0d0c47227d1, type: 3}
       propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3163551014525200583, guid: 98e2db4f27b17ff43a85c0d0c47227d1, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

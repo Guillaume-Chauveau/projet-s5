@@ -137,6 +137,12 @@ public class Ennemi : Entity
 
 
 
+
+    public void Freeze(float duration)
+    {
+        ChangerEtat(new EnnemiFrozenState(this, duration));
+    }
+
     public void dealDammage(int dammage)
     {
         if(dammage >= pv|| pv<=0)

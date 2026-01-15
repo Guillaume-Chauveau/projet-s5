@@ -4930,6 +4930,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23fa076d22fad2f4a986be3b6571a912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
+  effectOnHitPrefab: {fileID: 0}
+  effectStacks: 1
 --- !u!95 &3677208430884016327
 Animator:
   serializedVersion: 7
@@ -5062,3 +5064,5 @@ MonoBehaviour:
   nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}
+  effectOnHitPrefab: {fileID: 8249565887705516415, guid: e0d578636a518b54c8fc413da3de4f99, type: 3}
+  effectStacks: 1

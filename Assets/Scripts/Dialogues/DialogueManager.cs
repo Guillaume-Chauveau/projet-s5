@@ -29,6 +29,8 @@ public class DialogueManager : MonoBehaviour
 
     public Animator animatorPopUP;
     public Text sentenceFusionError;
+    
+    public Text tutorialText;
 
     private int contentCurrentIndex = 0;
 
@@ -42,6 +44,8 @@ public class DialogueManager : MonoBehaviour
 
     public List<Items> itemsForThisLevel;
     public List<int> nbItermsForThisLevel;
+
+    
 
     // Son pour l'achat d'items
     public AudioSource audioSource;
@@ -60,8 +64,11 @@ public class DialogueManager : MonoBehaviour
         }
         instance = this;
         sentences = new Queue<string>();
+        
 
-        //weaponsToFuse = WeaponToFuse();
+        
+
+        
 
     }
 
@@ -71,6 +78,11 @@ public class DialogueManager : MonoBehaviour
         if (GO != null)
         {
             animatorInventoryButton = GO.GetComponent<Animator>();
+        }
+        tutorialText.enabled = false;
+        if (Player.Instance.niveauActuel == 0)
+        {
+            tutorialText.enabled = true;
         }
     }
 
@@ -97,7 +109,15 @@ public class DialogueManager : MonoBehaviour
 
             }
             alreadyHaveItems.Add(currentItem);
-            nbItermsForThisLevel.Add(Random.Range(1, maxNbItems));
+            if (currentItem.maxNbItem <= 1)
+            {
+                nbItermsForThisLevel.Add(currentItem.maxNbItem);
+            }
+            else
+            {
+                nbItermsForThisLevel.Add(Random.Range(1, currentItem.maxNbItem));
+            }
+            
         }
         itemsForThisLevel = alreadyHaveItems;
         isShopInitialize = true;
@@ -279,9 +299,9 @@ public class DialogueManager : MonoBehaviour
             DialogueManager dialogueManager = FindObjectOfType<DialogueManager>();
             if (dialogueManager.weaponsToFuse.Count != 2)
             {
-                animatorPopUP.SetBool("isOpen", true);
-                sentenceFusionError.text = "Vous devez sélectionner deux armes avant de fusionner.";
-                Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
+                //animatorPopUP.SetBool("isOpen", true);
+                //sentenceFusionError.text = "Vous devez sélectionner deux armes avant de fusionner.";
+                //Debug.LogError("Vous devez sélectionner deux armes avant de fusionner.");
                 return;
             }
 
@@ -289,9 +309,9 @@ public class DialogueManager : MonoBehaviour
             WeaponFusion weaponFusion = FindObjectOfType<WeaponFusion>();
             if (weaponFusion == null)
             {
-                animatorPopUP.SetBool("isOpen", true);
-                sentenceFusionError.text = "Cette fusion n'existe pas";
-                Debug.LogError("WeaponFusion non trouvé dans la scène");
+                //animatorPopUP.SetBool("isOpen", true);
+                //sentenceFusionError.text = "Cette fusion n'existe pas";
+                //Debug.LogError("WeaponFusion non trouvé dans la scène");
                 return;
             }
 
@@ -305,10 +325,15 @@ public class DialogueManager : MonoBehaviour
             bool fusionResult = weaponFusion.Merge(weaponName1, weaponName2);
             if (fusionResult)
             {
-                // Détruits les deux armes
-                Destroy(dialogueManager.weaponsToFuse[0]);
-                Destroy(dialogueManager.weaponsToFuse[1]);
+                // Détruits les deux armes immédiatement pour éviter qu'elles restent affichées
+                DestroyImmediate(dialogueManager.weaponsToFuse[0]);
+                DestroyImmediate(dialogueManager.weaponsToFuse[1]);
+                
+                // Vide la liste des armes sélectionnées
+                dialogueManager.weaponsToFuse.Clear();
             }
+            
+            // Met à jour l'affichage des armes disponibles
             UpdateWeaponToFuse();
     }
 
@@ -339,6 +364,10 @@ public class DialogueManager : MonoBehaviour
     }
     public void StartDialogue(Dialogue dialogue, Items[] itemsToSell, Items[] weaponToFuse, bool isAShop, bool isABS)
     {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            tutorialText.enabled = false;
+        }
         if (isAShop){
             animatorInventoryButton.SetBool("isHere", false);
             animatorShop.SetBool("isOpen", true);
@@ -348,6 +377,10 @@ public class DialogueManager : MonoBehaviour
         else if (isABS){
             animatorInventoryButton.SetBool("isHere", false);
             animatorForgue.SetBool("isOpen", true);
+            
+            // Vide la liste des armes sélectionnées pour éviter les problèmes
+            weaponsToFuse.Clear();
+            
             UpdateWeaponToFuse();
         }
         else {

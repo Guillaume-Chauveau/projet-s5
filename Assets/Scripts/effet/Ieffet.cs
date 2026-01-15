@@ -1,5 +1,5 @@
 using UnityEngine;
-
+//Guillaume Chauveau
 public abstract class Ieffet : MonoBehaviour
 {
     [Header("Propriétés")]

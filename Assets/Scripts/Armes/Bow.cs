@@ -22,7 +22,7 @@ public class Bow : DistanceWeapon
     {
         updateOrientation(); // Met à jour l'orientation de l'arme vers la souris, updateOrientation est dans DistanceWeapon
         
-        if (Time.time >= nextFireTime)
+        if (Time.time >= nextFireTime) // Vérifie si le cooldown est écoulé
         {
             
             nextFireTime = Time.time + cooldown; // Met à jour le temps du prochain tir

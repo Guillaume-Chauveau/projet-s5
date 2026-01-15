@@ -102,7 +102,7 @@ public class LevelUpScript : MonoBehaviour
 
         Debug.Log(totalWeight);
 
-        float randomValue = Random.Range(0, totalWeight);
+        float randomValue = Random.Range(0, totalWeight+1);
         float cumulative = 0f;
 
         foreach (var loot in lootWeapon.poolSpawn)
@@ -115,7 +115,7 @@ public class LevelUpScript : MonoBehaviour
             }
         }
 
-        return null;
+        return lootWeapon.poolSpawn[0].WeaponSO;
     }
 
 }

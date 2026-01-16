@@ -41,7 +41,7 @@
         "result": "FireballPoisonEclairShooter"
     },
     {
-      "inputs": ["BowFire", "FireballShooter"],
+      "inputs": ["BowFire", "VaguePoisonShooter"],
       "result": "BowFirePoison"
     },
     {

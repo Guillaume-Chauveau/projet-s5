@@ -37,6 +37,7 @@ public class SnowBook : WeaponEffect
         {
             // Au cas où Unity bug et attaque le player avec sa propre arme...
             if (hit.CompareTag("Player")) continue;
+            if (hit.transform.root.CompareTag("Player")) continue;
 
             Ennemi ennemie = hit.GetComponent<Ennemi>();
             if(ennemie)

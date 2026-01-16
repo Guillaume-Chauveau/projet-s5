@@ -4955,7 +4955,7 @@ MonoBehaviour:
   damageRadius: 3
   enemyLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4096
 --- !u!114 &5680847924556648799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5060,7 +5060,7 @@ MonoBehaviour:
   attackRange: 0
   EnnemiLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4096
   nextTimeAttack: 0
   equippedWeaponAnimator: {fileID: 0}
   camera: {fileID: 0}

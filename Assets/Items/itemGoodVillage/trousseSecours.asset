@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Items
   id: 14
   name: Trousse de secours
-  description: Kit pour vous soigner en cas d'empoisonnement (baisse les effets de
-    poison)
+  description: Kit pour vous soigner en cas besoin (hp)
   image: {fileID: -7209224154715972734, guid: c4eae9797de8d1d4090ce91126e2c380, type: 3}
   hpRecovered: 30
   prix: 25
